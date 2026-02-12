@@ -3,7 +3,7 @@
 ### 👥 Development Team
 
 
-- [Ekin Kilic](Team-Members#Ekin)
+- [Ekin Kilic](https://github.com/bounswe/bounswe2026group3/wiki/Ekin-K%C4%B1l%C4%B1%C3%A7)
 - [Arif Evren](Team-Members#Arif)
 - [Ali Akkaya](https://github.com/bounswe/bounswe2026group3/wiki/Ali-Akkaya)
 - [Omer Belemir Delier](Team-Members#Omer)
