@@ -1,17 +1,15 @@
-# Bora Aydemir
-
-## About
+# About
 Senior computer engineering student @ Bogazici University
 
-## Interests
+# Interests
 * Data science
 * Machine / Deep Learning
 * NLP
 
-## Hobbies
+# Hobbies
 * Football
 * Video Games
 * Table Tennis
 
-## Contact
+# Contact
 [bora.aydemir8024@gmail.com](mailto:bora.aydemir8024@gmail.com)
