@@ -6,3 +6,4 @@ Put here the questions:
 *Q4- Do users prefer a mobile application or a website?
 *Q5- How should user contributed data be validated for accuracy and reliability?
 *Q6- Should uploaded images automatically blur faces or sensitive information?
+*Q7-How should the success of the system be measured and which metrics are most important for evaluating success (route accuracy, data freshness, user satisfaction)?
