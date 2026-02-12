@@ -2,20 +2,16 @@
 
 ### 👥 Development Team
 
-**Frontend**
-- [Ahmet Yılmaz](Team-Members#ahmet)
-- [Ayşe Demir](Team-Members#ayse)
-- [Mehmet Kaya](Team-Members#mehmet)
 
-**Backend**
-- [Fatma Şahin](Team-Members#fatma)
-- [Can Öztürk](Team-Members#can)
+- [Ekin Kilic](Team-Members#Ekin)
+- [Arif Evren](Team-Members#Arif)
+- [Ali Akkaya](Team-Members#Ali)
+- [Omer Belemir Delier](Team-Members#Omer)
+- [Ulas Sertan Kemec](Team-Members#Ulas)
+- [Baran](Team-Members#baran)
+- [Bora Aydemir](Team-Members#Bora)
+- [Ahmet Mert Balci](Team-Members#Ahmet)
 
-**Mobile**
-- [Zeynep Arslan](Team-Members#zeynep)
-- [Burak Yıldız](Team-Members#burak)
-
----
 
 ### 📋 Quick Links
 - [Home](Home)
