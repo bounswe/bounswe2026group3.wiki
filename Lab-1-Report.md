@@ -5,7 +5,7 @@ Team Communicator: Bora Aydemir
 * Bora Aydemir: [Insert Link]
 * Ömer Belemir Delier: [Insert Link]
 * Arif Evren: [Insert Link]
-* Ulaş Sertan Kemeç: [Insert Link]
+* Ulaş Sertan Kemeç: https://github.com/bounswe/bounswe2026group3/wiki/Ulaş-Sertan-Kemeç
 * Ekin Kılıç: [Insert Link]
 
 Weekly Meeting Date: Tuesday, 20.00
