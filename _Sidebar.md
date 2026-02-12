@@ -3,13 +3,13 @@
 ### 👥 Development Team
 
 
-- [Ekin Kilic](Team-Members#Ekin)
-- [Arif Evren](https://github.com/bounswe/bounswe2026group3/wiki/Arif-Evren)
+- [Ekin Kilic](https://github.com/bounswe/bounswe2026group3/wiki/Ekin-K%C4%B1l%C4%B1%C3%A7)
+- [Arif Evren](Team-Members#Arif)
 - [Ali Akkaya](https://github.com/bounswe/bounswe2026group3/wiki/Ali-Akkaya)
 - [Omer Belemir Delier](Team-Members#Omer)
 - [Ulas Sertan Kemec](https://github.com/bounswe/bounswe2026group3/wiki/Ulaş-Sertan-Kemeç)
 - [Baran](Team-Members#baran)
-- [Bora Aydemir](Team-Members#Bora)
+- [Bora Aydemir](https://github.com/bounswe/bounswe2026group3/wiki/Bora-Aydemir)
 - [Ahmet Mert Balci](Team-Members#Ahmet)
 
 
