@@ -11,6 +11,6 @@
 
 ## Lab Reports
 
-- [Report 1 - Requirements Elicitation & Repository Setup]()
+- [Report 1 - Requirements Elicitation & Repository Setup](https://github.com/bounswe/bounswe2026group3/wiki/Lab-1-Report)
 
 ## Weekly Meetings
