@@ -1,11 +1,12 @@
 # 👋 About  
-Computer engineering enthusiast focused on building modern software projects.
+Computer engineering enthusiast focused on building modern software projects located in Türkiye.
 
 ## 💻 Interests  
 - Full-stack development  
 - SaaS products  
 - AI integrations  
-- Vibe coding  
+- Mobile coding
+- Web coding
 
 ## 🏋️ Gym  
 I actively train — discipline, consistency, and long-term progress matter to me.
