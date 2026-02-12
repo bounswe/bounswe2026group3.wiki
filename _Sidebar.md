@@ -5,7 +5,7 @@
 
 - [Ekin Kilic](Team-Members#Ekin)
 - [Arif Evren](Team-Members#Arif)
-- [Ali Akkaya](Team-Members#Ali)
+- [Ali Akkaya](https://github.com/bounswe/bounswe2026group3/wiki/Ali-Akkaya)
 - [Omer Belemir Delier](Team-Members#Omer)
 - [Ulas Sertan Kemec](https://github.com/bounswe/bounswe2026group3/wiki/Ulaş-Sertan-Kemeç)
 - [Baran](Team-Members#baran)
