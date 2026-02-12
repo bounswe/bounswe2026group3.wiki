@@ -1,5 +1,3 @@
-# Lab 1 Report
-
 Team Communicator: Bora Aydemir
 
 # Individual Wiki Pages
