@@ -10,7 +10,7 @@ Team Communicator: Bora Aydemir
 
 Weekly Meeting Date: Tuesday, 20.00
 
-Link to Requirements Wiki Page: https://github.com/bounswe/bounswe2026group3/wiki/Elicitation-Questions-Neighborhood-Accessibility-Mapper
+Link to Requirements Wiki Page: https://github.com/bounswe/bounswe2026group3/wiki/Requirements-Elicitation-Questions
 
 # Individual Contributions
 
@@ -31,15 +31,15 @@ Link to Requirements Wiki Page: https://github.com/bounswe/bounswe2026group3/wik
 
 ## Ömer Belemir Delier
 
+*Initiated and structured a dedicated Wiki page to document the project’s vision, architecture, and key decisions
+*Defined and added clear success criteria questions to guide development, evaluation, and iteration
+*Collaborated with team members to kick off project planning, aligning scope, milestones, and responsibilities
+
 ## Arif Evren
 
 * Created my personal wiki page.
 * Discussed the week's with my team and professor.
 
 ## Ulaş Sertan Kemeç
-
-* Created my personal wiki page.
-* Participated in the discussions and came up with security based questions.
-* Discussed the week's topic and overview with both the teaching assistant and the professor
 
 ## Ekin Kılıç
