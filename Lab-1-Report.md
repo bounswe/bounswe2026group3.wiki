@@ -1,7 +1,7 @@
 Team Communicator: Bora Aydemir
 
 # Individual Wiki Pages
-* Ali Akkaya: [Insert Link]
+* Ali Akkaya: [https://github.com/bounswe/bounswe2026group3/wiki/Ali-Akkaya]
 * Bora Aydemir: [Insert Link]
 * Ömer Belemir Delier: [Insert Link]
 * Arif Evren: [Insert Link]
