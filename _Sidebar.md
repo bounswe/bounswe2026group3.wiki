@@ -1,8 +1,5 @@
 ## Team Members
 
-### 👥 Development Team
-
-
 - [Ekin Kilic](https://github.com/bounswe/bounswe2026group3/wiki/Ekin-K%C4%B1l%C4%B1%C3%A7)
 - [Arif Evren](Team-Members#Arif)
 - [Ali Akkaya](https://github.com/bounswe/bounswe2026group3/wiki/Ali-Akkaya)
@@ -12,8 +9,8 @@
 - [Bora Aydemir](https://github.com/bounswe/bounswe2026group3/wiki/Bora-Aydemir)
 - [Ahmet Mert Balci](Team-Members#Ahmet)
 
+## Lab Reports
 
-### 📋 Quick Links
-- [Home](Home)
-- [Project Plan](Project-Plan)
-- [Documentation](Documentation)
+- [Report 1 - Requirements Elicitation & Repository Setup]()
+
+## Weekly Meetings
