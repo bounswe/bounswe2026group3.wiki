@@ -6,7 +6,7 @@
 - [Ekin Kilic](https://github.com/bounswe/bounswe2026group3/wiki/Ekin-K%C4%B1l%C4%B1%C3%A7)
 - [Arif Evren](Team-Members#Arif)
 - [Ali Akkaya](https://github.com/bounswe/bounswe2026group3/wiki/Ali-Akkaya)
-- [Omer Belemir Delier](Team-Members#Omer)
+- [Omer Belemir Delier](https://github.com/bounswe/bounswe2026group3/wiki/Ömer-Belemir-Delier)
 - [Ulas Sertan Kemec](https://github.com/bounswe/bounswe2026group3/wiki/Ulaş-Sertan-Kemeç)
 - [Baran](Team-Members#baran)
 - [Bora Aydemir](https://github.com/bounswe/bounswe2026group3/wiki/Bora-Aydemir)
