@@ -5,3 +5,4 @@ Put here the questions:
 *Q3- What are the most common accesibility challenges users facw in their daily routines?
 *Q4- Do users prefer a mobile application or a website?
 *Q5- How should user contributed data be validated for accuracy and reliability?
+*Q6- Should uploaded images automatically blur faces or sensitive information?
