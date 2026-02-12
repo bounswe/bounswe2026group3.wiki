@@ -7,7 +7,7 @@
 - [Arif Evren](Team-Members#Arif)
 - [Ali Akkaya](Team-Members#Ali)
 - [Omer Belemir Delier](Team-Members#Omer)
-- [Ulas Sertan Kemec](Team-Members#Ulas)
+- [Ulas Sertan Kemec](https://github.com/bounswe/bounswe2026group3/wiki/Ulaş-Sertan-Kemeç)
 - [Baran](Team-Members#baran)
 - [Bora Aydemir](Team-Members#Bora)
 - [Ahmet Mert Balci](Team-Members#Ahmet)
