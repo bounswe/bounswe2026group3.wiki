@@ -42,4 +42,8 @@ Link to Requirements Wiki Page: https://github.com/bounswe/bounswe2026group3/wik
 
 ## Ulaş Sertan Kemeç
 
+* Created my personal wiki page.
+* Participated in the discussions and came up with security based questions.
+* Discussed the week's topic and overview with both the teaching assistant and the professor
+
 ## Ekin Kılıç
