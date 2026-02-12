@@ -26,8 +26,7 @@ Link to Requirements Wiki Page: https://github.com/bounswe/bounswe2026group3/wik
 * Configured the side-bar design and view.
 * Created my personal wiki page.
 * Created the wiki pages for requirements and lab report.
-* Participated in the discussion regarding the week's topic and came up with efficient questions.
-* Discussed the week's topic and overview with both the teaching assistant and the professor
+* Discussed the project's topic and overview with both the teaching assistant and the professor
 
 ## Ömer Belemir Delier
 
