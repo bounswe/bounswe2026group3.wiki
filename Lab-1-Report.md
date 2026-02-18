@@ -10,7 +10,7 @@ Team Communicator: Bora Aydemir
 
 Weekly Meeting Date: Tuesday, 20.00
 
-Link to Requirements Wiki Page: https://github.com/bounswe/bounswe2026group3/wiki/Requirements-Elicitation-Questions
+Link to Requirements Wiki Page: https://github.com/bounswe/bounswe2026group3/wiki/Elicitation-Questions-Neighborhood-Accessibility-Mapper
 
 # Individual Contributions
 
