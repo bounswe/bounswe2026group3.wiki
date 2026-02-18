@@ -1,3 +1,8 @@
+## Project
+
+- [Elicitation Questions](https://github.com/bounswe/bounswe2026group3/wiki/Elicitation-Questions-Neighborhood-Accessibility-Mapper)
+- [Requirements](https://github.com/bounswe/bounswe2026group3/wiki/Software-Requirements-Specification-(SRS))
+
 ## Team Members
 
 - [Ekin Kilic](https://github.com/bounswe/bounswe2026group3/wiki/Ekin-K%C4%B1l%C4%B1%C3%A7)
