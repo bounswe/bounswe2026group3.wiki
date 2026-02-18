@@ -23,8 +23,8 @@ Link to Requirements Wiki Page: https://github.com/bounswe/bounswe2026group3/wik
 
 ## Bora Aydemir
 
-* Configured the side-bar design and view.
-* Created my personal wiki page.
+* Configured the side-bar design and view [#10](https://github.com/bounswe/bounswe2026group3/issues/10)
+* Created my personal wiki page. [#2](https://github.com/bounswe/bounswe2026group3/issues/2)
 * Created the wiki pages for requirements and lab report.
 * Discussed the project's topic and overview with both the teaching assistant and the professor
 
