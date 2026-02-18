@@ -36,7 +36,7 @@ Link to Requirements Wiki Page: https://github.com/bounswe/bounswe2026group3/wik
 
 ## Arif Evren
 
-* Created my personal wiki page.
+* Created my personal wiki page. [#5](https://github.com/bounswe/bounswe2026group3/issues/5)
 * Discussed the week's with my team and professor.
 
 ## Ulaş Sertan Kemeç
