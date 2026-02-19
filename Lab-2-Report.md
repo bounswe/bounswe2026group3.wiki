@@ -23,6 +23,13 @@
 * Contribution 4: Implemented a requirements table linking 4 requirements to the screens. [#25](https://github.com/bounswe/bounswe2026group3/issues/25)               
 * Contribution 4: Updated the README.md file accordingly to the current lab.            
 
+### Bora Aydemir
+
+* **Created** and structured the official Lab 2 Software Requirements Specification (SRS) report on the Wiki. [#20](https://github.com/bounswe/bounswe2026group3/issues/20)
+* **Designed** the system workflow and planned the user interactions for the Volunteer Accessibility Reporting scenario. [#15](https://github.com/bounswe/bounswe2026group3/issues/15)
+* **Consolidated** evaluation criteria across all scenarios and enumerated the final system requirements on the shared Wiki page. [#19](https://github.com/bounswe/bounswe2026group3/issues/19)
+* **Organized** the lab session, delegated scenario drafting tasks to sub-teams, and managed the overarching Epic issue. [#13](https://github.com/bounswe/bounswe2026group3/issues/13)
+
 
 ### Ömer Belemir Delier
 
