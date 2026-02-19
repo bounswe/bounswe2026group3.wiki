@@ -18,8 +18,7 @@
 
 ### Ali Akkaya
 * Contribution 1: Designed and created the whole mock-up for both mine and other team member's pages. [#14](https://github.com/bounswe/bounswe2026group3/issues/14) 
-* [Insert contribution 2] (#)
-
+* Contribution 2: A scenario for a wheelchair user planning a static route from North Campus to Duatepe Park. [#14](https://github.com/bounswe/bounswe2026group3/issues/14)                 
 ### Bora Aydemir
 * [Insert contribution 1] (#Issue_Link)
 * [Insert contribution 2] (#Issue_Link)
