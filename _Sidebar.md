@@ -21,3 +21,4 @@
 ## Weekly Meetings
 ## Scenarios and Mock ups
 - [Municipality Resolution](https://github.com/bounswe/bounswe2026group3/wiki/Lab-2-Scenario-–-Municipality-Resolution)
+- [Volunteer Accessibility Reporting](https://github.com/bounswe/bounswe2026group3/wiki/Scenerio-2-%E2%80%90-Volunteer-Accessibility-Reporting)
