@@ -19,3 +19,5 @@
 - [Report 1 - Requirements Elicitation & Repository Setup](https://github.com/bounswe/bounswe2026group3/wiki/Lab-1-Report)
 
 ## Weekly Meetings
+## Scenarios and Mock ups
+- [Municipality Resolution](https://github.com/bounswe/bounswe2026group3/wiki/Lab-2-Scenario-–-Municipality-Resolution)
