@@ -1,14 +1,14 @@
 ## Wiki Pages for Scenarios & Mock-ups
 
-* **Scenario 1:** [Disabled User Route Planning](Insert_Link_Here)
-* **Scenario 2:** [Volunteer Accessibility Reporting](Insert_Link_Here)
-* **Scenario 3:** [Municipality Issue Resolution](Insert_Link_Here)
+* **Scenario 1:** [Disabled User Route Planning](https://github.com/bounswe/bounswe2026group3/wiki/Scenario-1:-Disabled-User-Route-Planning)
+* **Scenario 2:** [Volunteer Accessibility Reporting](https://github.com/bounswe/bounswe2026group3/wiki/Scenerio-2-%E2%80%90-Volunteer-Accessibility-Reporting)
+* **Scenario 3:** [Municipality Issue Resolution](https://github.com/bounswe/bounswe2026group3/wiki/Lab-2-Scenario-%E2%80%93-Municipality-Resolution)
 
 ---
 
 ## Requirements
 
-**Link to Requirements Wiki Page:** [Requirements](Insert_Link_Here)
+**Link to Requirements Wiki Page:** [Requirements](https://github.com/bounswe/bounswe2026group3/wiki/Software-Requirements-Specification-(SRS))
 
 ---
 
