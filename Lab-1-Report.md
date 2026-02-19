@@ -30,9 +30,9 @@ Link to Requirements Wiki Page: https://github.com/bounswe/bounswe2026group3/wik
 
 ## Ömer Belemir Delier
 
-*Initiated and structured a dedicated Wiki page to document the project’s vision, architecture, and key decisions
-*Defined and added clear success criteria questions to guide development, evaluation, and iteration
-*Collaborated with team members to kick off project planning, aligning scope, milestones, and responsibilities
+* Initiated and structured a dedicated Wiki page to document the project’s vision, architecture, and key decisions
+* Defined and added clear success criteria questions to guide development, evaluation, and iteration
+* Collaborated with team members to kick off project planning, aligning scope, milestones, and responsibilities
 
 ## Arif Evren
 
