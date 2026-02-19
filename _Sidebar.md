@@ -10,7 +10,7 @@
 - [Ali Akkaya](https://github.com/bounswe/bounswe2026group3/wiki/Ali-Akkaya)
 - [Omer Belemir Delier](https://github.com/bounswe/bounswe2026group3/wiki/Ömer-Belemir-Delier)
 - [Ulas Sertan Kemec](https://github.com/bounswe/bounswe2026group3/wiki/Ulaş-Sertan-Kemeç)
-- [Baran](Team-Members#baran)
+- [Baran Önder](Team-Members#baran)
 - [Bora Aydemir](https://github.com/bounswe/bounswe2026group3/wiki/Bora-Aydemir)
 - [Ahmet Mert Balci](Team-Members#Ahmet)
 
