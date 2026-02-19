@@ -47,13 +47,15 @@ They are socially conscious and willing to help improve public services by contr
 
 ## Criteria
 
-- The system allows citizens to report damaged, inaccessible, or unsafe route segments.  
-- The system associates each report with a geographic location on the map.  
-- The system supports attaching visual evidence to reported issues.  
-- The system enables users to classify reported issues by type.  
-- The system provides clear feedback after a report is submitted.  
-- The system displays reported issues as temporary warning markers on the map.  
-- The system makes reported route issues visible to other users to support safer navigation.  
+1.3.1: The system shall allow users to report obstacles by capturing the current GPS location automatically at the time of the report.
+
+1.3.2: The system shall allow users to classify obstacles into predefined types (e.g., Road Construction, Damaged Surface, Blocked Path).
+
+1.3.3: The system shall allow users to upload a photo as visual evidence of the reported obstacle.
+
+1.3.4: The system shall display newly reported issues as temporary markers on the map for all other users.
+
+1.4.2: The system shall display pre-reported obstacles from other users as icons on the map.
 
 ## Mock-up
 
