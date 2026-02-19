@@ -54,6 +54,14 @@ They are socially conscious and willing to help improve public services by contr
 - The system provides clear feedback after a report is submitted.  
 - The system displays reported issues as temporary warning markers on the map.  
 - The system makes reported route issues visible to other users to support safer navigation.  
+
+## Mock-up
+
+- Map view displaying reported route issues with status indicators (**Reported / Pending Verification / Confirmed**).
+- Issue reporting interface allowing users to submit a location, select an issue type, and upload a photo.
+- Issue detail page showing the reported problem along with submitted visual evidence.
+- Confirmation screen providing feedback after successful report submission.
+- Map view updated with a temporary warning marker visible to other users.
 <img width="884" height="1676" alt="image" src="https://github.com/user-attachments/assets/a6294939-37e4-4592-8e9f-0b16a4a4846a" />
 <img width="840" height="1690" alt="image" src="https://github.com/user-attachments/assets/d832dd19-47a2-4152-82de-4d24f27b616c" />
 <img width="820" height="1674" alt="image" src="https://github.com/user-attachments/assets/329b1add-569e-43bb-9328-527ec8bf9b2e" />
