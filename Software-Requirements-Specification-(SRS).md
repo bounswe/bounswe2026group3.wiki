@@ -36,9 +36,5 @@
 * **1.5.4:** The system **shall** allow citizens to rate/validate the accuracy of the municipality’s fix based on the uploaded photo.
 * **1.5.5:** The system **shall** mark the issue as “Confirmed Resolved” and remove the warning marker only after the validation score meets a defined threshold.
 
----
-
-Bu gereksinimler için bir **Use Case Diagram (Kullanım Durumu Diyagramı)** oluşturmamı ister misin? Bu, aktörlerin sistemle nasıl etkileşime girdiğini görselleştirmene yardımcı olur.
-
 
 # 2. Non-Functional Requirements
