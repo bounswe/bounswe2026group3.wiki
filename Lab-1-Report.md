@@ -46,3 +46,8 @@ Link to Requirements Wiki Page: https://github.com/bounswe/bounswe2026group3/wik
 * Discussed the week's topic and overview with both the teaching assistant and the professor
 
 ## Ekin Kılıç
+* Created my personal wiki page. [#4](https://github.com/bounswe/bounswe2026group3/wiki/Ekin-Kılıç)
+* Participated in the discussion regarding the week's topic and came up with efficient questions.
+* Discussed the week's topic and overview with the teaching assistant, the professor and my team.
+
+
