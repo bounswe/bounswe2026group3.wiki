@@ -19,8 +19,8 @@
 ### Ali Akkaya
 * Contribution 1: Designed and created the whole mock-up for both mine and other team member's pages. [#14](https://github.com/bounswe/bounswe2026group3/issues/14) 
 * Contribution 2: A scenario for a wheelchair user planning a static route from North Campus to Duatepe Park. [#14](https://github.com/bounswe/bounswe2026group3/issues/14)                 
-* Contribution 3: A flow summary explaining the 4 steps. [#14](https://github.com/bounswe/bounswe2026group3/issues/14)                 
-* Contribution 4: Implemented a requirements table linking 4 requirements to the screens. [#14](https://github.com/bounswe/bounswe2026group3/issues/14)                 
+* Contribution 3: Designed the flow summary explaining the 4 steps. [#25](https://github.com/bounswe/bounswe2026group3/issues/25)                 
+* Contribution 4: Implemented a requirements table linking 4 requirements to the screens. [#25](https://github.com/bounswe/bounswe2026group3/issues/25)               
 
 
 ### Ömer Belemir Delier
