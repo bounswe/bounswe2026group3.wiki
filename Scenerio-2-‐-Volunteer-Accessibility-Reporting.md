@@ -54,3 +54,8 @@ They are socially conscious and willing to help improve public services by contr
 - The system provides clear feedback after a report is submitted.  
 - The system displays reported issues as temporary warning markers on the map.  
 - The system makes reported route issues visible to other users to support safer navigation.  
+<img width="884" height="1676" alt="image" src="https://github.com/user-attachments/assets/a6294939-37e4-4592-8e9f-0b16a4a4846a" />
+<img width="840" height="1690" alt="image" src="https://github.com/user-attachments/assets/d832dd19-47a2-4152-82de-4d24f27b616c" />
+<img width="820" height="1674" alt="image" src="https://github.com/user-attachments/assets/329b1add-569e-43bb-9328-527ec8bf9b2e" />
+<img width="834" height="1678" alt="image" src="https://github.com/user-attachments/assets/f3c387d7-1c9b-4f7e-aa7b-7d13ea4e43c3" />
+<img width="832" height="1700" alt="image" src="https://github.com/user-attachments/assets/6e30e1a5-f975-4790-b02d-9663c2ef8ed6" />
