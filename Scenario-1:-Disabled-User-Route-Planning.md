@@ -47,10 +47,23 @@ Can, a 21-year-old Computer Engineering student at **Boğaziçi University**. He
 
 ### Criteria
 
-* The system shall generate exactly one optimal route based on the user's mobility profile and current database information.
-* The application shall function as a static visual guide and shall not utilize real-time GPS positioning for navigation.
-* The system shall not perform any re-routing or path modification once the initial route is displayed to the user.
-* All accessibility markers (ramps, slopes, obstacles) must be rendered as static overlays on the generated route at the beginning of the session.
+1.1.1: The system shall allow users to define a mobility profile (e.g., wheelchair user) to customize route calculation.
+
+1.1.2: The system shall allow users to manually input a starting point and a destination.
+
+1.2.1: The system shall generate exactly one optimal route based on the user’s mobility constraints (slope, stairs, reported obstacles).
+
+1.2.2: The system shall present the generated route as a static visual guide without the use of a real-time moving location marker (blue dot).
+
+1.2.3: The system shall not perform automatic re-routing or path modification once the initial route is displayed.
+
+1.2.4: The system shall highlight the chosen route in a bold, distinct visual format to assist manual navigation.
+
+1.4.1: The system shall render all relevant accessibility markers (ramps, slopes, stairs) as static overlays on the generated route.
+
+1.4.2: The system shall display pre-reported obstacles from other users as icons on the map.
+
+1.4.3: The system shall display street names and key landmarks on the static map to facilitate manual orientation.
 
 
 <p align="center">
