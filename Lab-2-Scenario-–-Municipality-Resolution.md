@@ -53,3 +53,7 @@ The user wants to:
 - Map view showing issue status (**Reported / Awaiting Validation / Confirmed**).
 - Issue detail page with before-and-after photos.
 - Citizen rating interface (accuracy / confirmation score).
+<img width="415" height="752" alt="image" src="https://github.com/user-attachments/assets/d5c3afba-8df3-4978-867d-c0bc4d29eda4" />
+<img width="425" height="750" alt="image" src="https://github.com/user-attachments/assets/26be3e0e-21cd-450f-8f49-2b9526c79689" />
+<img width="425" height="758" alt="image" src="https://github.com/user-attachments/assets/0ca366e4-08f1-4633-ad09-4af63bbcb272" />
+<img width="423" height="752" alt="image" src="https://github.com/user-attachments/assets/44fcdc8a-5470-462d-9b9a-3b1f6aabbbf2" />
