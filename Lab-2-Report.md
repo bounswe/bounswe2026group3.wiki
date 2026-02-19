@@ -42,5 +42,7 @@
 * [Insert contribution 2] (#Issue_Link)
 
 ### Baran Önder
-* [Insert contribution 1] (#Issue_Link)
-* [Insert contribution 2] (#Issue_Link)
+* Contribution 1: Designed and created the **Disabled User Route Planning** scenario. [#14](https://github.com/bounswe/bounswe2026group3/issues/14)
+* Contribution 2: Created my personal wiki page. [#3](https://github.com/bounswe/bounswe2026group3/issues/3)
+* Contribution 3: Defined and enumerated all functional requirements using a hierarchical ID system ($1.x.x$) to ensure clarity, precision, and formal structure. [#19](https://github.com/bounswe/bounswe2026group3/issues/19)
+* Contribution 4: Validated functional coverage by mapping each enumerated requirement to specific actions within the three defined user scenarios. [#14](https://github.com/bounswe/bounswe2026group3/issues/14), [#15](https://github.com/bounswe/bounswe2026group3/issues/15), [#16](https://github.com/bounswe/bounswe2026group3/issues/16)
