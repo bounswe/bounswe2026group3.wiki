@@ -20,9 +20,7 @@
 * Contribution 1: Designed and created the whole mock-up for both mine and other team member's pages. [#14](https://github.com/bounswe/bounswe2026group3/issues/14) 
 * Contribution 2: A scenario for a wheelchair user planning a static route from North Campus to Duatepe Park. [#14](https://github.com/bounswe/bounswe2026group3/issues/14)                 
 * Contribution 3: A flow summary explaining the 4 steps. [#14](https://github.com/bounswe/bounswe2026group3/issues/14)                 
-
-* [Insert contribution 1] (#Issue_Link)
-* [Insert contribution 2] (#Issue_Link)
+* Contribution 4: Implemented a requirements table linking 4 requirements to the screens. [#14](https://github.com/bounswe/bounswe2026group3/issues/14)                 
 
 
 ### Ömer Belemir Delier
