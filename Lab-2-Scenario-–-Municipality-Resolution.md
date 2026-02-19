@@ -40,12 +40,17 @@ The user wants to:
 ---
 
 ## Criteria
-- Municipality user shall be able to view reported accessibility issues on a map.
-- Municipality user shall be able to upload official post-repair photos.
-- Municipality user shall be able to change issue status to **“Resolved – Awaiting Validation.”**
-- Citizens shall be able to rate the accuracy of municipality-uploaded fixes.
-- System shall calculate and store validation scores based on citizen feedback.
-- System shall confirm resolution only after sufficient user validation.
+1.5.1: The system shall provide a dashboard for municipal officers to view all citizen-reported issues on a map.
+
+1.3.3: The system shall allow users to upload a photo as visual evidence of the reported obstacle (to be viewed by the officer).
+
+1.5.2: The system shall allow municipal officers to change the status of an issue to “Resolved – Awaiting Validation.”
+
+1.5.3: The system shall require the officer to upload an official post-repair photo as proof before updating the status.
+
+1.5.4: The system shall allow citizens to rate/validate the accuracy of the municipality’s fix based on the uploaded photo.
+
+1.5.5: The system shall mark the issue as “Confirmed Resolved” and remove the warning marker only after the validation score meets a defined threshold.
 
 ---
 
