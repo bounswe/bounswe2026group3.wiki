@@ -40,12 +40,12 @@ The user wants to:
 ---
 
 ## Criteria
-- **1.1.1** Municipality user shall be able to view reported accessibility issues on a map.
-- **1.1.2** Municipality user shall be able to upload official post-repair photos.
-- **1.2.1** Municipality user shall be able to change issue status to **“Resolved – Awaiting Validation.”**
-- **1.3.1** Citizens shall be able to rate the accuracy of municipality-uploaded fixes.
-- **1.3.2** System shall calculate and store validation scores based on citizen feedback.
-- **1.4.1** System shall confirm resolution only after sufficient user validation.
+- Municipality user shall be able to view reported accessibility issues on a map.
+- Municipality user shall be able to upload official post-repair photos.
+- Municipality user shall be able to change issue status to **“Resolved – Awaiting Validation.”**
+- Citizens shall be able to rate the accuracy of municipality-uploaded fixes.
+- System shall calculate and store validation scores based on citizen feedback.
+- System shall confirm resolution only after sufficient user validation.
 
 ---
 
