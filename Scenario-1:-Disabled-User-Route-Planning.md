@@ -53,5 +53,10 @@ Can, a 21-year-old Computer Engineering student at **Boğaziçi University**. He
 * All accessibility markers (ramps, slopes, obstacles) must be rendered as static overlays on the generated route at the beginning of the session.
 
 
-<img width="2794" height="5164" alt="Neighborhood Accessibility Mapper - Scenario 1 Mock-up" src="https://github.com/user-attachments/assets/318b0f6c-e8d6-41a8-bc10-afa301fa5f15" />
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/318b0f6c-e8d6-41a8-bc10-afa301fa5f15" 
+       alt="Neighborhood Accessibility Mapper - Scenario 1 Mock-up"
+       width="700">
+</p>
+
 
