@@ -47,7 +47,7 @@ Can, a 21-year-old Computer Engineering student at **Boğaziçi University**. He
 
 ### Criteria
 
-* **REQ-1.1:** The system shall generate exactly one optimal route based on the user's mobility profile and current database information.
-* **REQ-2.2:** The application shall function as a static visual guide and shall not utilize real-time GPS positioning for navigation.
-* **REQ-3.4:** The system shall not perform any re-routing or path modification once the initial route is displayed to the user.
-* **REQ-4.1:** All accessibility markers (ramps, slopes, obstacles) must be rendered as static overlays on the generated route at the beginning of the session.
+* The system shall generate exactly one optimal route based on the user's mobility profile and current database information.
+* The application shall function as a static visual guide and shall not utilize real-time GPS positioning for navigation.
+* The system shall not perform any re-routing or path modification once the initial route is displayed to the user.
+* All accessibility markers (ramps, slopes, obstacles) must be rendered as static overlays on the generated route at the beginning of the session.
