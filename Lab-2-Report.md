@@ -26,11 +26,9 @@
 
 
 ### Ömer Belemir Delier
-* Designed and documented the **Citizen Contributor** scenario for Lab 2, focusing on reporting inaccessible or corrupted routes.
-* Defined the user profile, goals, pre-conditions, and step-by-step scenario flow in alignment with the project brief.
-* Contributed to the creation and refinement of low-fidelity mock-ups illustrating the reporting workflow.
-* Assisted in structuring the Lab 2 report and ensuring consistency between scenarios, mock-ups, and the project description.
-* Participated in discussions to refine scenario clarity and align it with the teaching assistant’s feedback.
+
+* Took primary responsibility for writing and documenting the Citizen Contributor scenario for Lab 2. This included defining a realistic user profile, clarifying user goals, specifying pre-conditions, and constructing a clear step-by-step interaction flow aligned with the project brief.[#15](https://github.com/bounswe/bounswe2026group3/issues/15)
+* Actively contributed to shaping the overall Lab 2 report by helping structure the document.[#26](https://github.com/bounswe/bounswe2026group3/issues/26)
 
 ### Arif Evren
 * [Insert contribution 1] (#Issue_Link)
