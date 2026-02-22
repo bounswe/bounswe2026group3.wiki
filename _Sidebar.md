@@ -20,7 +20,7 @@
 - [Report 2 - SRS Through Scenarios & Mock-ups](https://github.com/bounswe/bounswe2026group3/wiki/Lab-2-Report)
 
 ## Weekly Meetings
-- [2026-02-18: Customer Meeting #1 Report](https://github.com/bounswe/bounswe2026group3/wiki/Customer-Meeting-%231-Report)
+- [2026-02-18: Customer Meeting #1](https://github.com/bounswe/bounswe2026group3/wiki/Customer-Meeting-%231-Report)
 ## Scenarios and Mock ups
 - [Disabled User Route Planning](https://github.com/bounswe/bounswe2026group3/wiki/Scenario-1:-Disabled-User-Route-Planning)
 - [Municipality Resolution](https://github.com/bounswe/bounswe2026group3/wiki/Lab-2-Scenario-–-Municipality-Resolution)
