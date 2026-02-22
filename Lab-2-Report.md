@@ -46,8 +46,9 @@
 * [Supported the Lab 2 documentation by reviewing the Municipality Resolution scenario for consistency with the Software Requirements Specification (SRS).] (#Issue_Link)
 
 ### Ulaş Sertan Kemeç
-* [Insert contribution 1] (#Issue_Link)
-* [Insert contribution 2] (#Issue_Link)
+* I took primary responsibility for the design and documentation of the "Municipality Resolution" scenario, focusing on the integration of municipal officers into the system. I contributed to defining the user goals, pre-conditions, and the main flow, specifically establishing the functional criteria (1.5.1 - 1.5.5) for official proof uploads and citizen-based validation scores. [#16](https://github.com/bounswe/bounswe2026group3/issues/16)
+
+* I organized the team's workload for Lab 2 by creating and assigning relevant GitHub Issues to team members. This ensured that the project documentation and individual tasks were clearly defined and tracked according to the project requirements. [#21](https://github.com/bounswe/bounswe2026group3/issues/21)
 
 ### Baran Önder
 * Contribution 1: Designed and created the **Disabled User Route Planning** scenario. [#14](https://github.com/bounswe/bounswe2026group3/issues/14)
