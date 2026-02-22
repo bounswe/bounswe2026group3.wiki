@@ -41,8 +41,9 @@
 * [Insert contribution 2] (#Issue_Link)
 
 ### Ekin Kılıç
-* [Insert contribution 1] (#Issue_Link)
-* [Insert contribution 2] (#Issue_Link)
+* [Took primary responsibility for designing and documenting the Municipality Issue Resolution scenario for Lab 2. This contribution involved defining the municipality user role, outlining system preconditions, and detailing the step by step process through which reported accessibility issues are reviewed, prioritized, and resolved by local authorities.
+] (#Issue_Link)
+* [Supported the Lab 2 documentation by reviewing the Municipality Resolution scenario for consistency with the Software Requirements Specification (SRS).] (#Issue_Link)
 
 ### Ulaş Sertan Kemeç
 * [Insert contribution 1] (#Issue_Link)
