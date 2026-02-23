@@ -37,8 +37,9 @@
 * Actively contributed to shaping the overall Lab 2 report by helping structure the document.[#26](https://github.com/bounswe/bounswe2026group3/issues/26)
 
 ### Arif Evren
-* [Insert contribution 1] (#Issue_Link)
-* [Insert contribution 2] (#Issue_Link)
+* Helped conceptualizing and implementing the Disabled User Route Planning* scenario, clearly defining the user flow and expected system responses. [#14](https://github.com/bounswe/bounswe2026group3/issues/14)
+* Helped designing mock-up for the scenario.[#14](https://github.com/bounswe/bounswe2026group3/issues/14)
+* helped verifying requirement coverage by systematically mapping each defined requirement to corresponding actions within the three user scenarios. [#14](https://github.com/bounswe/bounswe2026group3/issues/14), [#15](https://github.com/bounswe/bounswe2026group3/issues/15), [#16](https://github.com/bounswe/bounswe2026group3/issues/16)
 
 ### Ekin Kılıç
 * [Took primary responsibility for designing and documenting the Municipality Issue Resolution scenario for Lab 2. This contribution involved defining the municipality user role, outlining system preconditions, and detailing the step by step process through which reported accessibility issues are reviewed, prioritized, and resolved by local authorities.
