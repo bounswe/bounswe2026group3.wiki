@@ -12,7 +12,6 @@
 - [Ulas Sertan Kemec](https://github.com/bounswe/bounswe2026group3/wiki/Ulaş-Sertan-Kemeç)
 - [Baran Önder](Team-Members#baran)
 - [Bora Aydemir](https://github.com/bounswe/bounswe2026group3/wiki/Bora-Aydemir)
-- [Ahmet Mert Balci](Team-Members#Ahmet)
 
 ## Lab Reports
 
