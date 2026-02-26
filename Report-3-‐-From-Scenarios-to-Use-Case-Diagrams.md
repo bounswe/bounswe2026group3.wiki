@@ -1,7 +1,7 @@
 # Lab 3 Report
 
 ## Wiki Pages for Use Case Diagrams
-* **Diagram 1 :** [https://github.com/bounswe/bounswe2026group3/wiki/Use-Case-Diagram-(Initial)-%E2%80%90-Subgroup-%5B1%5D.]
+* [Disabled User Route Planning – Use Case Diagram](https://github.com/bounswe/bounswe2026group3/wiki/Use-Case-Diagram-(Initial)-%E2%80%90-Subgroup-%5B1%5D.)
 * **Diagram 2:** [Insert Link]
 * **Diagram 3:** [Insert Link]
 ***
