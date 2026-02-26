@@ -19,5 +19,6 @@ The purpose of this diagram is to clearly define system boundaries and identify 
 
 ## 🗺️ Use Case Diagram
 
-<img width="1210" height="741" alt="image" src="https://github.com/user-attachments/assets/d233c3ed-11f6-4f01-84fb-7a0c975cb6b0" />
+<img width="1210" height="741" alt="image" src="https://github.com/user-attachments/assets/202e3c12-4cce-44b6-ad42-514c948c1959" />
+
 
