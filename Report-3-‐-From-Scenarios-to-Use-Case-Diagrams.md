@@ -19,6 +19,11 @@
 ### Ömer Belemir Delier
 ### Arif Evren
 ### Ekin Kılıç
+* **Created** and structured the official Lab 3 report on the Wiki.
+- Updated the Wiki sidebar to include Lab 3 report.
+- Designed and modeled the Use Case structure. [#38](https://github.com/bounswe/bounswe2026group3/issues/38)
+- Created the Use Case Diagrams. [#38](https://github.com/bounswe/bounswe2026group3/issues/38)
+
 
 ### Ulaş Sertan Kemeç
 - Designed and modeled the Use Case structure. [#38](https://github.com/bounswe/bounswe2026group3/issues/38)
