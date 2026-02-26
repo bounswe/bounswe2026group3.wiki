@@ -1,4 +1,4 @@
-# Lab 2 – Weekly Meeting Minutes
+# Lab 2 – Weekly Meeting Time
 
 **Date:** 25.02.2026  
 **Time:** 20:00 – 21:00  
