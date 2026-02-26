@@ -29,3 +29,4 @@
 
 ## Use Case Diagrams
 - [Disabled User Route Planning – Use Case Diagram](https://github.com/bounswe/bounswe2026group3/wiki/Use-Case-Diagram-(Initial)-%E2%80%90-Subgroup-%5B1%5D.)
+- [Municipality Resolution - Use Case Diagram](https://github.com/bounswe/bounswe2026group3/wiki/Use-Case-Diagram-(Initial)-%E2%80%90-Subgroup-3)
