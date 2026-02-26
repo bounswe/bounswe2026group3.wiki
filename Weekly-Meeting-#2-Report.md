@@ -28,7 +28,7 @@
 ## Discussion Items
 
 ### General System Direction
-Following the discussion with Özlem Hocam, the team revisited the overall vision of the project to ensure alignment with course expectations. We emphasized clarity in documentation, consistency in terminology, and stronger traceability between scenarios and requirements. The importance of presenting a coherent and logically structured system for Lab 2 was highlighted.
+Following the discussion with Özlem Belir, the team revisited the overall vision of the project to ensure alignment with course expectations. We emphasized clarity in documentation, consistency in terminology, and stronger traceability between scenarios and requirements. The importance of presenting a coherent and logically structured system for Lab 2 was highlighted.
 
 ### Requirements Structuring
 The team discussed the necessity of clearly separating Functional and Non-Functional Requirements in the documentation. It was agreed that requirements should be written in a precise and measurable format. We also emphasized maintaining consistency between defined user roles, scenarios, and requirement definitions to avoid ambiguity in later stages.
