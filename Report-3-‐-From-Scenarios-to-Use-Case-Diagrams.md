@@ -17,6 +17,10 @@
 
 
 ### Ömer Belemir Delier
+- Created the Use Case Diagram for the Municipality Resolution scenario. [#40](https://github.com/bounswe/bounswe2026group3/issues/40)
+- Created and formatted the Wiki page for the Municipality Resolution Use Case. [#40](https://github.com/bounswe/bounswe2026group3/issues/40)
+- Updated the Wiki sidebar to include the Municipality Resolution section for easier navigation.[#40](https://github.com/bounswe/bounswe2026group3/issues/40)
+- Helped the design of Lab Report 3. [#41](https://github.com/bounswe/bounswe2026group3/issues/41)
 ### Arif Evren
 ### Ekin Kılıç
 * **Created** and structured the official Lab 3 report on the Wiki.[#41](https://github.com/bounswe/bounswe2026group3/issues/41)
