@@ -17,7 +17,7 @@
 ---
 
 ## Agenda
-1. Evaluation of the general system direction after the meeting with Özlem Hocam.  
+1. Evaluation of the general system direction after the meeting with Özlem Belir.  
 2. Task distribution and coordination for Lab 2 deliverables.  
 3. Structuring and categorizing Functional and Non-Functional Requirements.  
 4. Discussion of alternative and extended system scenarios (e.g., indoor navigation cases).  
