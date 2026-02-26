@@ -36,3 +36,6 @@
 - Updated the Wiki sidebar to include Use Case sections for easier navigation. [#42](https://github.com/bounswe/bounswe2026group3/issues/42) 
 
 ### Baran Önder
+
+- Created and refined the Use Case Diagram for the Volunteer Accessibility Reporting scenario using PlantUML. [#39](https://github.com/bounswe/bounswe2026group3/issues/39)
+- Updated the Wiki sidebar to include the Use Case Diagram. [#39](https://github.com/bounswe/bounswe2026group3/issues/39)
