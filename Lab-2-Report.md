@@ -43,9 +43,9 @@
 * Reviewed the contributions of my team member [#28](https://github.com/bounswe/bounswe2026group3/issues/28)
 
 ### Ekin Kılıç
-* [Took primary responsibility for designing and documenting the Municipality Issue Resolution scenario for Lab 2. This contribution involved defining the municipality user role, outlining system preconditions, and detailing the step by step process through which reported accessibility issues are reviewed, prioritized, and resolved by local authorities.
-] (#Issue_Link)
-* [Supported the Lab 2 documentation by reviewing the Municipality Resolution scenario for consistency with the Software Requirements Specification (SRS).] (#Issue_Link)
+* Took primary responsibility for designing and documenting the Municipality Issue Resolution scenario for Lab 2. This contribution involved defining the municipality user role, outlining system preconditions, and detailing the step by step process through which reported accessibility issues are reviewed, prioritized, and resolved by local authorities.
+ (https://github.com/bounswe/bounswe2026group3/issues/16)
+* Supported the Lab 2 documentation by reviewing the Municipality Resolution scenario for consistency with the Software Requirements Specification (SRS). (https://github.com/bounswe/bounswe2026group3/issues/24)
 
 ### Ulaş Sertan Kemeç
 * I took primary responsibility for the design and documentation of the "Municipality Resolution" scenario, focusing on the integration of municipal officers into the system. I contributed to defining the user goals, pre-conditions, and the main flow, specifically establishing the functional criteria (1.5.1 - 1.5.5) for official proof uploads and citizen-based validation scores. [#16](https://github.com/bounswe/bounswe2026group3/issues/16)
