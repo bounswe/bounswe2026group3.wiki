@@ -9,11 +9,11 @@
 ## Individual Contributions
 
 
-
-### Ali Akkaya
-
 ### Bora Aydemir
 
+* Created and refined the Use Case Diagram for the Municipality Resolution scenario using PlantUML. [#40](https://github.com/bounswe/bounswe2026group3/issues/40)
+* Reviewed the initial diagrams created by other sub-groups and made minor UML corrections to relationships and actor placements. [#40](https://github.com/bounswe/bounswe2026group3/issues/40)
+* Assisted in the design of Lab Report 3 and the creation of related GitHub issues to coordinate the team's workflow. [#41](https://github.com/bounswe/bounswe2026group3/issues/41)
 
 
 ### Ömer Belemir Delier
