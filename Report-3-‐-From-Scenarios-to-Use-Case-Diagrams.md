@@ -21,5 +21,9 @@
 ### Ekin Kılıç
 
 ### Ulaş Sertan Kemeç
+- Designed and modeled the Use Case structure.
+- Created the Use Case Diagrams.
+- Created and formatted Wiki pages for each Use Case.
+- Updated the Wiki sidebar to include Use Case sections for easier navigation.
 
 ### Baran Önder
