@@ -17,7 +17,7 @@
 
 - [Report 1 - Requirements Elicitation & Repository Setup](https://github.com/bounswe/bounswe2026group3/wiki/Lab-1-Report)
 - [Report 2 - SRS Through Scenarios & Mock-ups](https://github.com/bounswe/bounswe2026group3/wiki/Lab-2-Report)
-- [Report 3- From Scenarios to Use Case Diagrams] (https://github.com/bounswe/bounswe2026group3/wiki/Report-3-%E2%80%90-From-Scenarios-to-Use-Case-Diagrams)
+- [Report 3 - From Scenarios to Use Case Diagrams] (https://github.com/bounswe/bounswe2026group3/wiki/Report-3-%E2%80%90-From-Scenarios-to-Use-Case-Diagrams)
 
 ## Weekly Meetings
 - [2026-02-18: Weekly Meeting #1](https://github.com/bounswe/bounswe2026group3/wiki/Weekly-Meeting-%231-Report)
