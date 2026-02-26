@@ -21,9 +21,9 @@
 ### Ekin Kılıç
 
 ### Ulaş Sertan Kemeç
-- Designed and modeled the Use Case structure.
+- Designed and modeled the Use Case structure. 
 - Created the Use Case Diagrams.
-- Created and formatted Wiki pages for each Use Case.
-- Updated the Wiki sidebar to include Use Case sections for easier navigation.
+- Created and formatted Wiki pages for each Use Case. [#38](https://github.com/bounswe/bounswe2026group3/issues/38)
+- Updated the Wiki sidebar to include Use Case sections for easier navigation. [#42](https://github.com/bounswe/bounswe2026group3/issues/42) 
 
 ### Baran Önder
