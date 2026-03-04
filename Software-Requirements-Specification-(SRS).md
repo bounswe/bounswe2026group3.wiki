@@ -105,7 +105,6 @@
 
 # 2. Non-Functional Requirements
 
-# Non-Functional Requirements — Neighborhood Accessibility Mapper
 
 ## 1. Performance
 
