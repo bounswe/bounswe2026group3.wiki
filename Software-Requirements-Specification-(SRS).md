@@ -104,3 +104,55 @@
 
 
 # 2. Non-Functional Requirements
+
+# Non-Functional Requirements — Neighborhood Accessibility Mapper
+
+## 1. Performance
+
+- **NFR-1.1** Map dashboard shall load in under 3 seconds (standard broadband).
+- **NFR-1.2** API responses for issue queries shall take at most 500ms.
+- **NFR-1.3** Route planning shall return results within 5 seconds.
+- **NFR-1.4** Rendering up to 500 markers on the map shall take less than 1 second.
+
+## 2. Reliability
+
+- **NFR-2.1** System uptime shall be at least 99%.
+- **NFR-2.2** Mean time between failures shall be at least 30 days.
+- **NFR-2.3** Less than 0.1% of submitted reports shall be lost due to failure.
+
+## 3. Robustness
+
+- **NFR-3.1** After a crash, the system shall restart within 60 seconds.
+- **NFR-3.2** Invalid input shall not crash the system; a clear error message shall be shown instead.
+
+## 4. Usability
+
+- **NFR-4.1** A first-time user shall be able to submit a report within 5 minutes without training.
+- **NFR-4.2** Web dashboard shall meet WCAG 2.1 Level AA.
+- **NFR-4.3** Mobile app shall work with VoiceOver (iOS) and TalkBack (Android).
+- **NFR-4.4** Minimum font size shall be 16px, with scaling up to 200%.
+
+## 5. Portability
+
+- **NFR-5.1** Web dashboard shall work on latest 2 versions of Chrome, Firefox, Safari, Edge.
+- **NFR-5.2** Mobile app shall support iOS 15+ and Android 12+.
+- **NFR-5.3** Backend shall be deployable on AWS, GCP, or Azure (Linux-based).
+
+## 6. Storage
+
+- **NFR-6.1** Max photo upload size: 10 MB per image.
+- **NFR-6.2** System shall store at least 100,000 reports with their media.
+
+## 7. Security
+
+- **NFR-7.1** All API traffic shall go over HTTPS (TLS 1.2+).
+- **NFR-7.2** Passwords shall be hashed with bcrypt (cost >= 10).
+- **NFR-7.3** JWT tokens shall expire within 24 hours.
+- **NFR-7.4** Role-based access control: citizen, municipality officer, admin.
+
+## 8. Process
+
+- **NFR-8.1** Primary language: TypeScript.
+- **NFR-8.2** Development follows Agile with weekly sprints.
+- **NFR-8.3** Version control: Git on GitHub.
+- **NFR-8.4** Monorepo with npm workspaces; Vite for web, Expo for mobile.
