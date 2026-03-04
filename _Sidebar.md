@@ -35,5 +35,5 @@
 - [Municipality Resolution - Use Case Diagram](https://github.com/bounswe/bounswe2026group3/wiki/Use-Case-Diagram-(Initial)-%E2%80%90-Subgroup-3)
 - [Volunteer Accessibility Reporting ‐ Use Case Diagram](https://github.com/bounswe/bounswe2026group3/wiki/Volunteer-Accessibility-Reporting-%E2%80%90-Use-Case-Diagram)
 - [Final - Use Case Diagram](https://github.com/bounswe/bounswe2026group3/wiki/Use-Case-Diagram-(Final))
-## Prelabs
-[Prelab 4](https://github.com/bounswe/bounswe2026group3/wiki/Prelab-4)
+## Class Diagram
+-[Class Diagram](https://github.com/bounswe/bounswe2026group3/wiki/Class-Diagram)
