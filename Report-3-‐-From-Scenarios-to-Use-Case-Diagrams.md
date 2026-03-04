@@ -22,6 +22,8 @@
 - Updated the Wiki sidebar to include the Municipality Resolution section for easier navigation.[#40](https://github.com/bounswe/bounswe2026group3/issues/40)
 - Helped the design of Lab Report 3. [#41](https://github.com/bounswe/bounswe2026group3/issues/41)
 ### Arif Evren
+- Helped creating and refining the Use Case Diagram for the Volunteer Accessibility Reporting scenario. [#39](https://github.com/bounswe/bounswe2026group3/issues/39)
+- Updated the Wiki sidebar to include the Use Case Diagram. [#39](https://github.com/bounswe/bounswe2026group3/issues/39)
 ### Ekin Kılıç
 * **Created** and structured the official Lab 3 report on the Wiki.[#41](https://github.com/bounswe/bounswe2026group3/issues/41)
 - Updated the Wiki sidebar to include Lab 3 report.
