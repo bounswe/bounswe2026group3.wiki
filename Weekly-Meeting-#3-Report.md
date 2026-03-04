@@ -46,9 +46,9 @@ All team members shared their opinions regarding the preliminary class design an
 
 ## Action Steps
 - **Ali Akkaya:** Share the prototype application and participate in reviewing the proposed class structure.
-- **Ömer Belemir Delier:** Review the elementary classes and contribute feedback on the class diagram design.
+- **Ömer Belemir Delier:** Document the meeting discussion and contribute feedback on the class diagram design.
 - **Bora Aydemir:** Revisit the identified system classes and provide suggestions for improving their relationships.
 - **Baran Önder:** Review the class structure and ensure consistency with the previously defined scenarios.
 - **Ulaş Sertan Kemeç:** Examine the class diagram and provide feedback on the organization of the system components.
 - **Ekin Kılıç:** Review terminology and concepts used in the class design to ensure clarity in the documentation.
-- **Arif Evren:** Document the meeting discussion and contribute feedback on the class diagram.
+- **Arif Evren:** Review elementary classes and contribute feedback on the class diagram.
