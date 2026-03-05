@@ -14,15 +14,14 @@
 -
 -
 ### Arif Evren
--
--
+- Discussed class diagrams and alternative designs with team. 
+
 ### Ekin Kılıç
 -
 -
 
 ### Ulaş Sertan Kemeç
 - Discussed class diagrams and alternative designs with team.
--
 ### Baran Önder
 -
 -
