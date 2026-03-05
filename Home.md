@@ -43,9 +43,7 @@ To help you navigate our documentation, below is the structure of this Wiki. You
 * **Use Case Diagrams:** [Disabled User](https://github.com/bounswe/bounswe2026group3/wiki/Use-Case-Diagram-(Initial)-%E2%80%90-Subgroup-%5B1%5D.) | [Municipality](https://github.com/bounswe/bounswe2026group3/wiki/Use-Case-Diagram-(Initial)-%E2%80%90-Subgroup-3) | [Volunteer](https://github.com/bounswe/bounswe2026group3/wiki/Volunteer-Accessibility-Reporting-%E2%80%90-Use-Case-Diagram) | [Final Diagram](https://github.com/bounswe/bounswe2026group3/wiki/Use-Case-Diagram-(Final))
 * [Class Diagram](https://github.com/bounswe/bounswe2026group3/wiki/Class-Diagram)
 
-### 📊 Project Management
-* [Planning & Story Map](Planning-and-Story-Map)
-* [Status of Deliverables](Status-of-Deliverables)
+
 
 ### 📂 Archives
 * **Lab Report 1:** [Requirements Elicitation & Repository Setup](https://github.com/bounswe/bounswe2026group3/wiki/Lab-1-Report)
@@ -56,7 +54,7 @@ To help you navigate our documentation, below is the structure of this Wiki. You
 * **Meeting Note:** [2026-02-25: Customer Meeting #2](https://github.com/bounswe/bounswe2026group1/wiki/Meeting-with-%C3%96zlem-Han%C4%B1m)
 * **Meeting Note:** [2026-02-25: Weekly Meeting #2](https://github.com/bounswe/bounswe2026group3/wiki/Weekly-Meeting-%232-Report)
 * **Meeting Note:** [2026-03-04: Weekly Meeting #3](https://github.com/bounswe/bounswe2026group3/wiki/Weekly-Meeting-%233-Report)
-* [Templates](Templates)
+
 
 ---
 *For code contributions, please refer to our main repository.*
