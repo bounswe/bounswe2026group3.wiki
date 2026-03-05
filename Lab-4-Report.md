@@ -26,3 +26,9 @@
 ### Baran Önder
 - Discussed class diagrams and alternative designs with our team. [#50](https://github.com/bounswe/bounswe2026group3/issues/50)
 
+### Ali Akkaya
+-Proposed adding photo evidence to issue reports to make them more verifiable
+-Addressed security concerns like file extension sanitization and truncated file
+cleanup on uploads
+-Planned an interactive step-by-step navigation feature to replace the static
+directions list in route planner
