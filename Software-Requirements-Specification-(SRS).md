@@ -103,7 +103,7 @@
 * **1.2.6.3:** The system shall trigger an asynchronous push notification to the original reporter and upvoters when the issue is marked as "Resolved" by an Infrastructure Authority.
 
 
-# Non-Functional Requirements — Neighborhood Accessibility Mapper
+# Non-Functional Requirements —
 
 ## 1. Availability
 
