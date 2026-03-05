@@ -21,7 +21,7 @@
 -
 
 ### Ulaş Sertan Kemeç
--
+- Discussed class diagrams and alternative designs with team.
 -
 ### Baran Önder
 -
