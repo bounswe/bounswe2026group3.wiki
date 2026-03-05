@@ -8,8 +8,8 @@
 
 
 ### Bora Aydemir
--
--
+- Discussed class diagrams and alternative designs with our team. [#50](https://github.com/bounswe/bounswe2026group3/issues/50)
+
 ### Ömer Belemir Delier
 -
 -
