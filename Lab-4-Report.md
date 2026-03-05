@@ -17,8 +17,8 @@
 - Discussed class diagrams and alternative designs with our team. [#50](https://github.com/bounswe/bounswe2026group3/issues/50)
 
 ### Ekin Kılıç
--
--
+- Created and finalized the class diagram. 
+- Discussed class diagrams and alternative designs with our team.[#50](https://github.com/bounswe/bounswe2026group3/issues/50)
 
 ### Ulaş Sertan Kemeç
 - Discussed class diagrams and alternative designs with team. [#50](https://github.com/bounswe/bounswe2026group3/issues/50)
