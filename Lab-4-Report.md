@@ -11,8 +11,8 @@
 - Discussed class diagrams and alternative designs with our team. [#50](https://github.com/bounswe/bounswe2026group3/issues/50)
 
 ### Ömer Belemir Delier
--
--
+- Created the lab report 4.[#50](https://github.com/bounswe/bounswe2026group3/issues/50)
+- Contributed to the finalization of class diagrams.[#49](https://github.com/bounswe/bounswe2026group3/issues/49)
 ### Arif Evren
 - Discussed class diagrams and alternative designs with our team. [#50](https://github.com/bounswe/bounswe2026group3/issues/50)
 
