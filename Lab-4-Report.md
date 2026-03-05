@@ -14,14 +14,14 @@
 -
 -
 ### Arif Evren
-- Discussed class diagrams and alternative designs with team. 
+- Discussed class diagrams and alternative designs with team. #49(https://github.com/bounswe/bounswe2026group3/issues/49)
 
 ### Ekin Kılıç
 -
 -
 
 ### Ulaş Sertan Kemeç
-- Discussed class diagrams and alternative designs with team.
+- Discussed class diagrams and alternative designs with team. #49(https://github.com/bounswe/bounswe2026group3/issues/49)
 ### Baran Önder
 -
 -
