@@ -25,6 +25,7 @@
 
 ### Baran Önder
 - Discussed class diagrams and alternative designs with our team. [#50](https://github.com/bounswe/bounswe2026group3/issues/50)
+- Created related issues. [#49](https://github.com/bounswe/bounswe2026group3/issues/49), [#50](https://github.com/bounswe/bounswe2026group3/issues/50)
 
 ### Ali Akkaya
 - Proposed adding photo evidence to issue reports to make them more verifiable
