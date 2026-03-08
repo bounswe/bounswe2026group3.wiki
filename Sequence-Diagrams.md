@@ -56,6 +56,13 @@ The diagrams illustrate the interaction between **Actors** (Users, Admins) and *
 ## 4. Community Verification (Upvoting Logic)
 <img width="1049" height="661" alt="image" src="https://github.com/user-attachments/assets/a38dd833-62ad-4f11-b83b-1ca4fc234107" />
 
+### Refinement Notes & Assumptions
+
+- **Interaction Constructor:** The sequence diagram instantiates an `Interaction` object for the `UPVOTE`. The Class Diagram should explicitly add a constructor to handle this: `+Interaction(type: InteractionType, target: ObstacleReport)`.
+- **Data Retrieval for Scoring:** To calculate the validation score accurately, `VerificationEngine` needs to evaluate existing votes. It is assumed `ObstacleReport` has an implied accessor method like `+getInteractions(): List<Interaction>`.
+- **Audit Trail:** When a report's status changes to `VERIFIED`, a `StatusChange` object must be created to log the transition, maintaining the Class Diagram's `ObstacleReport "1" *-- "*" StatusChange` composition relationship.
+- **Duplicate Prevention:** It is assumed `upvoteReport()` contains internal business logic to prevent users from upvoting their own submissions or voting multiple times on the same report.
+- **Notification Trigger:** Upon successful verification, the system is assumed to trigger a message to the original reporter utilizing the existing `NotificationType.REPORT_VERIFIED` enum value.
 ---
 
 ## 5. Authority Issue Resolution
