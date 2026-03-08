@@ -1,4 +1,3 @@
-
 This page documents the dynamic behavior of the **Neighborhood Accessibility Mapper** system. Each section below represents a core use case scenario modeled using UML Sequence Diagrams.
 
 The diagrams illustrate the interaction between **Actors** (Users, Admins) and **System Components** (Objects, Services), focusing on the message flow and focus of control.
@@ -41,7 +40,17 @@ The diagrams illustrate the interaction between **Actors** (Users, Admins) and *
 ---
 
 ## 3. Submitting a New Obstacle Report
+<img width="1518" height="902" alt="sequence_diagram" src="https://github.com/user-attachments/assets/af22976a-d6ec-452b-8611-0f7df24ba738" />
 
+## Refinement Notes & Assumptions
+
+* **Deduplication Logic:** The system uses a **Proximity Service** to check a **20-meter radius** before creation; if a match is found, the user confirms the existing issue instead of creating a duplicate pin.
+* **Media Optimization:** Photos are compressed and stored via **Cloud Storage**, with the database saving only the URI to maintain high performance.
+* **Smart Status Transition:** Reports are initialized as **"Unverified"** by default, but the system triggers **Auto-Verify** if the registered user's **Trust Score** exceeds the threshold.
+* **Unique Identification:** Every submission is assigned a **Unique ID** by the database for municipal tracking and resolution.
+* **Authentication & Profile:** It is assumed the user is logged in, allowing the system to verify their identity and current trust level.
+* **Hardware & Connectivity:** The device is assumed to have active **GPS** and **Camera** permissions, with a stable network available for real-time cloud and server interaction.
+* **Spatial Infrastructure:** The central database is assumed to support **geospatial indexing** to handle proximity queries efficiently.
 ---
 
 ## 4. Community Verification (Upvoting Logic)
