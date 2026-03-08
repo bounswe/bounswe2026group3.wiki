@@ -39,3 +39,6 @@
 
 ## Class Diagram
 - [Class Diagram](https://github.com/bounswe/bounswe2026group3/wiki/Class-Diagram)
+
+## Sequence Diagrams
+- [Sequence Diagrams](https://github.com/bounswe/bounswe2026group3/wiki/Sequence-Diagrams)
