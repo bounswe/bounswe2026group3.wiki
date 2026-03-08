@@ -33,6 +33,8 @@ The diagrams illustrate the interaction between **Actors** (Users, Admins) and *
 ---
 
 ## 5. Authority Issue Resolution
+<img width="1114" height="920" alt="image" src="https://github.com/user-attachments/assets/01105f0d-a176-4f9b-b620-43c8a541227b" />
+
 
 ---
 
