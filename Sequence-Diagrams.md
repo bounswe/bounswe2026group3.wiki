@@ -53,6 +53,7 @@ The diagrams illustrate the interaction between **Actors** (Users, Admins) and *
 
 ## 6. Admin Moderation & User Banning
 
+<img width="5212" height="7700" alt="admin_moderation_sequence" src="https://github.com/user-attachments/assets/d1a0913d-f6c9-4d07-8986-a3106a4e0159" />
 
 ## Refinement Notes & Assumptions
 
