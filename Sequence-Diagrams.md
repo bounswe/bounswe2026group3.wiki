@@ -40,7 +40,7 @@ The diagrams illustrate the interaction between **Actors** (Users, Admins) and *
 ---
 
 ## 3. Submitting a New Obstacle Report
-<img width="1518" height="902" alt="sequence_diagram" src="https://github.com/user-attachments/assets/af22976a-d6ec-452b-8611-0f7df24ba738" />
+<img width="1475" height="902" alt="image" src="https://github.com/user-attachments/assets/3e58a43e-cb2e-485d-8dac-aea230bee765" />
 
 ## Refinement Notes & Assumptions
 
