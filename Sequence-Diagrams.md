@@ -30,3 +30,4 @@ The diagrams illustrate the interaction between **Actors** (Users, Admins) and *
 ---
 
 ## 7. Trust Score Update & Badge Awarding
+<img width="1338" height="1149" alt="diagram" src="https://github.com/user-attachments/assets/5a4a6d9d-490b-4ae2-ada4-95a17f3d058c" />
