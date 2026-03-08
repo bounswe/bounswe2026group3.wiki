@@ -42,6 +42,7 @@ To help you navigate our documentation, below is the structure of this Wiki. You
 * **Scenarios:** [Disabled User Route Planning](https://github.com/bounswe/bounswe2026group3/wiki/Scenario-1:-Disabled-User-Route-Planning) | [Municipality Resolution](https://github.com/bounswe/bounswe2026group3/wiki/Lab-2-Scenario-–-Municipality-Resolution) | [Volunteer Accessibility Reporting](https://github.com/bounswe/bounswe2026group3/wiki/Scenerio-2-%E2%80%90-Volunteer-Accessibility-Reporting)
 * **Use Case Diagrams:** [Disabled User](https://github.com/bounswe/bounswe2026group3/wiki/Use-Case-Diagram-(Initial)-%E2%80%90-Subgroup-%5B1%5D.) | [Municipality](https://github.com/bounswe/bounswe2026group3/wiki/Use-Case-Diagram-(Initial)-%E2%80%90-Subgroup-3) | [Volunteer](https://github.com/bounswe/bounswe2026group3/wiki/Volunteer-Accessibility-Reporting-%E2%80%90-Use-Case-Diagram) | [Final Diagram](https://github.com/bounswe/bounswe2026group3/wiki/Use-Case-Diagram-(Final))
 * [Class Diagram](https://github.com/bounswe/bounswe2026group3/wiki/Class-Diagram)
+* [Sequence Diagrams](https://github.com/bounswe/bounswe2026group3/wiki/Sequence-Diagrams)
 
 
 
