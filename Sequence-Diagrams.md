@@ -18,6 +18,7 @@ The diagrams illustrate the interaction between **Actors** (Users, Admins) and *
 ---
 
 ## 4. Community Verification (Upvoting Logic)
+<img width="1049" height="661" alt="image" src="https://github.com/user-attachments/assets/a38dd833-62ad-4f11-b83b-1ca4fc234107" />
 
 ---
 
