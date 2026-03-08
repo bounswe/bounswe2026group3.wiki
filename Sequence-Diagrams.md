@@ -7,6 +7,23 @@ The diagrams illustrate the interaction between **Actors** (Users, Admins) and *
 
 ## 1. User Registration & Profile Creation
 
+<img width="1862" height="1724" alt="image" src="https://github.com/user-attachments/assets/660396f6-c4ef-4914-b3e2-668ca6fb6b6e" />
+
+### Refinement Notes & Assumptions
+
+- **Constructor Definition:** The Sequence Diagram depicts the instantiation of `RegisteredUser` following a successful registration submission. The Class Diagram should be updated to include a constructor method: `+RegisteredUser(email: String, fullName: String, passwordHash: String)`.
+
+- **Registration Data Collection:** `GuestUser.register()` is shown triggering a self-call `collectRegistrationData()` to represent the form-filling step before credentials are submitted. This method is currently implied by the `register()` interaction but not explicitly defined in the Class Diagram. The Class Diagram should be updated to include: `+collectRegistrationData() : void` on `GuestUser`.
+
+- **Input Validation Abstraction:** The `login()` method on `RegisteredUser` is reused as the entry point for credential submission during registration. A self-call `validateInputs(email, passwordHash, fullName)` is introduced to represent pre-persistence validation logic (format checks, required fields). This should be considered a private helper method and added to the Class Diagram as: `+validateInputs(email: String, passwordHash: String, fullName: String) : Boolean`.
+
+- **MobilityProfile Factory Access:** `MobilityProfile` setup is shown as a direct creation step following account activation, called `createMobilityProfile(mobilityAid, preferences)`. The Class Diagram defines `MobilityProfile` attributes and a `0..1` association to `RegisteredUser` but includes no constructor or factory method. The Class Diagram should be updated to include: `+MobilityProfile(mobilityAid: MobilityAidType, avoidStairs: Boolean, avoidSteepSlopes: Boolean, maxSlopeGradient: Double)`.
+
+- **Missing NotificationType Value:** The welcome notification sent at the end of registration uses `NotificationType.REPORT_VERIFIED` as the closest available enum value. No `REGISTRATION_COMPLETE` value currently exists in the `NotificationType` enum. It is assumed this value will be added. The Class Diagram `NotificationType` enum should be updated to include: `REGISTRATION_COMPLETE`.
+
+- **Database Abstraction:** Since no specific Service or DAO classes exist in the Class Diagram, the `VerificationEngine` lifeline is used to represent both spam detection and trust scoring logic, acting as the controller for all validation-related data operations during registration. Internal calls such as `checkPassiveTimeout()` and `calculateValidationScore()` are represented as self-calls and should be considered private helper methods within `VerificationEngine`.
+
+
 ---
 
 ## 2. Route Calculation with Accessibility Filters
