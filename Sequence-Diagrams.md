@@ -14,6 +14,13 @@ The diagrams illustrate the interaction between **Actors** (Users, Admins) and *
 <img width="1332" height="990" alt="image" src="https://github.com/user-attachments/assets/41905325-85f2-4440-84e8-b3080043d562" />
 
 
+### Refinement Notes & Assumptions
+
+* **Constructor Definition:** The Sequence Diagram depicts the instantiation of `RouteRequest` using a `create(origin, destination)` message. The Class Diagram should be updated to include a constructor method: `+RouteRequest(origin: GeoPoint, destination: GeoPoint)`.
+* **User-Profile Access:** `RouteRequest` requires access to the user's `MobilityProfile` to apply accessibility filters. We assumed `RegisteredUser` has a public accessor method like `+getMobilityProfile()`, which is currently implied but not explicitly defined in the Class Diagram interactions.
+* **Search & Pin Return Values:** The `search()` and `dropPin()` methods in `MapView` are shown returning specific coordinate objects (`destination_point`, `origin_point`) to be used as inputs for the route request.
+* **Internal Logic Abstraction:** The `calculate()` method logic is visualized using self-calls (`checkAccessibility`, `excludePathSegment`) to represent the internal filtering algorithms required by SRS 1.2.2. These should be considered as private helper methods within the `RouteRequest` class logic.
+* **Database Abstraction:** Since no specific "Service" or "DAO" classes exist in the Class Diagram, a generic `Database` lifeline is used to represent the retrieval of `ObstacleReport` objects. `RouteRequest` acts as the controller managing this data retrieval.
 
 ---
 
