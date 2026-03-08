@@ -34,6 +34,19 @@ The diagrams illustrate the interaction between **Actors** (Users, Admins) and *
 
 ## 5. Authority Issue Resolution
 <img width="1114" height="920" alt="image" src="https://github.com/user-attachments/assets/01105f0d-a176-4f9b-b620-43c8a541227b" />
+## Refinement Notes & Assumptions
+
+- **Dashboard as Shared Resource:** The Sequence Diagram shows `InfrastructureAuthority` accessing a single shared `Dashboard` instance. This is consistent with the Class Diagram's many-to-one relationship (`InfrastructureAuthority "*" -- "1" Dashboard`), where all officers share one dashboard and filter issues individually rather than having separate dashboard instances.
+
+- **Photo Creation & Attachment:** The diagram depicts a two-step process: first creating a `Photo` object with `PhotoType = POST_REPAIR`, then attaching it to the `ObstacleReport` via `addPhoto()`. The Class Diagram's composition relationship (`ObstacleReport "1" *-- "1..*" Photo`) supports this, but the `ObstacleReport` class should be updated to include an explicit `+addPhoto(photo: Photo)` method if not already present.
+
+- **StatusChange as Audit Trail:** When the status is updated to `RESOLVED_AWAITING_VALIDATION`, a `StatusChange` object is created with `fromStatus = VERIFIED` and `toStatus = RESOLVED_AWAITING_VALIDATION`. This relies on the composition relationship (`ObstacleReport "1" *-- "*" StatusChange`) in the Class Diagram. The `StatusChange` class currently lacks a constructor; it should include `+StatusChange(from: ReportStatus, to: ReportStatus, notes: String)`.
+
+- **Mandatory Pre-conditions for Resolution:** The `alt` fragment enforces that both a post-repair photo and official notes must be provided before the status can change. This business rule is implied by SRS 1.5.3 but is not explicitly modeled in the Class Diagram. A validation method such as `-validateResolutionRequirements(): Boolean` could be added to `InfrastructureAuthority` as a private helper.
+
+- **Notification Triggering:** The `VerificationEngine` is used to trigger notifications to the original reporter and all users who previously upvoted the report. This assumes `VerificationEngine` has access to the `Interaction` records (type = UPVOTE) to identify affected users. The Class Diagram's dependency (`VerificationEngine ..> ObstacleReport`) supports reading report data, but an additional dependency on `Interaction` may be needed: `VerificationEngine ..> Interaction`.
+
+- **Repair Notes Storage:** The `addRepairNotes()` method is shown on `InfrastructureAuthority`, but the notes themselves are stored in the `StatusChange.notes` field when the status transition is recorded. No separate "RepairNotes" entity exists in the Class Diagram; the `StatusChange` class serves this purpose.
 
 
 ---
