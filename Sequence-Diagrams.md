@@ -10,11 +10,7 @@ The diagrams illustrate the interaction between **Actors** (Users, Admins) and *
 ---
 
 ## 2. Route Calculation with Accessibility Filters
-
-
-
-<img width="1205" height="1047" alt="image" src="https://github.com/user-attachments/assets/00b4a590-48ef-4998-aa87-a1c7e0d8f995" />
-
+<img width="1205" height="1047" alt="image" src="https://github.com/user-attachments/assets/7911f4ff-64c9-404a-8752-46481997f4a1" />
 
 
 ### Refinement Notes & Assumptions
