@@ -52,6 +52,25 @@ The diagrams illustrate the interaction between **Actors** (Users, Admins) and *
 ---
 
 ## 6. Admin Moderation & User Banning
+<img width="2903" height="6138" alt="admin_moderation_sequence" src="https://github.com/user-attachments/assets/8a162b92-0dc6-44ec-80a1-14a8fba61e94" />
+
+## Refinement Notes & Assumptions
+
+* **ModerationQueue as an Implicit Object:** The Class Diagram does not define a dedicated `ModerationQueue` class. In the Sequence Diagram, it is introduced as a conceptual lifeline to represent the admin's view of flagged reports. In practice, this could be implemented as a filtered query on `ObstacleReport` objects where associated `Interaction` records have `type = FLAG`. The Class Diagram may benefit from either a dedicated class or a method on `Administrator` such as `+viewModerationQueue(): List<ObstacleReport>` (which already exists).
+
+* **Flagging via Interaction:** The `flagReport()` method on `RegisteredUser` creates an `Interaction` object with `type = FLAG`. This is consistent with the Class Diagram's `InteractionType` enum which includes `FLAG`, and the `RegisteredUser` → `Interaction` ("performs") association. The flag count for a given report can be derived by counting `Interaction` records of type `FLAG` targeting that `ObstacleReport`.
+
+* **VerificationEngine for Spam Detection:** The `detectSpam()` method on `VerificationEngine` is used by the `Administrator` to assist in content review. The Class Diagram already defines this method on `VerificationEngine`. The dependency `VerificationEngine ..> ObstacleReport` supports reading report data for analysis.
+
+* **StatusChange as Audit Trail for Deletion:** When a report is deleted (status set to `CLOSED`), a `StatusChange` object is created with `fromStatus = REPORTED` and `toStatus = CLOSED` along with admin notes. This is consistent with the composition relationship `ObstacleReport "1" *-- "*" StatusChange`. The `StatusChange` class should include a constructor: `+StatusChange(from: ReportStatus, to: ReportStatus, notes: String)` — the same recommendation noted in Section 5.
+
+* **banUser() and Account Status Transition:** The `banUser()` method on `Administrator` changes the target `RegisteredUser`'s `status` attribute from `ACTIVE` to `BANNED`, using the `AccountStatus` enum. A corresponding `StatusChange`-like audit record is created for the user ban. Note: The current Class Diagram tracks `StatusChange` only for `ObstacleReport`; if user account status changes also need an audit trail, a similar mechanism (or a generalized `StatusChange`) should be introduced for `RegisteredUser`.
+
+* **suspendUser() as an Alternative Path:** The Class Diagram defines both `+banUser()` and `+suspendUser()` on `Administrator`. The Sequence Diagram models the `banUser()` path (permanent ban, `AccountStatus = BANNED`). A similar alternative flow could use `suspendUser()` with `AccountStatus = SUSPENDED` for less severe violations. This could be modeled with an `alt` fragment if needed.
+
+* **Notification with SPAM_WARNING Type:** The `NotificationType` enum includes `SPAM_WARNING`, which is used to notify the offending user about the moderation action. The `Notification` class's `+send()` method handles delivery. The diagram assumes `Notification` can be created with a recipient reference, though the Class Diagram does not explicitly show a `recipient` attribute — this could be added as `-recipient: RegisteredUser` or derived from the report's submitter.
+
+* **Database Lifeline:** As with other sequence diagrams in this project, a generic `Database` lifeline is used to represent persistence operations. This is not modeled in the Class Diagram but is necessary to show where state changes (report status, user status, interaction records, notifications) are committed.
 
 ---
 
