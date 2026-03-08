@@ -41,4 +41,10 @@ The diagrams illustrate the interaction between **Actors** (Users, Admins) and *
 ---
 
 ## 7. Trust Score Update & Badge Awarding
-<img width="1338" height="1149" alt="diagram" src="https://github.com/user-attachments/assets/5a4a6d9d-490b-4ae2-ada4-95a17f3d058c" />
+
+<img width="1338" height="1502" alt="image" src="https://github.com/user-attachments/assets/834b8cd3-a98b-4ae0-9209-38468864235a" />
+### Refinement Notes
+
+* RegisteredUser.incrementTrustScore() — New method. The class diagram defines trustScore : Integer as an attribute but has no dedicated method to modify it. This method encapsulates the trust score increment logic.
+* Database lifeline — Added to explicitly represent persistence operations. Not modeled in the class diagram but necessary to show where state changes (status, trustScore, badge, notifications) are committed.
+
