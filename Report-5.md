@@ -58,6 +58,13 @@ As per Option A, members assigned to DevOps are also part of either the Frontend
 
 ## Individual Contributions
 
+**Bora Aydemir**
+
+- Created my personal branch (`feature/stub-app-BoraAydemir-button`) and updated `config.js` and `handlers.js` to add a personalized button to the homepage.
+- Designed a new UI page (`boraaydemir.html`) formatted as a football player card and integrated TheSportsDB API to dynamically fetch and display live athletic data.
+- Opened a Pull Request to merge my individual implementation into the team's shared branch. [#72](https://github.com/bounswe/bounswe2026group3/pull/72)
+- Contributed to determining the team conventions (commit naming, branching, and merge policies). [#64](https://github.com/bounswe/bounswe2026group3/issues/64)
+
 **Ekin Kılıç:**
 - Created personal branch `feature/stub-app-ekin-button` from `feature/stub-app`
 - Implemented Button 3 ("Ekin's API") that redirects to a page calling the Random User API and displays user data (name, email, location, phone)
@@ -65,6 +72,7 @@ As per Option A, members assigned to DevOps are also part of either the Frontend
 - Modified `handlers.js` and `config.js` accordingly
 - Pushed changes and opened a pull request to merge into `feature/stub-app`
 - Wrote the Lab 5 report
+
 **Ömer Belemir Delier:**
 - Created personal branch `feature/stub-app-omerbelemir-button` from `feature/stub-app`
 - Implemented a button that navigates to a new page displaying real-time data from a public API
@@ -73,8 +81,11 @@ As per Option A, members assigned to DevOps are also part of either the Frontend
 - Followed team commit conventions (e.g., `feat:` / `fix:`) during development
 - Merged the personal branch back into `feature/stub-app` after verifying it met the team’s merge policies
 - Pulled and synchronized the `feature/stub-app` branch to ensure development started from the correct team baseline
+
 **Ulaş Sertan Kemeç**
 - Created personal branch 'feature/stub-app-UlasSertan-button' from 'feature/stub-app'
 - Implemented Button 5
 - Modified `handlers.js` and `config.js` accordingly
 - Pushed changes and opened a pull request to merge into `feature/stub-app`
+
+
