@@ -65,3 +65,9 @@ As per Option A, members assigned to DevOps are also part of either the Frontend
 - Modified `handlers.js` and `config.js` accordingly
 - Pushed changes and opened a pull request to merge into `feature/stub-app`
 - Wrote the Lab 5 report
+
+**Ulaş Sertan Kemeç**
+- Created personal branch 'feature/stub-app-UlasSertan-button' from 'feature/stub-app'
+- Implemented Button 5
+- Modified `handlers.js` and `config.js` accordingly
+- Pushed changes and opened a pull request to merge into `feature/stub-app`
