@@ -65,7 +65,14 @@ As per Option A, members assigned to DevOps are also part of either the Frontend
 - Modified `handlers.js` and `config.js` accordingly
 - Pushed changes and opened a pull request to merge into `feature/stub-app`
 - Wrote the Lab 5 report
-
+**Ömer Belemir Delier:**
+- Created personal branch `feature/stub-app-omerbelemir-button` from `feature/stub-app`
+- Implemented a button that navigates to a new page displaying real-time data from a public API
+- Developed a simple `Dockerfile` to containerize the application and ensure consistent build and runtime environment
+- Created the results page with API integration and added a brief explanation of the returned API values for users
+- Followed team commit conventions (e.g., `feat:` / `fix:`) during development
+- Merged the personal branch back into `feature/stub-app` after verifying it met the team’s merge policies
+- Pulled and synchronized the `feature/stub-app` branch to ensure development started from the correct team baseline
 **Ulaş Sertan Kemeç**
 - Created personal branch 'feature/stub-app-UlasSertan-button' from 'feature/stub-app'
 - Implemented Button 5
