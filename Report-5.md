@@ -96,4 +96,12 @@ As per Option A, members assigned to DevOps are also part of either the Frontend
 - Implemented the `onButton7Click` handler in `handlers.js` to navigate to the new page.        
 - Committed and pushed the changes to the remote branch `feature/stub-app-ArifEvren-button`.
 
+**Baran Önder**
+- Created sub-issues for Lab 5 Report
+- Created separate issue for Implementation Plan (MVP + Final Milestone)
+- Added Pull Request template (`.github/PULL_REQUEST_TEMPLATE.md`) to standardize PR descriptions across the repository
+- Implemented "Baran - Joke" button in `config.js` and `handlers.js`
+- Created `baran.html` — fetches and displays a random programming joke from JokeAPI
+- Added `Dockerfile` using nginx:alpine to serve the static app
+- Opened PR from `feature/stub-app-Baran-button` into `feature/stub-app` with proper description following team conventions
 
