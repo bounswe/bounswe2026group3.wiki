@@ -1,16 +1,18 @@
 # Lab 5 Report
 
 ## Stub App Completion
-[Whether each team member managed to finish their parts (button, Dockerfile, merge to feature/stub-app)]
+
+Each team member successfully completed their individual parts of the stub application. Every member created their own branch from `feature/stub-app`, implemented a button that redirects to a new page displaying a public API response, and merged their personal branch back into `feature/stub-app`. A Dockerfile was already included in the stub application base.
 
 ## Planning Situation
-[Brief description of your planning situation for the term]
+
+We have begun planning our term project by defining Git conventions, choosing a team structure, and assigning roles. The MVP and Final Milestone plans are still in progress and will be finalized soon.
 
 ## Conventions
 
 ### Commit Messages
 
-We follow [Conventional Commits](https://www.conventionalcommits.org/), inspired by the [[AngularJS Commit Guidelines](https://github.com/angular/angular.js/blob/master/DEVELOPERS.md#-git-commit-guidelines)](https://github.com/angular/angular.js/blob/master/DEVELOPERS.md#-git-commit-guidelines).
+We follow [Conventional Commits](https://www.conventionalcommits.org/), inspired by the [AngularJS Commit Guidelines](https://github.com/angular/angular.js/blob/master/DEVELOPERS.md#-git-commit-guidelines).
 
 Format: `<type>(<scope>): <subject>` (max 100 chars per line)
 
@@ -22,12 +24,12 @@ Format: `<type>(<scope>): <subject>` (max 100 chars per line)
 - Optional body for motivation/context, optional footer for issue references (`Closes #12`) or `BREAKING CHANGE:`
 
 ### Branch Naming
-We follow [Conventional Branching](https://conventional-branch.github.io/)
-Format: `<type>/<description>` — lowercase, hyphens only, no special characters.
+
+We follow Conventional Branching. Format: `<type>/<description>` — lowercase, hyphens only, no special characters.
 
 **Prefixes:** `feature/`, `bugfix/`, `hotfix/`, `release/`, `chore/`
 
-Example: `feature/add-login-page`, `bugfix/fix-header-bug`
+**Example:** `feature/add-login-page`, `bugfix/fix-header-bug`
 
 ### Pull Requests & Merge Policy
 
@@ -39,10 +41,27 @@ Example: `feature/add-login-page`, `bugfix/fix-header-bug`
 - Branch must be up to date with target before merging
 
 ## Team Structure and Roles
-[Team structure chosen (Option A or B) and roles assigned to each member]
+
+We chose **Option A: Specialized Sub-Teams**.
+
+| Sub-Team | Members |
+|---|---|
+| Backend | Ali, Ulaş |
+| Frontend | Ekin, Bora |
+| Mobile & DevOps | Ömer, Baran, Arif |
+
+As per Option A, members assigned to DevOps are also part of either the Frontend or Backend sub-teams, ensuring cross-functional knowledge for infrastructure tasks.
 
 ## Implementation Plan
-* Implementation Plan (MVP + Final Milestone): [Insert Link]
+
+- Implementation Plan (MVP + Final Milestone): *To be determined*
 
 ## Individual Contributions
-[See directives provided on Moodle about individual contributions]
+
+**Ekin Kılıç:**
+- Created personal branch `feature/stub-app-ekin-button` from `feature/stub-app`
+- Implemented Button 3 ("Ekin's API") that redirects to a page calling the Random User API and displays user data (name, email, location, phone)
+- Created `ekin.html` with API integration and styled output
+- Modified `handlers.js` and `config.js` accordingly
+- Pushed changes and opened a pull request to merge into `feature/stub-app`
+- Wrote the Lab 5 report
