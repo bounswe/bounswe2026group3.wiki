@@ -54,7 +54,7 @@ As per Option A, members assigned to DevOps are also part of either the Frontend
 
 ## Implementation Plan
 
-- Implementation Plan (MVP + Final Milestone): *To be determined*
+- [Implementation Plan (MVP + Final Milestone)](https://github.com/bounswe/bounswe2026group3/wiki/Milestones-Roadmap)
 
 ## Individual Contributions
 
