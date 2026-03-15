@@ -105,3 +105,10 @@ As per Option A, members assigned to DevOps are also part of either the Frontend
 - Added `Dockerfile` using nginx:alpine to serve the static app
 - Opened PR from `feature/stub-app-Baran-button` into `feature/stub-app` with proper description following team conventions
 
+**Ali Akkaya**
+
+- Created personal branch feature/stub-app-AliAkkaya-button from feature/stub-app
+- Implemented a button in config.js and handlers.js that redirects to a new page fetching data from a public API
+- Created ali-akkaya.html with API integration and styled the displayed response for readability
+- Pushed changes and opened a pull request to merge into feature/stub-app
+- Contributed to team discussions on Git conventions and branch naming policies
