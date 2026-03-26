@@ -45,4 +45,6 @@ We also planned integration tests for the full user flows and accessibility chec
 - Created a sample UI mockup for reference
 
 **Arif**
-- [To be filled]
+- Opened issue for Lab 6 Report.
+- Created API documentation for backend.
+- Discussed and confirmed the test plan.
