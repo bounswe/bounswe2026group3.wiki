@@ -32,8 +32,11 @@ We also planned integration tests for the full user flows and accessibility chec
 - Collaborated with the team to break down our Milestones Roadmap into concrete, well-defined issues on GitHub Projects.
 - Authored the Test Plan & Coverage Wiki page, outlining our comprehensive testing strategy and defining the User Acceptance Criteria (UAC) for the MVP scenarios. [#87](https://github.com/bounswe/bounswe2026group3/issues/87)
 
-**Ömer**
-- [To be filled]
+**Ömer Belemir Delier**
+- Collaborated with the team to break down our Milestones Roadmap into concrete, well-defined issues on GitHub Projects.
+- Participated in the issue partition discussions and agreed on the distribution of backend tasks
+- Opened GitHub issues based on the roadmap
+---
 
 **Baran**
 - Created and agreed on the roles for frontend team.
