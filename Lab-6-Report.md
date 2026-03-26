@@ -35,7 +35,10 @@ We also planned integration tests for the full user flows and accessibility chec
 - [To be filled]
 
 **Baran**
-- [To be filled]
+- Created and agreed on the roles for frontend team.
+- Discussed test plan
+- Opened GitHub issues based on the roadmap
+- Created a sample UI mockup for reference
 
 **Arif**
 - [To be filled]
