@@ -28,8 +28,9 @@ We also planned integration tests for the full user flows and accessibility chec
 - Created project skeleton
 
 
-**Bora**
-- [To be filled]
+**Bora Aydemir:**
+- Collaborated with the team to break down our Milestones Roadmap into concrete, well-defined issues on GitHub Projects.
+- Authored the Test Plan & Coverage Wiki page, outlining our comprehensive testing strategy and defining the User Acceptance Criteria (UAC) for the MVP scenarios.
 
 **Ömer**
 - [To be filled]
