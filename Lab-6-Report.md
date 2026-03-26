@@ -23,7 +23,10 @@ We also planned integration tests for the full user flows and accessibility chec
 - Closed Github issues related. 
 
 **Ulaş**
-- [To be filled]
+- Discussed test plan
+- Discussed issue partition.
+- Created project skeleton
+
 
 **Bora**
 - [To be filled]
