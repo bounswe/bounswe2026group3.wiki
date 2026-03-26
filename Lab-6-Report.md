@@ -17,7 +17,10 @@ We also planned integration tests for the full user flows and accessibility chec
 - Opened GitHub issues based on the roadmap
 
 **Ali**
-- [To be filled]
+- Created and agreed on the roles for backend team.
+- Examined and confirmed the test plan.
+- Participated on the team's key decisive actions. 
+- Closed Github issues related. 
 
 **Ulaş**
 - [To be filled]
