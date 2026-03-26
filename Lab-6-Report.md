@@ -1,0 +1,35 @@
+# Lab 6 Report
+
+## Test Plan & Coverage
+
+Link to Test Plan & Coverage Wiki page: [INSERT LINK]
+
+We created a test plan that covers our backend, frontend, and mobile layers. Backend tests focus on our core MVP endpoints like authentication, map data, route calculation, and obstacle reporting. Frontend tests cover the main UI components such as the map, forms, and navigation. Mobile tests handle the screens including map, login, and reporting. We also finalized our project plan.
+
+We also planned integration tests for the full user flows and accessibility checks since our app targets users with mobility constraints.
+
+## Individual Contributions
+
+**Ekin Kılıç**
+- Wrote the Lab 6 report
+- Created the test plan
+- Worked on project planning documents with the group
+- Opened GitHub issues based on the roadmap
+
+**Ali**
+- [To be filled]
+
+**Ulaş**
+- [To be filled]
+
+**Bora**
+- [To be filled]
+
+**Ömer**
+- [To be filled]
+
+**Baran**
+- [To be filled]
+
+**Arif**
+- [To be filled]
