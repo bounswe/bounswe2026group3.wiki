@@ -3,6 +3,7 @@
 - [Elicitation Questions](https://github.com/bounswe/bounswe2026group3/wiki/Elicitation-Questions-Neighborhood-Accessibility-Mapper)
 - [Requirements](https://github.com/bounswe/bounswe2026group3/wiki/Software-Requirements-Specification-(SRS))
 - [Implementation Plan](https://github.com/bounswe/bounswe2026group3/wiki/Milestones-Roadmap)
+- [Test Plan & Coverage](https://github.com/bounswe/bounswe2026group3/wiki/Test-Plan-&-Coverage)
 
 ## Team Members
 
