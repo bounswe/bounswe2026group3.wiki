@@ -44,6 +44,7 @@ To help you navigate our documentation, below is the structure of this Wiki. You
 * [Class Diagram](https://github.com/bounswe/bounswe2026group3/wiki/Class-Diagram)
 * [Sequence Diagrams](https://github.com/bounswe/bounswe2026group3/wiki/Sequence-Diagrams)
 * [Implementation Plan](https://github.com/bounswe/bounswe2026group3/wiki/Milestones-Roadmap)
+* [Test Plan & Coverage](https://github.com/bounswe/bounswe2026group3/wiki/Test-Plan-&-Coverage)
 
 
 
