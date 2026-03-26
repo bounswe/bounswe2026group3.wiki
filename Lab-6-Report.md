@@ -2,7 +2,7 @@
 
 ## Test Plan & Coverage
 
-Link to Test Plan & Coverage Wiki page: [INSERT LINK]
+[Link to Test Plan & Coverage Wiki page](https://github.com/bounswe/bounswe2026group3/wiki/Test-Plan-&-Coverage)
 
 We created a test plan that covers our backend, frontend, and mobile layers. Backend tests focus on our core MVP endpoints like authentication, map data, route calculation, and obstacle reporting. Frontend tests cover the main UI components such as the map, forms, and navigation. Mobile tests handle the screens including map, login, and reporting. We also finalized our project plan.
 
