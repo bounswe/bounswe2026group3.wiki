@@ -1,4 +1,4 @@
-Lab 8 – Weekly Meeting
+Lab 7 – Weekly Meeting
 
 Date: 01.04.2026
 Time: 20:00 – 21:00
