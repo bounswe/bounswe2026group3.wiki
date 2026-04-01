@@ -30,6 +30,7 @@
 - [2026-02-25: Weekly Meeting #2](https://github.com/bounswe/bounswe2026group3/wiki/Weekly-Meeting-%232-Report)
 - [2026-03-04: Weekly Meeting #3](https://github.com/bounswe/bounswe2026group3/wiki/Weekly-Meeting-%233-Report)
 - [2026-03-11: Weekly Meeting #4](https://github.com/bounswe/bounswe2026group3/wiki/Weekly-Meeting-%234-Report)
+- [2026-04-01: Weekly Meeting #5](https://github.com/bounswe/bounswe2026group3/wiki/Weekly-Meeting-5)
 ## Scenarios and Mock ups
 - [Disabled User Route Planning](https://github.com/bounswe/bounswe2026group3/wiki/Scenario-1:-Disabled-User-Route-Planning)
 - [Municipality Resolution](https://github.com/bounswe/bounswe2026group3/wiki/Lab-2-Scenario-–-Municipality-Resolution)
