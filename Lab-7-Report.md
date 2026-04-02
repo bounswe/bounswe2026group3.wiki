@@ -38,6 +38,6 @@
 
 **Arif:**
 - Went over the MVP demo plan and aligned on the details.
-- Checked and merged PRs [#95](https://github.com/bounswe/bounswe2026group3/pull/95) and [#108(https://github.com/bounswe/bounswe2026group3/pull/108).
+- Checked and merged PRs [#95](https://github.com/bounswe/bounswe2026group3/pull/95) and [#108](https://github.com/bounswe/bounswe2026group3/pull/108).
 - Set up the backend integration with Supabase ([#100](https://github.com/bounswe/bounswe2026group3/issues/100)).
 - Outlined the workflow for the final week before the MVP.
