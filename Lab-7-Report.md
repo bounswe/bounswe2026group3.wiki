@@ -16,11 +16,15 @@
 - Updated MobilityProfile model — replaced old MobilityAid enum with MobilityAidType (WHEELCHAIR, ELECTRIC_WHEELCHAIR,       
   WALKER, CRUTCHES, STROLLER, HAND_CART, NONE), replaced old fields with mobility_aid_type and additional_needs     
 - Created PR's, closed issues regarding the sections. Participated in the team discussion
+
 **Ulaş:** 
 - Discussed MVP Demo Plan. 
 - Solved merge conflicts for authorization branch.
-**Bora Aydemir:**
+- Solved conflicts between database and models
+- Resolved merge conflicts and fixed integration issues (DB schema mismatches, missing configurations) across multiple PRs to produce a working main branch.
+- Tested all auth endpoints (register, login, refresh, logout) end-to-end against Supabase PostgreSQL
 
+**Bora Aydemir:**
 - Planned the MVP demo structure, user scenarios, and demo data strategy including realistic pre-seeded obstacles across multiple neighborhoods to support the live presentation flow. [#105](https://github.com/bounswe/bounswe2026group3/issues/105)
 - Discussed frontend design decisions and presentation flow with the team to align the live demo with MVP scope and deployment requirements.
 
