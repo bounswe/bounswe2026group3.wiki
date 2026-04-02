@@ -16,8 +16,9 @@
 - Updated MobilityProfile model — replaced old MobilityAid enum with MobilityAidType (WHEELCHAIR, ELECTRIC_WHEELCHAIR,       
   WALKER, CRUTCHES, STROLLER, HAND_CART, NONE), replaced old fields with mobility_aid_type and additional_needs     
 - Created PR's, closed issues regarding the sections. Participated in the team discussion
-**Ulaş:** Discussed MVP Demo Plan. 
-
+**Ulaş:** 
+- Discussed MVP Demo Plan. 
+- Solved merge conflicts for authorization branch.
 **Bora Aydemir:**
 
 - Planned the MVP demo structure, user scenarios, and demo data strategy including realistic pre-seeded obstacles across multiple neighborhoods to support the live presentation flow. [#105](https://github.com/bounswe/bounswe2026group3/issues/105)
