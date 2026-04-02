@@ -18,7 +18,10 @@
 - Created PR's, closed issues regarding the sections. Participated in the team discussion
 **Ulaş:** Discussed MVP Demo Plan. 
 
-**Bora:**
+**Bora Aydemir:**
+
+- Planned the MVP demo structure, user scenarios, and demo data strategy including realistic pre-seeded obstacles across multiple neighborhoods to support the live presentation flow. [#105](https://github.com/bounswe/bounswe2026group3/issues/105)
+- Discussed frontend design decisions and presentation flow with the team to align the live demo with MVP scope and deployment requirements.
 
 **Ömer:**
 
