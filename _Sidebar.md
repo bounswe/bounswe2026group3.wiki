@@ -23,6 +23,7 @@
 - [Report 4 - Class Diagrams & Use-case Diagrams](https://github.com/bounswe/bounswe2026group3/wiki/Lab-4-Report)
 - [Report 5 - Git Workflow, Stub Application, and Planning](https://github.com/bounswe/bounswe2026group3/wiki/Report-5)
 - [Report 6 - Planning for Implementations & Tests](https://github.com/bounswe/bounswe2026group3/wiki/Lab-6-Report)
+- [Report 7 - Finalizing Plan for MVP Milestone Demo](https://github.com/bounswe/bounswe2026group3/wiki/Lab-7-Report)
 ## Weekly Meetings
 - [2026-02-18: Weekly Meeting #1](https://github.com/bounswe/bounswe2026group3/wiki/Weekly-Meeting-%231-Report)
 - [2026-02-18: Customer Meeting #1](https://github.com/bounswe/bounswe2026group3/wiki/Customer-Meeting-%231-Report)
