@@ -8,7 +8,7 @@
 
 **Ali:**
 
-**Ulaş:**
+**Ulaş:** Discussed MVP Demo Plan. 
 
 **Bora:**
 
