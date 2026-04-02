@@ -52,11 +52,21 @@ To help you navigate our documentation, below is the structure of this Wiki. You
 * **Lab Report 1:** [Requirements Elicitation & Repository Setup](https://github.com/bounswe/bounswe2026group3/wiki/Lab-1-Report)
 * **Lab Report 2:** [SRS Through Scenarios & Mock-ups](https://github.com/bounswe/bounswe2026group3/wiki/Lab-2-Report)
 * **Lab Report 3:** [From Scenarios to Use Case Diagrams](https://github.com/bounswe/bounswe2026group3/wiki/Report-3-%E2%80%90-From-Scenarios-to-Use-Case-Diagrams)
+* **Lab Report 4:** [Class Diagrams & Use-case Diagrams](https://github.com/bounswe/bounswe2026group3/wiki/Lab-4-Report)
+* **Lab Report 5:** [Git Workflow, Stub Application, and Planning](https://github.com/bounswe/bounswe2026group3/wiki/Report-5)
+* **Lab Report 6:** [Planning for Implementations & Tests](https://github.com/bounswe/bounswe2026group3/wiki/Lab-6-Report)
+* **Lab Report 7:** [Finalizing Plan for MVP Milestone Demo](https://github.com/bounswe/bounswe2026group3/wiki/Lab-7-Report)
+
+
 * **Meeting Note:** [2026-02-18: Weekly Meeting #1](https://github.com/bounswe/bounswe2026group3/wiki/Weekly-Meeting-%231-Report)
 * **Meeting Note:** [2026-02-18: Customer Meeting #1](https://github.com/bounswe/bounswe2026group3/wiki/Customer-Meeting-%231-Report)
 * **Meeting Note:** [2026-02-25: Customer Meeting #2](https://github.com/bounswe/bounswe2026group1/wiki/Meeting-with-%C3%96zlem-Han%C4%B1m)
 * **Meeting Note:** [2026-02-25: Weekly Meeting #2](https://github.com/bounswe/bounswe2026group3/wiki/Weekly-Meeting-%232-Report)
 * **Meeting Note:** [2026-03-04: Weekly Meeting #3](https://github.com/bounswe/bounswe2026group3/wiki/Weekly-Meeting-%233-Report)
+* **Meeting Note:** [2026-03-11: Weekly Meeting #4](https://github.com/bounswe/bounswe2026group3/wiki/Weekly-Meeting-%234-Report)
+* **Meeting Note:** [2026-04-01: Weekly Meeting #5](https://github.com/bounswe/bounswe2026group3/wiki/Weekly-Meeting-5)
+
+
 
 
 ---
