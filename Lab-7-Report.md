@@ -7,7 +7,12 @@
 **Ekin Kılıç:** Drafted the Lab 7 Report wiki page. Authored the MVP Demo Plan including demo structure, user scenarios, script, demo-data strategy, and role assignments. Coordinated task distribution among team members for demo preparation.
 
 **Ali:**
-
+- **1. Set up Django config from scratch — wrote settings.py, manage.py, urls.py, wsgi.py, all apps.py files, and                 
+  requirements/base.txt + dev.txt   
+- **2. Updated User model — added AccountStatus (ACTIVE, SUSPENDED, BANNED) and UserRole (GUEST, REGISTERED_USER,                 
+  TRUSTED_CONTRIBUTOR, INFRASTRUCTURE_AUTHORITY, ADMINISTRATOR) enums, plus role, account_status, reputation_points fields 
+- **3. Updated MobilityProfile model — replaced old MobilityAid enum with MobilityAidType (WHEELCHAIR, ELECTRIC_WHEELCHAIR,       
+  WALKER, CRUTCHES, STROLLER, HAND_CART, NONE), replaced old fields with mobility_aid_type and additional_needs     
 **Ulaş:** Discussed MVP Demo Plan. 
 
 **Bora:**
