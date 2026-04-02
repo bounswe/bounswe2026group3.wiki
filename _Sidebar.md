@@ -4,6 +4,7 @@
 - [Requirements](https://github.com/bounswe/bounswe2026group3/wiki/Software-Requirements-Specification-(SRS))
 - [Implementation Plan](https://github.com/bounswe/bounswe2026group3/wiki/Milestones-Roadmap)
 - [Test Plan & Coverage](https://github.com/bounswe/bounswe2026group3/wiki/Test-Plan-&-Coverage)
+- [MVP Demo Plan](https://github.com/bounswe/bounswe2026group3/wiki/MVP-Demo-Plan)
 
 ## Team Members
 
