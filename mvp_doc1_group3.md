@@ -1,25 +1,26 @@
-# Minimum Viable Product (MVP) Report
+# MVP Report
 
 ## Software Requirements Specification
-* [Link to SRS and related documents]()
+* [Link to SRS and related documents](https://github.com/bounswe/bounswe2026group3/wiki/Software-Requirements-Specification-(SRS))
 
 ## Software Design (UML Diagrams)
 
 ### Class Diagram
-* [Link to Class Diagram]()
+* [Link to Class Diagram](https://github.com/bounswe/bounswe2026group3/wiki/Class-Diagram)
 
 ### Use Case Diagrams
-* [Link to Use Case Diagram 1]()
-* [Link to Use Case Diagram 2]()
-* [Link to Use Case Diagram N]()
+* [Link to Use Case Diagram 1](https://github.com/bounswe/bounswe2026group3/wiki/Use-Case-Diagram-(Initial)-%E2%80%90-Subgroup-%5B1%5D.)
+* [Link to Use Case Diagram 2](https://github.com/bounswe/bounswe2026group3/wiki/Use-Case-Diagram-(Initial)-%E2%80%90-Subgroup-3)
+* [Link to Use Case Diagram 3](https://github.com/bounswe/bounswe2026group3/wiki/Volunteer-Accessibility-Reporting-%E2%80%90-Use-Case-Diagram)
+* [Link to Use Case Diagram Final](https://github.com/bounswe/bounswe2026group3/wiki/Use-Case-Diagram-(Final))
 
 ### Sequence Diagrams
-* [Link to Sequence Diagram 1]()
-* [Link to Sequence Diagram 2]()
-* [Link to Sequence Diagram N]()
+* [Link to Sequence Diagrams](https://github.com/bounswe/bounswe2026group3/wiki/Sequence-Diagrams)
 
 ## Scenarios and Mockups
-* [Link to related documents]()
+* [Link to Scenarios and Mockups 1](https://github.com/bounswe/bounswe2026group3/wiki/Scenario-1:-Disabled-User-Route-Planning)
+* [Link to Scenarios and Mockups 2](https://github.com/bounswe/bounswe2026group3/wiki/Lab-2-Scenario-%E2%80%93-Municipality-Resolution)
+* [Link to Scenarios and Mockups 3](https://github.com/bounswe/bounswe2026group3/wiki/Scenerio-2-%E2%80%90-Volunteer-Accessibility-Reporting)
 
 ## Project Plan, Communication Plan, Responsibility Assignment Matrix
 * [Link to related documents]()
