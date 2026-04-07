@@ -5,6 +5,7 @@
 - [Implementation Plan](https://github.com/bounswe/bounswe2026group3/wiki/Milestones-Roadmap)
 - [Test Plan & Coverage](https://github.com/bounswe/bounswe2026group3/wiki/Test-Plan-&-Coverage)
 - [MVP Demo Plan](https://github.com/bounswe/bounswe2026group3/wiki/MVP-Demo-Plan)
+- [MVP Report 1](https://github.com/bounswe/bounswe2026group3/wiki/mvp_doc1_group3)
 
 ## Team Members
 
