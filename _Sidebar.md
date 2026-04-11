@@ -52,3 +52,6 @@
 
 ## Sequence Diagrams
 - [Sequence Diagrams](https://github.com/bounswe/bounswe2026group3/wiki/Sequence-Diagrams)
+
+## Milestone Review
+- [Milestone D6-D7](https://github.com/bounswe/bounswe2026group3/wiki/D6.-Milestone-Review)
