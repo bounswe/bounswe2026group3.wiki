@@ -9,4 +9,4 @@ Computer engineering enthusiast focused on building modern, reliable software.
 - Football
 ### Goal
 - Develop products used worldwide and continuously grow as a software engineer.
-- Create Tuna Tuğcu Fan Club (BUTuna)
+- Co-create Tuna Tuğcu Fan Club (BUTuna) with [@BrKn001](https://github.com/BrKn001)
