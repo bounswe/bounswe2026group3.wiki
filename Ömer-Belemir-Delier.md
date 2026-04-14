@@ -1,4 +1,3 @@
-[text](url)
 Ömer Belemir Delier
 
 About
