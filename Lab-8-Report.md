@@ -7,7 +7,6 @@
 [Insert Link to the wiki page "Project Retrospective"]
 
 ## Individual Contributions
-*(See template on Moodle for the required format)*
 
 * **Ali Akkaya:** [Insert contribution here]
 * **Ulaş Sertan Kemeç:** [Insert contribution here]
