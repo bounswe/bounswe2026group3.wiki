@@ -1,6 +1,6 @@
 ## Project
 
-- [Elicitation Questions](https://github.com/bounswe/bounswe2026group3/wiki/Elicitation-Questions-Neighborhood-Accessibility-Mapper)
+- [Elicitation Questions](https://github.com/bounswe/bounswe2026group3/wiki/Elicitation-Questions-Neighborhood-https://github.com/bounswe/bounswe2026group3/wiki/_newAccessibility-Mapper)
 - [Requirements](https://github.com/bounswe/bounswe2026group3/wiki/Software-Requirements-Specification-(SRS))
 - [Implementation Plan](https://github.com/bounswe/bounswe2026group3/wiki/Milestones-Roadmap)
 - [Test Plan & Coverage](https://github.com/bounswe/bounswe2026group3/wiki/Test-Plan-&-Coverage)
@@ -8,7 +8,7 @@
 - [Communication Plan](https://github.com/bounswe/bounswe2026group3/wiki/Communication-Plan)
 - [Responsibility Assignment Matrix](https://github.com/bounswe/bounswe2026group3/wiki/Responsibility-Assignment-Matrix-(RAM))
 - [MVP Report 1](https://github.com/bounswe/bounswe2026group3/wiki/mvp_doc1_group3)
-- [Use of Standars)(https://github.com/bounswe/bounswe2026group3/wiki/Use-of-Standards)
+- [Use of Standars](https://github.com/bounswe/bounswe2026group3/wiki/Use-of-Standards)
 
 ## Team Members
 
