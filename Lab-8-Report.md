@@ -39,6 +39,3 @@ Here is the link for [Project Retrospective](https://github.com/bounswe/bounswe2
 - Opened issues [#177](https://github.com/bounswe/bounswe2026group3/issues/177), [#181](https://github.com/bounswe/bounswe2026group3/issues/181), [#183](https://github.com/bounswe/bounswe2026group3/issues/183), and [#184](https://github.com/bounswe/bounswe2026group3/issues/184) for the Pre-Final milestone, covering the authority resolve report endpoint, authority dashboard UI, report lifecycle decay automation, and upvote/flag UI on obstacle detail respectively.
 - Wrote the [Use of Standards](https://github.com/bounswe/bounswe2026group3/wiki) wiki page (Lab 8 Part I), documenting the project's use of [GeoJSON (RFC 7946)](https://datatracker.ietf.org/doc/html/rfc7946), [Schema.org](https://schema.org), [W3C WCAG 2.1](https://www.w3.org/TR/WCAG21/), [JWT (RFC 7519)](https://datatracker.ietf.org/doc/html/rfc7519), and [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html). 
 - Participated in the Part III discussion on how these standards are applied in the project.
-
-
--
