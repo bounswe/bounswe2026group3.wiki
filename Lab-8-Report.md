@@ -14,6 +14,7 @@ Here is the link for [Project Retrospective](https://github.com/bounswe/bounswe2
 **Ekin Kılıç:**
 - Opened the following issues for the next milestone: Account suspend / ban endpoints [BACKEND], Admin moderation UI [FRONTEND], Push notification system [BACKEND], Password reset flow [BACKEND], E2E smoke test suite [QA].
 - Created the Project Retrospective wiki page and wrote its content.
+- Actively participated in post-demo discussions with the teaching assistants and synthesized insights from our recent customer meeting. Played a key role in evaluating the feedback for the MVP demo to determine which features and requirements to include or exclude moving forward.
 
 **Bora Aydemir:**
 
