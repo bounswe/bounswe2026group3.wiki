@@ -16,5 +16,9 @@ Here is the link for [Project Retrospective](https://github.com/bounswe/bounswe2
 - Created the Project Retrospective wiki page and wrote its content.
 * **Bora Aydemir:** [Insert contribution here]
 * **Ömer Belemir Delier:** [Insert contribution here]
-* **Baran Önder:** [Insert contribution here]
+* **Baran Önder:** 
+  * Participated in the project retrospective and Final Milestone planning discussions.
+  * Created GitHub issues for the Lab 8 report deliverables.
+  * Opened new task issues for the remaining work toward the Final Milestone.
+  * Updated the project roadmap to reflect the newly created issues and revised plan.
 * **Arif Evren:** [Insert contribution here]
