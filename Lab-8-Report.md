@@ -4,7 +4,7 @@
 Here is the link for [Use of Standards](https://github.com/bounswe/bounswe2026group3/wiki/Use-of-Standards) page.
 
 ## Project Retrospective
-Here is the link for [Project Retrospective](https://github.com/bounswe/bounswe2026group3/wiki/Project-Retrospective)
+Here is the link for [Project Retrospective](https://github.com/bounswe/bounswe2026group3/wiki/Project-Retrospective) page.
 
 ## Individual Contributions
 
