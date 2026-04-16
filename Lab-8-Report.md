@@ -9,7 +9,10 @@ Here is the link for [Project Retrospective](https://github.com/bounswe/bounswe2
 ## Individual Contributions
 
 * **Ali Akkaya:** [Insert contribution here]
-* **Ulaş Sertan Kemeç:** [Insert contribution here]
+* **Ulaş Sertan Kemeç:**
+  * Actively participated in post-demo discussions with the teaching assistants and synthesized insights from our recent customer meeting. Contributed to evaluating MVP demo feedback to determine which features and requirements to prioritize for the final milestone.
+  * Collaborated on shaping the "Revised Plan" toward the final milestone. Contributed to breaking down high-level feature areas into small, independently pickable issues to enable parallel work across the team.
+  * Opened the following issues for the next milestone: [Issue #171](https://github.com/bounswe/bounswe2026group3/issues/171) Moderation queue API [BACKEND], [Issue #174](https://github.com/bounswe/bounswe2026group3/issues/174) Push notification system [BACKEND], [Issue #179](https://github.com/bounswe/bounswe2026group3/issues/179) Auto-decay: transition stale reports to PASSIVE [BACKEND], [Issue #168a](https://github.com/bounswe/bounswe2026group3/issues/168) Community resolution confirmation endpoint [BACKEND], [Issue #165](https://github.com/bounswe/bounswe2026group3/issues/165) Report lifecycle automation [BACKEND].
 
 **Ekin Kılıç:**
 - Opened the following issues for the next milestone: Account suspend / ban endpoints [BACKEND], Admin moderation UI [FRONTEND], Push notification system [BACKEND], Password reset flow [BACKEND], E2E smoke test suite [QA].
