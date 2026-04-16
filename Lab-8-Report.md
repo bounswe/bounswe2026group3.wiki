@@ -8,7 +8,7 @@ Here is the link for [Project Retrospective](https://github.com/bounswe/bounswe2
 
 ## Individual Contributions
 
-* **Ali Akkaya:** 
+**Ali Akkaya:** 
 - Coordinated Lab 8 deliverables and ensured alignment across team members
 - Contributed to refining the revised project plan based on MVP feedback and feasibility
 - Supported issue creation by defining clear and consistent technical requirements
