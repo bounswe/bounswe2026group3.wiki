@@ -8,7 +8,12 @@ Here is the link for [Project Retrospective](https://github.com/bounswe/bounswe2
 
 ## Individual Contributions
 
-* **Ali Akkaya:** [Insert contribution here]
+* **Ali Akkaya:** 
+-Coordinated Lab 8 deliverables and ensured alignment across team members
+-Contributed to refining the revised project plan based on MVP feedback and feasibility
+-Supported issue creation by defining clear and consistent technical requirements
+-Helped prioritize features and clarify scope for the final milestone
+-Reviewed repository structure and maintained consistency between development and roadmap
 * **Ulaş Sertan Kemeç:**
   * Actively participated in post-demo discussions with the teaching assistants and synthesized insights from our recent customer meeting. Contributed to evaluating MVP demo feedback to determine which features and requirements to prioritize for the final milestone.
   * Collaborated on shaping the "Revised Plan" toward the final milestone. Contributed to breaking down high-level feature areas into small, independently pickable issues to enable parallel work across the team.
