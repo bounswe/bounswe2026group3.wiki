@@ -7,7 +7,6 @@
 - [MVP Demo Plan](https://github.com/bounswe/bounswe2026group3/wiki/MVP-Demo-Plan)
 - [Communication Plan](https://github.com/bounswe/bounswe2026group3/wiki/Communication-Plan)
 - [Responsibility Assignment Matrix](https://github.com/bounswe/bounswe2026group3/wiki/Responsibility-Assignment-Matrix-(RAM))
-- [MVP Report 1](https://github.com/bounswe/bounswe2026group3/wiki/mvp_doc1_group3)
 - [Use of Standards](https://github.com/bounswe/bounswe2026group3/wiki/Use-of-Standards)
 - [Project Retrospective](https://github.com/bounswe/bounswe2026group3/wiki/Project-Retrospective)
 
@@ -57,4 +56,5 @@
 - [Sequence Diagrams](https://github.com/bounswe/bounswe2026group3/wiki/Sequence-Diagrams)
 
 ## Milestone Review
+- [Milestone D1-D5](https://github.com/bounswe/bounswe2026group3/wiki/mvp_doc1_group3)
 - [Milestone D6-D7](https://github.com/bounswe/bounswe2026group3/wiki/D6.-Milestone-Review)
