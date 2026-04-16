@@ -21,8 +21,6 @@ Here is the link for [Project Retrospective](https://github.com/bounswe/bounswe2
 - Collaborated on shaping the "Revised Plan" toward the final milestone. Translated high-level strategic decisions and customer expectations into actionable tasks by directly opening [Issue #170](https://github.com/bounswe/bounswe2026group3/issues/170), [Issue #180](https://github.com/bounswe/bounswe2026group3/issues/180), [Issue #182](https://github.com/bounswe/bounswe2026group3/issues/182), [Issue #185](https://github.com/bounswe/bounswe2026group3/issues/185), and [Issue #186](https://github.com/bounswe/bounswe2026group3/issues/186) to guide the team's upcoming sprint.
 - Conducted peer reviews of the team's generated content for this lab, ensuring that the "Project Retrospective" and "Use of Standards" deliverables accurately reflected our team's actual progress, architectural decisions, and future roadmap.
 
-
-* **Ömer Belemir Delier:** [Insert contribution here]
 * **Baran Önder:** 
   * Participated in the project retrospective and Final Milestone planning discussions.
   * Created GitHub issues for the Lab 8 report deliverables.
