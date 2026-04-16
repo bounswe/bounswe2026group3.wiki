@@ -14,7 +14,14 @@ Here is the link for [Project Retrospective](https://github.com/bounswe/bounswe2
 **Ekin Kılıç:**
 - Opened the following issues for the next milestone: Account suspend / ban endpoints [BACKEND], Admin moderation UI [FRONTEND], Push notification system [BACKEND], Password reset flow [BACKEND], E2E smoke test suite [QA].
 - Created the Project Retrospective wiki page and wrote its content.
-* **Bora Aydemir:** [Insert contribution here]
+
+**Bora Aydemir:**
+
+- Actively participated in post-demo discussions with the teaching assistants and synthesized insights from our recent customer meeting. Played a key role in evaluating the feedback for the MVP demo to determine which features and requirements to include or exclude moving forward.
+- Collaborated on shaping the "Revised Plan" toward the final milestone. Translated high-level strategic decisions and customer expectations into actionable tasks by directly opening [Issue #170](https://github.com/bounswe/bounswe2026group3/issues/170), [Issue #180](https://github.com/bounswe/bounswe2026group3/issues/180), [Issue #182](https://github.com/bounswe/bounswe2026group3/issues/182), [Issue #185](https://github.com/bounswe/bounswe2026group3/issues/185), and [Issue #186](https://github.com/bounswe/bounswe2026group3/issues/186) to guide the team's upcoming sprint.
+- Conducted peer reviews of the team's generated content for this lab, ensuring that the "Project Retrospective" and "Use of Standards" deliverables accurately reflected our team's actual progress, architectural decisions, and future roadmap.
+
+
 * **Ömer Belemir Delier:** [Insert contribution here]
 * **Baran Önder:** 
   * Participated in the project retrospective and Final Milestone planning discussions.
