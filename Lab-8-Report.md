@@ -10,7 +10,10 @@ Here is the link for [Project Retrospective](https://github.com/bounswe/bounswe2
 
 * **Ali Akkaya:** [Insert contribution here]
 * **Ulaş Sertan Kemeç:** [Insert contribution here]
-* **Ekin Kılıç:** [Insert contribution here]
+
+**Ekin Kılıç:**
+- Opened the following issues for the next milestone: Account suspend / ban endpoints [BACKEND], Admin moderation UI [FRONTEND], Push notification system [BACKEND], Password reset flow [BACKEND], E2E smoke test suite [QA].
+- Created the Project Retrospective wiki page and wrote its content.
 * **Bora Aydemir:** [Insert contribution here]
 * **Ömer Belemir Delier:** [Insert contribution here]
 * **Baran Önder:** [Insert contribution here]
