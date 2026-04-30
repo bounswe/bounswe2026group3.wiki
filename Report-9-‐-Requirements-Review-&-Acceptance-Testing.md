@@ -468,3 +468,21 @@ Each test below follows the structured test document format introduced in the le
 
 ### Ömer Belemir Delier
 - **Data Strategy** — Together with Bora Aydemir, I wrote the data strategy section. I outlined our approach to test data accumulation, discussed the trade-offs around manual versus programmatic data generation, and defined the validation methodologies to ensure test data reflects realistic usage scenarios.
+
+
+### Ali Akkaya                                                                
+                                                   
+  - Backend Implementation — I implemented #196 (PR #203), adding           
+  reporterId, userUpvoted, and userFlagged to GET /api/map/obstacles/{id}/
+  so the obstacle detail UI can disable upvote/flag on own reports and      
+  restore already-upvoted state. Includes select_related("reporter") to
+  avoid an N+1 and five new tests.
+  - Code Review — I reviewed PR #144 (Mobility Profile endpoint) as the
+  assigned reviewer and flagged URL namespace placement, field-name drift   
+  with the existing register flow, a race condition in the POST
+  duplicate-check (500 instead of 409), and the matching frontend path      
+  update.                                                             
+  - Deployment Fixes — I landed production deploy fixes on deploy/production
+   (commit ab870e4): --legacy-peer-deps for the frontend Docker build,      
+  dynamic PORT for Railway, and removal of a duplicate users URL namespace
+  causing routing collisions. 
