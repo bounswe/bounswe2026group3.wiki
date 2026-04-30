@@ -268,10 +268,9 @@ A user-controlled toggle that shows or hides Passive Reports on the map interfac
 *(This section defines what the system does in the background, rules, and algorithms.)*
 
 ### 1.2.1 General Visualization & User Interface
-* **1.2.1.1:** The system shall display an interactive geospatial map covering the MVP Scope (Boğaziçi University North/South Campuses) as the default interface upon launch.
-* **1.2.1.2:** The system shall render standard geographic base layers (e.g., roads, building footprints, green areas) to provide context for accessibility overlays.
-* **1.2.1.3:** The system shall hide Indoor Obstacle markers until the map zoom level exceeds the predefined "High-Detail" threshold.
-* **1.2.1.4:** The system shall render "Passive" reports with a distinct, semi-transparent visual style on the map to differentiate them from active issues.
+* **1.2.1.1:** The system shall render standard geographic base layers (e.g., roads, building footprints, green areas) to provide context for accessibility overlays.
+* **1.2.1.2:** The system shall hide Indoor Obstacle markers until the map zoom level exceeds the predefined "High-Detail" threshold.
+* **1.2.1.3:** The system shall render "Passive" reports with a distinct, semi-transparent visual style on the map to differentiate them from active issues.
 
 ### 1.2.2 Routing Engine Logic
 * **1.2.2.1:** The system shall calculate routes using a graph based on outdoor street networks.
