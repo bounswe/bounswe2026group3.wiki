@@ -498,3 +498,15 @@ Each test below follows the structured test document format introduced in the le
 - Wrote the Requirements Review section of the lab report, covering the current
   implementation status of all requirements, the final delivery commitment, and the
   plan to address every remaining gap.
+
+### Ulaş Sertan Kemeç
+
+- Reviewed all functional and non-functional requirements individually, identified missing,
+  incorrect, and ambiguous entries, and applied the necessary corrections and clarifications.
+
+- Identified untracked requirements with no corresponding issues and opened the missing
+  GitHub issues to ensure full coverage before final delivery.
+
+- Wrote the Requirements Review section of the lab report, covering the current
+  implementation status of all requirements, the final delivery commitment, and the
+  plan to address every remaining gap.
