@@ -117,29 +117,29 @@ Validates: SRS 1.1.8
 
 
 
-## 3. Data Strategy
+## Data Strategy
 
-### 3.1 Test Data Accumulation Strategy
+### Test Data Accumulation Strategy
 
 The test data strategy is layered across three sources, each serving a different testing need:
 
-#### 3.1.1 Pre-Seeded Synthetic Data (Primary)
+#### Pre-Seeded Synthetic Data (Primary)
 
 Before running tests, a team member will manually populate the database with a representative set of users, reports, and obstacles to ensure the necessary pre-conditions are in place. This includes accounts covering all defined roles and reports spanning all obstacle categories and lifecycle states.
 
 For data that does not depend on real-world photos — such as user accounts with varying Trust Score values or reports already in a specific lifecycle state — it may be feasible to generate these programmatically to save time. However, for obstacle reports specifically, since the system requires at least one real photograph as evidence, a fully automated approach is unlikely to be practical. In that case, team members will manually submit a set of representative reports through the app using real photos taken in the field, and these will serve as the baseline test dataset.
 
-#### 3.1.2 Live Data from Dev Team Contributions
+#### Live Data from Dev Team Contributions
 
 During the weeks before the final milestone demo, all team members will actively use the deployed app to submit real obstacle reports using their own devices and GPS locations across a wider area. This produces organic, realistic data that reflects actual usage patterns — including varied photo quality, real GPS coordinate precision drift, and natural obstacle distribution across different urban environments.
 
-#### 3.1.3 Automated Test Fixtures
+#### Automated Test Fixtures
 
 For the automated backend test suite, each test module creates its own isolated fixtures using framework-level scoping. This prevents test interference and ensures tests remain fully independent of one another.
 
 ---
 
-### 3.2 Synthetic vs. Existing Datasets
+### Synthetic vs. Existing Datasets
 
 Synthetic data is the primary approach because accessibility obstacle data, by definition, must be crowdsourced and cannot be sourced from a pre-existing dataset. The routing engine uses OpenStreetMap data for the street network, which is the one real-world dataset incorporated directly. All obstacle, user, and interaction data is generated specifically for the test environment to guarantee coverage of edge cases and lifecycle states that may not appear organically in a short testing window.
 
@@ -147,7 +147,7 @@ To test the community verification and Trust Score flows, team members will manu
 
 ---
 
-### 3.3 Test Data Validation Methodologies
+### Test Data Validation Methodologies
 
 The following methods are used to validate that test data reflects realistic usage scenarios:
 
