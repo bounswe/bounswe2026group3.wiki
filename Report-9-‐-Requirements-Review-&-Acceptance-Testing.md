@@ -158,7 +158,128 @@ The following methods are used to validate that test data reflects realistic usa
 - **Geographic distribution check:** Seeded obstacle coordinates are reviewed to confirm they are spread across different sub-areas of the test region, avoiding artificial clustering that would not reflect real-world usage.
 
 ## Example Acceptance Tests
-[Write your acceptance tests]
+Each test below follows the **Given / When / Then** format and is traceable to a specific SRS requirement. Tests cover both happy paths (✅) and edge cases (⚠️).
+
+---
+
+### ET-01 — Ali Akkaya: Successful User Registration ✅ Happy Path
+**Requirement:** SRS 1.1.1.3, 1.1.1.4
+**Type:** Happy Path
+
+| | |
+|---|---|
+| **Given** | A visitor has no existing account and is on the registration page |
+| **When** | They enter full name `Ali Test`, email `ali.test@boun.edu.tr`, birth date `2000-05-15`, and password `Secure#2026`, then click "Register" |
+| **Then** | The account is created, the user is redirected to the map view, and a success confirmation is displayed |
+
+**Pass Condition:** User is redirected to the map and can immediately log in with the registered credentials.
+**Fail Condition:** An error is shown, the account is not created, or the user is not redirected.
+
+---
+
+### ET-02 — Bora Aydemir: Obstacle Report Blocked Without Photo ⚠️ Edge Case
+**Requirement:** SRS 1.1.5.4
+**Type:** Edge Case
+
+| | |
+|---|---|
+| **Given** | A registered user is logged in and has the obstacle reporting form open with GPS location set |
+| **When** | They fill in category `Broken Ramp`, add a description, but submit the form **without uploading any photo** |
+| **Then** | The submission is rejected and an error message is shown: *"At least one photo is required"* |
+
+**Pass Condition:** Form does not submit; error message is clearly displayed.
+**Fail Condition:** Report is created without a photo, or no error feedback is given.
+
+---
+
+### ET-03 — Ömer Belemir Delier: Route Avoids a Confirmed Obstacle ✅ Happy Path
+**Requirement:** SRS 1.2.2.1, 1.2.3.3
+**Type:** Happy Path
+
+| | |
+|---|---|
+| **Given** | A confirmed obstacle exists on the direct path between South Gate and Kennedy Lodge, and the user has a Wheelchair mobility profile |
+| **When** | The user requests a route from `South Gate` to `Kennedy Lodge` |
+| **Then** | The returned route does not pass through the blocked segment and provides an accessible alternative path |
+
+**Pass Condition:** Route visibly bypasses the obstacle segment; no stairs or blocked paths are included.
+**Fail Condition:** Route passes through the confirmed obstacle, or no alternative is returned.
+
+---
+
+### ET-04 — Arif Evren: Trust Score Increments After Report Is Verified ✅ Happy Path
+**Requirement:** SRS 1.2.5.2
+**Type:** Happy Path
+
+| | |
+|---|---|
+| **Given** | User `arif.test@boun.edu.tr` has a Trust Score of 0 and one report in "Unverified" status; the Verification Threshold is 3 |
+| **When** | Three other registered users each upvote the report |
+| **Then** | The report transitions to "Confirmed Obstacle", Arif's Trust Score increases by 1, and a push notification is sent to Arif |
+
+**Pass Condition:** Trust Score = 1, report status = "Confirmed Obstacle", notification delivered.
+**Fail Condition:** Score stays at 0, status does not change, or notification is not sent.
+
+---
+
+### ET-05 — Ulaş Sertan Kemeç: Resolve Issue Without Photo Is Blocked ⚠️ Edge Case
+**Requirement:** SRS 1.1.7.4
+**Type:** Edge Case
+
+| | |
+|---|---|
+| **Given** | An Infrastructure Authority user is logged in and a verified obstacle report is open in the dashboard |
+| **When** | The user clicks "Mark as Resolved" and attempts to confirm the status change **without uploading a post-repair photo** |
+| **Then** | The status change is blocked and a warning is displayed: *"A post-repair photo is required to mark this issue as resolved"* |
+
+**Pass Condition:** Issue status remains unchanged; warning message is shown.
+**Fail Condition:** Issue is marked as resolved without a photo being attached.
+
+---
+
+### ET-06 — Ekin Kılıç: Passive Report Is Not Treated as an Obstacle in Routing ⚠️ Edge Case
+**Requirement:** SRS 1.2.2.3, 1.2.3.2
+**Type:** Edge Case
+
+| | |
+|---|---|
+| **Given** | A report on a path segment has transitioned to "Passive" status (no interactions within the inactivity period), and it lies on the shortest route between North Campus Entrance and the Rectorate Building |
+| **When** | A user requests a route between those two points |
+| **Then** | The route uses the shortest path through the passive-report segment, since passive reports are excluded from the routing graph |
+
+**Pass Condition:** Route passes through the segment; passive report is not treated as a blockage.
+**Fail Condition:** Route unnecessarily avoids the segment as if the passive report were an active obstacle.
+
+---
+
+### ET-07 — Baran Önder: Suspended User Cannot Log In ⚠️ Edge Case
+**Requirement:** SRS 1.1.8.3
+**Type:** Edge Case
+
+| | |
+|---|---|
+| **Given** | An Admin has suspended the account `spammer@test.com` via the admin panel |
+| **When** | The suspended user attempts to log in with their valid email and password |
+| **Then** | Login is denied and a message is displayed: *"Your account has been suspended"* |
+
+**Pass Condition:** Login fails with an informative suspension message; user cannot access any features.
+**Fail Condition:** Suspended user is able to log in, or the error message is absent or misleading.
+
+---
+
+## Traceability Summary
+
+| Test ID | Team Member | Feature | Path Type | SRS Requirement |
+|---|---|---|---|---|
+| ET-01 | Ali Akkaya | Registration | Happy Path | 1.1.1.3, 1.1.1.4 |
+| ET-02 | Bora Aydemir | Obstacle Reporting | Edge Case | 1.1.5.4 |
+| ET-03 | Ömer Belemir Delier | Route Planning | Happy Path | 1.2.2.1, 1.2.3.3 |
+| ET-04 | Arif Evren | Trust & Gamification | Happy Path | 1.2.5.2 |
+| ET-05 | Ulaş Sertan Kemeç | Infrastructure Authority | Edge Case | 1.1.7.4 |
+| ET-06 | Ekin Kılıç | Routing / Report Lifecycle | Edge Case | 1.2.2.3, 1.2.3.2 |
+| ET-07 | Baran Önder | Admin Operations | Edge Case | 1.1.8.3 |
+
+---
 
 ## Individual Contributions
 
