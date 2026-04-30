@@ -221,7 +221,7 @@ A user-controlled toggle that shows or hides Passive Reports on the map interfac
 * **1.1.2.3:** An unregistered user shall be able to set temporary routing preferences (e.g., "Avoid Stairs") for a single session.
 * **1.1.2.4:** A registered user shall be able to save frequent destinations (e.g., "Home", "Work") to their profile.
 * **1.1.2.5:** A registered user shall be able to view their earned badges (e.g., Trusted Contributor) on their profile page.
-* **1.1.2.6:** A user shall be able to toggle system notifications (on/off) from their settings.
+* **1.1.2.6:** A registered user shall be able to enable or disable in-app notifications from their profile settings
 
 ### 1.1.3 Map Interaction & Discovery
 * **1.1.3.1:** A user shall be able to pan and browse the interactive map freely.
@@ -299,8 +299,9 @@ A user-controlled toggle that shows or hides Passive Reports on the map interfac
 
 ### 1.2.6 Data Moderation & Alerts
 * **1.2.6.1:** The system shall automatically flag user accounts that submit a high volume of unverified reports within a short timeframe as "Potential Spam".
-* **1.2.6.2:** The system shall trigger an asynchronous push notification to the original reporter when their report achieves "Confirmed Obstacle" status.
-* **1.2.6.3:** The system shall trigger an asynchronous push notification to the original reporter and upvoters when the issue is marked as "Resolved" by an Infrastructure Authority.
+* **1.2.6.2:** The system shall asynchronously create an in-app notification record for the original reporter when their report transitions to "Confirmed Obstacle" status
+* **1.2.6.3:** The system shall asynchronously create in-app notification records for the original reporter and all users who have upvoted the report when its status transitions to "Resolved – Awaiting Validation".
+* **1.2.6.4:** The system shall provide an authenticated endpoint for users to retrieve their notification list ordered by most recent first.
 
 
 # Non-Functional Requirements —
