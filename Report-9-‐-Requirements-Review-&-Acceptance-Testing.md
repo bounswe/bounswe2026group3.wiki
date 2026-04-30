@@ -32,21 +32,6 @@ We split the remaining requirements into weekly chunks across the GitHub issues 
 Each issue has clear acceptance criteria and is assigned by area (backend, frontend, mobile). Backend items that other features depend on (like trust score and the upvote endpoint) are scheduled first so the frontend work in later weeks does not get blocked. We also added an E2E smoke test suite in the final week to catch integration issues before the demo rather than during it.
 
 
-[13:30, 30.04.2026] Arif: # Acceptance Testing Strategy
-## Neighborhood Accessibility Mapper — CMPE354 Group 3
-
----
-
-## 1. Overview
-
-Acceptance testing is the final validation gate before a system is released to its intended users. It answers the core question: "Did we build the right thing?" — confirming the system meets the expectations and requirements agreed upon with stakeholders, not merely that the internals work correctly.
-
-For the *Neighborhood Accessibility Mapper*, acceptance testing is especially critical because the platform's primary users include people with mobility challenges who depend on the accuracy and reliability of accessibility data for safe navigation. A failure in this system has real-world consequences, so verifying correct behavior from the user's perspect…
-[13:39, 30.04.2026] Arif: # Testing Strategy
-## Neighborhood Accessibility Mapper — CMPE354 Group 3
-
----
-
 ## Acceptance Testing Strategy
 
 ## 1. Purpose
