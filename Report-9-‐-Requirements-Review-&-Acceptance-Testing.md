@@ -2,36 +2,165 @@
 
 ## Requirements Review
 
-After the MVP milestone, we revisited our original requirements and decided which ones to prioritize for the final delivery. The core flows (registration, login, map view, obstacle reporting, and route planning) are already in place, so for this phase we focused on the requirements that make the platform feel like a real community-driven accessibility tool rather than just a basic reporting app.
+### Status Legend
 
-### Requirements we will cover for final delivery
+| Symbol | Meaning |
+|--------|---------|
+| ✅ Done | Fully implemented and working |
+| 🟡 Partial | Code exists but incomplete or in mock mode |
+| 🔜 Issue opened | Not yet implemented; issue created, targeting final delivery |
 
-- **Infrastructure Authority role** — A dedicated dashboard and resolve flow for authority users, so reported obstacles can be marked as "Resolved – Awaiting Validation" with a post-repair photo.
-- **Richer obstacle reports** — More detailed report fields, including indoor context with building name and floor information for indoor obstacles.
-- **Upvote and flag system** — Authenticated users can upvote reports they confirm and flag ones they suspect are spam. Reports auto-confirm once they reach the upvote threshold.
-- **Trust Score and badges** — Users gain trust score when their reports get confirmed and lose it when their reports are deleted as spam. The "Trusted Contributor" badge is shown on the profile, and trusted contributors hit the auto-confirm threshold faster.
-- **Spam reporting and moderation** — Flagged reports above a threshold appear in an admin moderation queue where they can be reviewed and deleted.
-- **Passive reports and lifecycle** — Reports with no activity decay to PASSIVE automatically, and resolved reports move to CLOSED after community confirmation. The map filters these out by default.
-- **Account suspension and banning** — Admins can suspend or ban accounts that abuse the system, with optional reason notes.
-- **Push and in-app notifications** — Users get notified when their report is confirmed or marked as resolved by an authority.
-- **Password reset** — Carried over from the MVP backlog, the full forgot-password and reset flow.
+---
 
-### Requirements we are deprioritizing
+## Current Status Assessment
 
-We are scoping down a few things to keep the timeline realistic. Real push delivery via FCM/APNs will likely stay as a stretch goal — for the final demo, in-app notifications stored in the backend should be enough to demonstrate the flow. Indoor obstacle support will be display-only (distinct icons, zoom-gated), since indoor reports are already excluded from routing on the backend and full indoor routing is out of scope.
+### 1.1.1 Registration & Authentication
 
-### Plan to address remaining work
+| ID | Requirement | Status | Notes |
+|----|-------------|--------|-------|
+| 1.1.1.1 | Guest can browse the map without an account | 🟡 Partial | MapView internally supports guest mode (guest preferences overlay exists), but `_layout.tsx` redirects unauthenticated users to `/auth/login` before they reach the map. The routing gate needs to be lifted. |
+| 1.1.1.2 | Guest can view existing obstacle pins | 🟡 Partial | Same root cause as 1.1.1.1 — obstacle fetching and rendering is implemented but unreachable for guests. |
+| 1.1.1.3 | Register with email, full name, and birth date | ✅ Done | Fully implemented in `app/auth/register.tsx` with field-level validation. |
+| 1.1.1.4 | Secure password required on registration | ✅ Done | Minimum 8-character validation enforced on the frontend. |
+| 1.1.1.5 | Login with email and password | ✅ Done | Fully implemented with token-based auth and secure storage. |
+| 1.1.1.6 | Logout | ✅ Done | Logout button on the profile tab clears tokens. |
+| 1.1.1.7 | Password reset via email | 🔜 Issue opened | `forgot-password.tsx` is currently a "Coming soon" stub. Issue created for final delivery. |
 
-We split the remaining requirements into weekly chunks across the GitHub issues we opened:
+---
 
-— Password reset, trust score logic, and the trusted contributor threshold. These are foundational and unblock other features.
-— Upvote and flag endpoints, the matching UI on the obstacle detail screen, indoor report fields, and the auto-decay job for stale reports. The authority resolve and list endpoints also start here.
-— Authority dashboard UI, community resolution confirmation, indoor markers on the map, admin moderation API, and account suspend/ban endpoints.
-— Admin moderation UI, notification system, CLOSED report exclusion from the map and routing, default active-only map view, and the test work (E2E smoke tests plus frontend coverage for auth and map).
+### 1.1.2 Profile & Accessibility Preferences
 
-Each issue has clear acceptance criteria and is assigned by area (backend, frontend, mobile). Backend items that other features depend on (like trust score and the upvote endpoint) are scheduled first so the frontend work in later weeks does not get blocked. We also added an E2E smoke test suite in the final week to catch integration issues before the demo rather than during it.
+| ID | Requirement | Status | Notes |
+|----|-------------|--------|-------|
+| 1.1.2.1 | Create a permanent Mobility Profile | 🟡 Partial | UI fully built (`MobilityProfileCard`), but the API integration is in mock mode (`MOCK=true`). Needs backend endpoint connection. |
+| 1.1.2.2 | Select primary mobility aid type | ✅ Done | 7 aid types available (Wheelchair, Electric Wheelchair, Walker, Crutches, Stroller, Hand Cart, None). |
+| 1.1.2.3 | Guest temporary routing preferences | 🟡 Partial | Guest preferences are implemented inside MapView but unreachable because guests are redirected to login. Resolving 1.1.1.1 unblocks this. |
+| 1.1.2.4 | Save frequent destinations ("Home", "Work") | 🔜 Issue opened | Not implemented. Backend and frontend issues created for final delivery. |
+| 1.1.2.5 | View earned badges on profile | 🔜 Issue opened | Marked as "future feature – milestone 2" in the codebase. Issue created to implement for final delivery. |
+| 1.1.2.6 | Toggle system notifications on/off | 🔜 Issue opened | Requirements updated and clarified. Backend and frontend issues created. |
 
+---
 
+### 1.1.3 Map Interaction & Discovery
+
+| ID | Requirement | Status | Notes |
+|----|-------------|--------|-------|
+| 1.1.3.1 | Pan and browse the map freely | ✅ Done | Leaflet map fully interactive on both web and native. |
+| 1.1.3.2 | Zoom in and out | ✅ Done | Standard Leaflet zoom controls. |
+| 1.1.3.3 | Click obstacle marker to view details | ✅ Done | Navigates to `report/[id].tsx` with photo carousel and interaction bar. |
+| 1.1.3.4 | View indoor obstacles at high zoom | ✅ Done | `HIGH_DETAIL_ZOOM` threshold implemented; indoor markers rendered with distinct "i" label. |
+| 1.1.3.5 | Toggle passive reports visibility | 🟡 Partial | API accepts `includePassive` parameter; a UI toggle button is missing from the map interface. Issue created. |
+| 1.1.3.6 | Search for location by text | ✅ Done | Nominatim autocomplete with debounced search. |
+| 1.1.3.7 | Manually drop a pin on the map | ✅ Done | Pin drop mode implemented in MapView. |
+
+---
+
+### 1.1.4 Route Planning
+
+| ID | Requirement | Status | Notes |
+|----|-------------|--------|-------|
+| 1.1.4.1 | Manually select a starting point | ✅ Done | Supported via search, pin drop, or current location. |
+| 1.1.4.2 | Manually select a destination point | ✅ Done | Same input methods as origin. |
+| 1.1.4.3 | Request route calculation | ✅ Done | `POST /api/routes/calculate` called with user accessibility preferences. |
+| 1.1.4.4 | View route as a static visual path | ✅ Done | Route rendered as a Polyline on the Leaflet map. |
+| 1.1.4.5 | View textual summary (distance, time) | 🔜 Issue opened | API already returns `distance`, `estimatedTime`, and `avoidedObstaclesCount`. UI panel not yet implemented. Issue created for final delivery. |
+
+---
+
+### 1.1.5 Obstacle Reporting
+
+| ID | Requirement | Status | Notes |
+|----|-------------|--------|-------|
+| 1.1.5.1 | Initiate report at current GPS location | ✅ Done | Expo Location integration with permission request. |
+| 1.1.5.2 | Categorize report as Outdoor or Indoor | ✅ Done | Two-tab context selector in ReportForm. |
+| 1.1.5.3 | Select an obstacle category | ✅ Done | 6 outdoor + 5 indoor categories. |
+| 1.1.5.4 | Upload at least one photograph | ✅ Done | PhotoPicker with camera/gallery support (up to 3 photos). Photo requirement is enforced. |
+| 1.1.5.5 | Add a text description | ✅ Done | Description field present in ReportForm. |
+
+---
+
+### 1.1.6 Verification & Community Moderation
+
+| ID | Requirement | Status | Notes |
+|----|-------------|--------|-------|
+| 1.1.6.1 | Upvote (Confirm) a report | ✅ Done | InteractionBar with optimistic UI and server sync. Disabled for report owner. |
+| 1.1.6.2 | Flag a report as inaccurate | ✅ Done | Same InteractionBar. |
+| 1.1.6.3 | Propose resolution by uploading a "Resolved" photo | 🔜 Issue opened | ConfirmResolutionButton exists but only transitions status — no photo upload flow for resolution evidence. Issue created for final delivery. |
+| 1.1.6.4 | View status timeline (Reported → Resolved → Validating → Confirmed) | 🟡 Partial | Status badge shown on report detail; a visual sequential timeline component is not implemented. Issue created for final delivery. |
+
+---
+
+### 1.1.7 Infrastructure Authority Operations
+
+| ID | Requirement | Status | Notes |
+|----|-------------|--------|-------|
+| 1.1.7.1 | Authority dashboard for issue management | 🔜 Issue opened | No dedicated authority view exists in the frontend. Issue created for final delivery. |
+| 1.1.7.2 | Filter reports by status | 🔜 Issue opened | Depends on authority dashboard (1.1.7.1). |
+| 1.1.7.3 | Mark issue as "Resolved – Awaiting Validation" | 🔜 Issue opened | Depends on authority dashboard (1.1.7.1). |
+| 1.1.7.4 | Upload post-repair verification photo | 🔜 Issue opened | Depends on authority dashboard (1.1.7.1). |
+| 1.1.7.5 | Append official repair notes | 🔜 Issue opened | Depends on authority dashboard (1.1.7.1). |
+
+---
+
+### 1.1.8 Administrator Operations
+
+| ID | Requirement | Status | Notes |
+|----|-------------|--------|-------|
+| 1.1.8.1 | View queue of flagged reports | 🔜 Issue opened | No admin panel in the frontend. Issue created for final delivery. |
+| 1.1.8.2 | Permanently delete malicious reports | 🔜 Issue opened | Depends on admin panel (1.1.8.1). |
+| 1.1.8.3 | Suspend or ban user accounts | 🔜 Issue opened | Depends on admin panel (1.1.8.1). |
+
+---
+
+### 1.2 System Requirements (frontend-relevant)
+
+| ID | Requirement | Status | Notes |
+|----|-------------|--------|-------|
+| 1.2.1.1 | Default map view: Boğaziçi University campus | 🟡 Partial | Map renders correctly but default center coordinates targeting Boğaziçi need verification. Issue created. |
+| 1.2.1.2 | Render standard geographic base layers | ✅ Done | TileLayer active on both web and native. |
+| 1.2.1.3 | Hide indoor markers below high-detail zoom threshold | ✅ Done | Implemented via `HIGH_DETAIL_ZOOM` constant. |
+| 1.2.1.4 | Passive reports rendered with distinct semi-transparent style | 🟡 Partial | `includePassive` API param works; distinct visual styling for passive markers needs verification. Issue created. |
+| 1.2.3.1 | New reports start with "Unverified" status | 🟡 Known MVP deviation | **Intentional:** reports currently start as VERIFIED for MVP testing. Will be reverted to UNVERIFIED before final delivery. |
+| 1.2.4 | Resolution/Validation workflow with notification trigger | 🟡 Partial | ConfirmResolutionButton handles status transition; notification delivery not yet wired. Covered by 1.2.6 issues. |
+| 1.2.5 | Trust Score displayed on profile | 🟡 Partial | Trust score badge visible on profile screen; backend scoring logic and badge thresholds tracked separately. |
+| 1.2.6.2–1.2.6.4 | Async notifications on status changes + notification list endpoint | 🔜 Issue opened | Requirements updated and clarified. Backend and frontend issues created. |
+
+---
+
+### Non-Functional Requirements
+
+| ID | Requirement | Status | Notes |
+|----|-------------|--------|-------|
+| NFR-1.1 | Available as a web application | ✅ Done | Expo web build active. |
+| NFR-1.2 | Available as a mobile application | ✅ Done | iOS and Android via Expo. |
+| NFR-2.1 | Map renders without perceptible delay | 🟡 Partial | Leaflet with debounced obstacle fetching; not formally benchmarked. |
+| NFR-2.2 | Routes computed within a reasonable time frame | 🟡 Partial | Frontend displays results correctly; response time depends on backend routing engine performance. |
+| NFR-2.3 | Handles concurrent users without degradation | 🟡 Partial | Backend concern; frontend has no artificial bottlenecks. |
+| NFR-4.1 | WCAG 2.1 Level AA | 🔜 Issue opened | No explicit accessibility attributes or ARIA roles currently. Issue created for final delivery. |
+| NFR-4.2 | Usable on desktop and mobile screen sizes | ✅ Done | Web and native builds both functional. |
+| NFR-4.3 | Operable with screen readers | 🔜 Issue opened | No accessibility labels or semantic roles in components yet. Issue created for final delivery. |
+| NFR-4.4 | First-time user can submit a report without training | ✅ Done | ReportForm is self-guided with clear category selection and GPS auto-fill. |
+| NFR-5.1 | Authentication required before data modification | ✅ Done | Token check enforced on all mutation calls. |
+| NFR-5.2 | All data transmitted over encrypted connections | ✅ Done | Production backend on HTTPS (Render.com). |
+| NFR-5.3 | Role-based access control | 🟡 Partial | Citizen/guest separation implemented. Authority and Admin role UIs tracked under 1.1.7 and 1.1.8 issues. |
+| NFR-6.1 | Explicit user permission to access device location | ✅ Done | `expo-location` permission request before any GPS use. |
+| NFR-6.2 | No PII exposed for reporting users | 🟡 Partial | Reporter identity is not surfaced in the UI; full audit pending. |
+| NFR-7.1 | Works on all major modern browsers | ✅ Done | React/Expo web. |
+| NFR-7.2 | Supports current iOS and Android versions | ✅ Done | Expo managed workflow. |
+
+---
+
+## Requirements Covered for Final Delivery
+
+The table below shows the delivery path for every item that is not yet fully implemented.
+
+### Immediate actions — unblock multiple requirements
+
+| Action | Unlocks |
+|--------|---------|
+| Fix guest routing in `_layout.tsx` to allow unauthenticated map access | 1.1.1.1, 1.1.1.2, 1.1.2.3 |
+| Disable mock mode in `src/api/mobilityProfile.ts` and connect to real endpoint | 1.1.2.1 |
+| Revert report initial status from VERIFIED to UNVERIFIED | 1.2.3.1 |
 ## Acceptance Testing Strategy
 
 ## 1. Purpose
