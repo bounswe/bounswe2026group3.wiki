@@ -162,6 +162,12 @@ The following methods are used to validate that test data reflects realistic usa
 
 ## Individual Contributions
 
+### Bora Aydemir
+
+- Helped organize the Lab 9 documentation by opening the Wiki page and the main report issue [#197](https://github.com/bounswe/bounswe2026group3/issues/197)
+- Contributed to writing the Data Strategy section of the Lab 9 Report [#205](https://github.com/bounswe/bounswe2026group3/issues/205)
+- Drafted an example acceptance test for the Acceptance Testing section [#206](https://github.com/bounswe/bounswe2026group3/issues/206)
+
 ### Ekin Kılıç
 
 - **Requirements Review** — I wrote the requirements review section for the milestone. I went through our original requirements together with the issue list we opened for this phase, decided which ones we will realistically cover for the final delivery (authority role, upvote/flag, trust score and badges, spam moderation, passive reports, suspend/ban), and noted the ones we are scoping down (real push delivery, full indoor routing). 
