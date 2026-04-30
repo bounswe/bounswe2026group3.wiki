@@ -287,28 +287,42 @@ The following methods are used to validate that test data reflects realistic usa
 - **Geographic distribution check:** Seeded obstacle coordinates are reviewed to confirm they are spread across different sub-areas of the test region, avoiding artificial clustering that would not reflect real-world usage.
 
 ## Example Acceptance Tests
-Each test below follows the **Given / When / Then** format and is traceable to a specific SRS requirement. Tests cover both happy paths (✅) and edge cases (⚠️).
+
+Each test below follows the structured test document format introduced in the lecture (Test Case ID, Module, Designed By, Priority, Pre/Post-conditions, Test Data, Steps, Expected Result, Status), combined with a **Given / When / Then** narrative for readability. Tests are traceable to specific SRS requirements and cover both happy paths (✅) and edge cases (⚠️).
 
 ---
 
-### ET-01 — Ali Akkaya: Successful User Registration ✅ Happy Path
-**Requirement:** SRS 1.1.1.3, 1.1.1.4
-**Type:** Happy Path
+### ET-01 — Successful User Registration ✅
+
+**Test Case ID:** TC_AT_01 | **Module:** Authentication / Registration | **Designed By:** Ali Akkaya | **Date Designed:** 2026-04-30 | **Priority:** High | **Type:** Happy Path | **Requirement:** SRS 1.1.1.3, 1.1.1.4 | **Automated:** No | **Dependencies:** None
+
+**Description:** Verify that a new visitor can successfully register with valid credentials and is redirected to the map view.
+
+**Pre-condition:** The visitor has no existing account and is on the registration page; the registration service is available.
+
+**Test Data:** Full name `Ali Test`, email `ali.test@boun.edu.tr`, birth date `2000-05-15`, password `Secure#2026`
 
 | | |
 |---|---|
 | **Given** | A visitor has no existing account and is on the registration page |
-| **When** | They enter full name `Ali Test`, email `ali.test@boun.edu.tr`, birth date `2000-05-15`, and password `Secure#2026`, then click "Register" |
+| **When** | They enter the test data above and click "Register" |
 | **Then** | The account is created, the user is redirected to the map view, and a success confirmation is displayed |
 
-**Pass Condition:** User is redirected to the map and can immediately log in with the registered credentials.
-**Fail Condition:** An error is shown, the account is not created, or the user is not redirected.
+**Expected Result:** User is redirected to the map and can immediately log in with the registered credentials.
+**Post-condition:** A new user record exists in the database; the user has an active session.
+**Pass / Fail Conditions:** Pass if redirected to map and login works; fail if an error is shown, the account is not created, or the user is not redirected.
 
 ---
 
-### ET-02 — Bora Aydemir: Obstacle Report Blocked Without Photo ⚠️ Edge Case
-**Requirement:** SRS 1.1.5.4
-**Type:** Edge Case
+### ET-02 — Obstacle Report Blocked Without Photo ⚠️
+
+**Test Case ID:** TC_AT_02 | **Module:** Obstacle Reporting | **Designed By:** Bora Aydemir | **Date Designed:** 2026-04-30 | **Priority:** High | **Type:** Edge Case | **Requirement:** SRS 1.1.5.4 | **Automated:** No | **Dependencies:** TC_AT_01 (user must be registered)
+
+**Description:** Verify that the obstacle reporting form rejects submissions without a photo and shows an informative error message.
+
+**Pre-condition:** A registered user is logged in and has the obstacle reporting form open with GPS location set.
+
+**Test Data:** Category = `Broken Ramp`; Description = provided; Photo = *(none uploaded)*
 
 | | |
 |---|---|
@@ -316,14 +330,21 @@ Each test below follows the **Given / When / Then** format and is traceable to a
 | **When** | They fill in category `Broken Ramp`, add a description, but submit the form **without uploading any photo** |
 | **Then** | The submission is rejected and an error message is shown: *"At least one photo is required"* |
 
-**Pass Condition:** Form does not submit; error message is clearly displayed.
-**Fail Condition:** Report is created without a photo, or no error feedback is given.
+**Expected Result:** Form does not submit; error message is clearly displayed.
+**Post-condition:** No new obstacle report exists in the database; the form remains open with entered data preserved.
+**Pass / Fail Conditions:** Pass if the report is not created and the error is shown; fail if the report is created without a photo, or no error feedback is given.
 
 ---
 
-### ET-03 — Ömer Belemir Delier: Route Avoids a Confirmed Obstacle ✅ Happy Path
-**Requirement:** SRS 1.2.2.1, 1.2.3.3
-**Type:** Happy Path
+### ET-03 — Route Avoids a Confirmed Obstacle ✅
+
+**Test Case ID:** TC_AT_03 | **Module:** Routing Engine | **Designed By:** Ömer Belemir Delier | **Date Designed:** 2026-04-30 | **Priority:** High | **Type:** Happy Path | **Requirement:** SRS 1.2.2.1, 1.2.3.3 | **Automated:** No | **Dependencies:** A confirmed obstacle exists in the routing graph
+
+**Description:** Verify that routing for a Wheelchair mobility profile bypasses confirmed obstacles on the direct path.
+
+**Pre-condition:** A confirmed obstacle exists on the direct path between South Gate and Kennedy Lodge; the user is logged in with a Wheelchair mobility profile selected.
+
+**Test Data:** Origin = `South Gate`; Destination = `Kennedy Lodge`; Mobility profile = `Wheelchair`
 
 | | |
 |---|---|
@@ -331,14 +352,21 @@ Each test below follows the **Given / When / Then** format and is traceable to a
 | **When** | The user requests a route from `South Gate` to `Kennedy Lodge` |
 | **Then** | The returned route does not pass through the blocked segment and provides an accessible alternative path |
 
-**Pass Condition:** Route visibly bypasses the obstacle segment; no stairs or blocked paths are included.
-**Fail Condition:** Route passes through the confirmed obstacle, or no alternative is returned.
+**Expected Result:** Route visibly bypasses the obstacle segment; no stairs or blocked paths are included.
+**Post-condition:** The routing engine returns a valid alternative path; no state changes to the obstacle data.
+**Pass / Fail Conditions:** Pass if the alternative route excludes the obstacle and is wheelchair-accessible; fail if the route passes through the confirmed obstacle, or no alternative is returned.
 
 ---
 
-### ET-04 — Arif Evren: Trust Score Increments After Report Is Verified ✅ Happy Path
-**Requirement:** SRS 1.2.5.2
-**Type:** Happy Path
+### ET-04 — Trust Score Increments After Report Is Verified ✅
+
+**Test Case ID:** TC_AT_04 | **Module:** Reputation / Verification | **Designed By:** Arif Evren | **Date Designed:** 2026-04-30 | **Priority:** Medium | **Type:** Happy Path | **Requirement:** SRS 1.2.5.2 | **Automated:** No | **Dependencies:** Three additional registered users available for upvoting
+
+**Description:** Verify that a report transitions to "Confirmed Obstacle" once the verification threshold is reached, the reporter's Trust Score increases, and a notification is sent.
+
+**Pre-condition:** User `arif.test@boun.edu.tr` has Trust Score = 0 and one report in "Unverified" status; the Verification Threshold is 3; three other registered users are available.
+
+**Test Data:** Reporter = `arif.test@boun.edu.tr`; Initial Trust Score = `0`; Threshold = `3`; Upvoters = three distinct registered users
 
 | | |
 |---|---|
@@ -346,14 +374,21 @@ Each test below follows the **Given / When / Then** format and is traceable to a
 | **When** | Three other registered users each upvote the report |
 | **Then** | The report transitions to "Confirmed Obstacle", Arif's Trust Score increases by 1, and a push notification is sent to Arif |
 
-**Pass Condition:** Trust Score = 1, report status = "Confirmed Obstacle", notification delivered.
-**Fail Condition:** Score stays at 0, status does not change, or notification is not sent.
+**Expected Result:** Trust Score = 1, report status = "Confirmed Obstacle", notification delivered.
+**Post-condition:** Report status is permanently updated; Trust Score change is persisted; notification is logged in the system.
+**Pass / Fail Conditions:** Pass if all three changes occur (status, score, notification); fail if score stays at 0, status does not change, or notification is not sent.
 
 ---
 
-### ET-05 — Ulaş Sertan Kemeç: Resolve Issue Without Photo Is Blocked ⚠️ Edge Case
-**Requirement:** SRS 1.1.7.4
-**Type:** Edge Case
+### ET-05 — Resolve Issue Without Photo Is Blocked ⚠️
+
+**Test Case ID:** TC_AT_05 | **Module:** Authority Dashboard | **Designed By:** Ulaş Sertan Kemeç | **Date Designed:** 2026-04-30 | **Priority:** High | **Type:** Edge Case | **Requirement:** SRS 1.1.7.4 | **Automated:** No | **Dependencies:** A verified obstacle report exists in the dashboard
+
+**Description:** Verify that an Infrastructure Authority cannot mark an issue as resolved without uploading a post-repair photo.
+
+**Pre-condition:** An Infrastructure Authority user is logged in; a verified obstacle report is open in the dashboard.
+
+**Test Data:** User role = `Infrastructure Authority`; Action = `Mark as Resolved`; Post-repair photo = *(none uploaded)*
 
 | | |
 |---|---|
@@ -361,29 +396,43 @@ Each test below follows the **Given / When / Then** format and is traceable to a
 | **When** | The user clicks "Mark as Resolved" and attempts to confirm the status change **without uploading a post-repair photo** |
 | **Then** | The status change is blocked and a warning is displayed: *"A post-repair photo is required to mark this issue as resolved"* |
 
-**Pass Condition:** Issue status remains unchanged; warning message is shown.
-**Fail Condition:** Issue is marked as resolved without a photo being attached.
+**Expected Result:** Issue status remains unchanged; warning message is shown.
+**Post-condition:** Report status remains "Verified"; no resolution record is created.
+**Pass / Fail Conditions:** Pass if the status change is blocked and the warning is shown; fail if the issue is marked as resolved without a photo being attached.
 
 ---
 
-### ET-06 — Ekin Kılıç: Passive Report Is Not Treated as an Obstacle in Routing ⚠️ Edge Case
-**Requirement:** SRS 1.2.2.3, 1.2.3.2
-**Type:** Edge Case
+### ET-06 — Passive Report Is Not Treated as an Obstacle in Routing ⚠️
+
+**Test Case ID:** TC_AT_06 | **Module:** Routing Engine | **Designed By:** Ekin Kılıç | **Date Designed:** 2026-04-30 | **Priority:** Medium | **Type:** Edge Case | **Requirement:** SRS 1.2.2.3, 1.2.3.2 | **Automated:** No | **Dependencies:** A report has aged into "Passive" status
+
+**Description:** Verify that reports in "Passive" status are excluded from the routing graph and do not affect shortest-path calculations.
+
+**Pre-condition:** A report on a path segment has transitioned to "Passive" status (no interactions within the inactivity period); the segment lies on the shortest route between North Campus Entrance and the Rectorate Building.
+
+**Test Data:** Origin = `North Campus Entrance`; Destination = `Rectorate Building`; Segment status = `Passive`
 
 | | |
 |---|---|
-| **Given** | A report on a path segment has transitioned to "Passive" status (no interactions within the inactivity period), and it lies on the shortest route between North Campus Entrance and the Rectorate Building |
+| **Given** | A report on a path segment has transitioned to "Passive" status, and it lies on the shortest route between North Campus Entrance and the Rectorate Building |
 | **When** | A user requests a route between those two points |
 | **Then** | The route uses the shortest path through the passive-report segment, since passive reports are excluded from the routing graph |
 
-**Pass Condition:** Route passes through the segment; passive report is not treated as a blockage.
-**Fail Condition:** Route unnecessarily avoids the segment as if the passive report were an active obstacle.
+**Expected Result:** Route passes through the segment; passive report is not treated as a blockage.
+**Post-condition:** No state change to the passive report; the routing engine returns the shortest valid path.
+**Pass / Fail Conditions:** Pass if the route uses the segment and is the shortest path; fail if the route unnecessarily avoids the segment as if the passive report were an active obstacle.
 
 ---
 
-### ET-07 — Baran Önder: Suspended User Cannot Log In ⚠️ Edge Case
-**Requirement:** SRS 1.1.8.3
-**Type:** Edge Case
+### ET-07 — Suspended User Cannot Log In ⚠️
+
+**Test Case ID:** TC_AT_07 | **Module:** Authentication / Admin | **Designed By:** Baran Önder | **Date Designed:** 2026-04-30 | **Priority:** High | **Type:** Edge Case | **Requirement:** SRS 1.1.8.3 | **Automated:** No | **Dependencies:** Admin has previously suspended the target account
+
+**Description:** Verify that a suspended user is denied login and shown an informative suspension message.
+
+**Pre-condition:** An Admin has suspended the account `spammer@test.com` via the admin panel; the account credentials remain valid.
+
+**Test Data:** Email = `spammer@test.com`; Password = *(valid suspended credentials)*; Account status = `Suspended`
 
 | | |
 |---|---|
@@ -391,24 +440,9 @@ Each test below follows the **Given / When / Then** format and is traceable to a
 | **When** | The suspended user attempts to log in with their valid email and password |
 | **Then** | Login is denied and a message is displayed: *"Your account has been suspended"* |
 
-**Pass Condition:** Login fails with an informative suspension message; user cannot access any features.
-**Fail Condition:** Suspended user is able to log in, or the error message is absent or misleading.
-
----
-
-## Traceability Summary
-
-| Test ID | Team Member | Feature | Path Type | SRS Requirement |
-|---|---|---|---|---|
-| ET-01 | Ali Akkaya | Registration | Happy Path | 1.1.1.3, 1.1.1.4 |
-| ET-02 | Bora Aydemir | Obstacle Reporting | Edge Case | 1.1.5.4 |
-| ET-03 | Ömer Belemir Delier | Route Planning | Happy Path | 1.2.2.1, 1.2.3.3 |
-| ET-04 | Arif Evren | Trust & Gamification | Happy Path | 1.2.5.2 |
-| ET-05 | Ulaş Sertan Kemeç | Infrastructure Authority | Edge Case | 1.1.7.4 |
-| ET-06 | Ekin Kılıç | Routing / Report Lifecycle | Edge Case | 1.2.2.3, 1.2.3.2 |
-| ET-07 | Baran Önder | Admin Operations | Edge Case | 1.1.8.3 |
-
----
+**Expected Result:** Login fails with an informative suspension message; user cannot access any features.
+**Post-condition:** No session is created for the suspended account; the failed attempt may be logged for audit.
+**Pass / Fail Conditions:** Pass if login is denied and the suspension message is shown; fail if the suspended user is able to log in, or the error message is absent or misleading.
 
 ## Individual Contributions
 
