@@ -297,7 +297,7 @@ Each test below follows the **Given / When / Then** format and is traceable to a
 
 ### Arif Evren
 
-- **Example Acceptance Test** — I wrote an acceptance test (ET-04) covering the trust score behavior after a report is verified by the community. It checks that when three registered users upvote an unverified report, the reporter's Trust Score increments by 1 and the report transitions to "Confirmed Obstacle" status, confirming the gamification logic specified in SRS 1.2.5.2. [206](https://github.com/bounswe/bounswe2026group3/issues/206)
+- **Example Acceptance Test** — I wrote an acceptance test (ET-04) covering the trust score behavior after a report is verified by the community. It checks that when three registered users upvote an unverified report, the reporter's Trust Score increments by 1 and the report transitions to "Confirmed Obstacle" status, confirming the gamification logic specified in SRS 1.2.5.2. [#206](https://github.com/bounswe/bounswe2026group3/issues/206)
 
 - **Acceptance Testing Strategy** — I wrote the acceptance testing strategy section for the lab. I defined the acceptance criteria, identified the relevant user roles for testing, and derived five end-to-end acceptance test scenarios covering the core user journeys of the platform — including accessible route planning, obstacle reporting and community verification, municipality resolution workflow, guest user access, and admin moderation. Each scenario was traced back to the corresponding SRS requirements. [#202](https://github.com/bounswe/bounswe2026group3/issues/202)
 
