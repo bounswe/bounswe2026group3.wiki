@@ -40,4 +40,9 @@ Each issue has clear acceptance criteria and is assigned by area (backend, front
 [Write your acceptance tests]
 
 ## Individual Contributions
-*[See directives provided on Moodle about individual contributions]*
+
+### Ekin Kılıç
+
+- **Requirements Review** — I wrote the requirements review section for the milestone. I went through our original requirements together with the issue list we opened for this phase, decided which ones we will realistically cover for the final delivery (authority role, upvote/flag, trust score and badges, spam moderation, passive reports, suspend/ban), and noted the ones we are scoping down (real push delivery, full indoor routing). 
+
+- **Example Acceptance Test** — I wrote my acceptance test in the format introduced in the lecture.
