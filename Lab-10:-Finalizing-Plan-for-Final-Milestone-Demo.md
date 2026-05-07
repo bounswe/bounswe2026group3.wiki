@@ -1,7 +1,11 @@
+## Final Demo Plan
+
+[Final Demo Plan](https://github.com/bounswe/bounswe2026group3/wiki/Final-Demo-Plan)
+
 ## Individual Contributions
 
 ### Bora Aydemir
-- Collaborated with team members on the creation and organization of the Final Demo Plan.
+- Collaborated with team members on the creation and organization of the Final Demo Plan. [#225](https://github.com/bounswe/bounswe2026group3/issues/225)
 
 ### Arif Evren
 - Discussed with team members on the creation and organization of the Final Demo Plan.
