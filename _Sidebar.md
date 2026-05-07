@@ -31,6 +31,7 @@
 - [Report 7 - Finalizing Plan for MVP Milestone Demo](https://github.com/bounswe/bounswe2026group3/wiki/Lab-7-Report)
 - [Report 8 - Standards & Plan Revision](https://github.com/bounswe/bounswe2026group3/wiki/Lab-8-Report)
 - [Report 9 - Requirements Review & Acceptance Testing](https://github.com/bounswe/bounswe2026group3/wiki/Report-9-%E2%80%90-Requirements-Review-&-Acceptance-Testing)
+- [Report 10 - Finalizing Plan for Final Milestone Demo](https://github.com/bounswe/bounswe2026group3/wiki/Lab-10:-Finalizing-Plan-for-Final-Milestone-Demo)
 ## Weekly Meetings
 - [2026-02-18: Weekly Meeting #1](https://github.com/bounswe/bounswe2026group3/wiki/Weekly-Meeting-%231-Report)
 - [2026-02-18: Customer Meeting #1](https://github.com/bounswe/bounswe2026group3/wiki/Customer-Meeting-%231-Report)
