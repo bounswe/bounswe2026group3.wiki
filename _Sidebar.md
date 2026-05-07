@@ -9,7 +9,7 @@
 - [Responsibility Assignment Matrix](https://github.com/bounswe/bounswe2026group3/wiki/Responsibility-Assignment-Matrix-(RAM))
 - [Use of Standards](https://github.com/bounswe/bounswe2026group3/wiki/Use-of-Standards)
 - [Project Retrospective](https://github.com/bounswe/bounswe2026group3/wiki/Project-Retrospective)
-
+- [Final Demo Plan](https://github.com/bounswe/bounswe2026group3/wiki/Final-Demo-Plan)
 ## Team Members
 
 - [Ekin Kilic](https://github.com/bounswe/bounswe2026group3/wiki/Ekin-K%C4%B1l%C4%B1%C3%A7)
