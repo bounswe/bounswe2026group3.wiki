@@ -1,268 +1,195 @@
-# Final Demo Plan — AccessMap
+# Lab 10 – Final Milestone Demo Plan
 
-## Demo Structure
+## 1. User Scenarios
 
-| Time | Segment | Platform | Presenter |
-|------|---------|----------|-----------|
-| 0:00 – 1:30 | Introduction & project overview | Slides / Web | **A** |
-| 1:30 – 4:00 | Scenario 1 — Onboarding & map exploration | Web | **B** |
-| 4:00 – 7:30 | Scenario 2 — Reporting & community verification | Mobile | **C** |
-| 7:30 – 10:30 | Scenario 3 — Authority resolution & re-routing | Web + Mobile | **D** |
-| 10:30 – 12:30 | Scenario 4 — Admin moderation & trust system | Web | **A** |
-| 12:30 – 14:00 | Cross-platform recap & architecture highlights | Slides | **B** |
-| 14:00 – 15:00 | Wrap-up & Q&A readiness | — | **A** |
+### Scenario A — Guest Discovery
+A visitor with a mobility impairment opens the web app without an account. They browse the map, inspect obstacle markers, and see that reporting and voting require a login — motivating registration.
 
----
+### Scenario B — Outdoor Report & Community Verification
+A registered user spots a broken ramp near Boğaziçi University South Campus entrance. They submit an outdoor obstacle report with a photo. A second registered user (Trusted Contributor) sees the report and upvotes it, automatically pushing it past the Verification Threshold and transitioning the status to "Confirmed Obstacle".
 
-## User Scenarios
+### Scenario C — Indoor Report
+The same user enters a university building and notices an elevator is out of service. They switch the report context to "Indoor" and pin it inside the building (visible only at high zoom levels per 1.2.1.2), demonstrating the indoor/outdoor distinction.
 
-### Scenario 1 — New User Onboarding & Map Exploration
-**User:** Ayse (wheelchair user, new student)
+### Scenario D — Authority Resolution Workflow
+The Infrastructure Authority account receives a notification about the confirmed broken ramp. They open the Authority Dashboard, filter by open reports, upload a post-repair photo, and mark the issue "Resolved – Awaiting Validation". The original reporter is notified automatically.
 
-Ayse registers for AccessMap, sets up her mobility profile (electric wheelchair, avoids stairs, max slope 6%), saves her dormitory and faculty building as saved places, then opens the campus map to see existing obstacle markers near her faculty.
+### Scenario E — Admin Moderation
+A spam account submitted several fake reports that the community has flagged. The Admin user opens the flagged-reports queue, permanently deletes the malicious reports, and suspends the abusive account.
 
-**What it demonstrates:** Registration, mobility profile configuration, saved places, map with obstacle markers, campus location search, passive obstacle toggle.
+### Scenario F — Notifications & Profile
+Back as the original reporter: they open the Notifications tab to see the "Resolved – Awaiting Validation" notification, tap it to navigate to the report detail, and view their Trusted Contributor badge earned from their accumulated Trust Score.
 
 ---
 
-### Scenario 2 — Reporting an Obstacle & Community Verification
-**Users:** Ayse (reporter), Mehmet (community member)
+## 2. Demo Script
 
-Ayse encounters a broken ramp near the Science building. She creates a report with a photo, category (Broken Ramp), and outdoor context. Mehmet, another user, sees the obstacle marker on his mobile app, opens the report detail, and upvotes it. After enough upvotes the report transitions to VERIFIED status, and Ayse receives a notification.
-
-**What it demonstrates:** Report creation (with photo upload), obstacle appearing on map, report detail view, upvote interaction, automatic status transition (UNVERIFIED → VERIFIED), notification delivery.
+> **Total target time: 10 minutes**
+> Speakers: **X** (presenter / narrator), **Y** (web demo operator), **Z** (mobile demo operator)
 
 ---
 
-### Scenario 3 — Authority Resolution & Accessible Routing
-**Users:** Authority User (infrastructure staff), Ayse
-
-The authority user views verified reports and marks the broken ramp as resolved. Ayse and all upvoters receive a REPORT_RESOLVED notification. Ayse then plans a route from her dormitory to the faculty — the route now goes through the previously blocked ramp area. We contrast this with a route calculated while the obstacle was still active to show obstacle avoidance in action.
-
-**What it demonstrates:** Authority resolution endpoint, notification to stakeholders, accessible route calculation (OSRM), obstacle-aware routing, route display on map.
+### 0:00 – 0:20 | X — Introduction
+> "AccessMap is a community-driven accessibility reporting platform for people with mobility impairments. We'll walk through the full lifecycle of an obstacle — from guest discovery, through community verification, authority resolution, and admin moderation — across both our web and mobile apps."
 
 ---
 
-### Scenario 4 — Admin Moderation & Trust System
-**Users:** Admin, a malicious reporter
-
-An admin reviews the moderation queue, identifies a spam/malicious report, and deletes it. The malicious reporter's trust score decreases. Meanwhile, Ayse's trust score has increased from her verified report, and she is promoted to Trusted Contributor — visible on her profile with a badge.
-
-**What it demonstrates:** Moderation queue, malicious report deletion, trust score system, automatic role promotion, trusted contributor badge.
-
----
-
-## Script
-
-### 0:00 – 1:30 | Introduction (A speaks)
-
-> **A:** "Welcome to AccessMap — an accessibility-first navigation platform for Bogazici University campus. Our goal is to help students and staff with mobility challenges navigate campus safely by crowdsourcing obstacle reports and computing accessible routes."
-
-- A opens the deployed web app (pre-loaded, already showing the landing/login page).
-- A briefly points out the tech stack: "Django REST backend deployed on Render, Expo React Native frontend deployed on Vercel for web and built as an Android APK for mobile."
-- A: "We'll walk through four real user scenarios to show the full lifecycle — from onboarding to obstacle resolution."
+### 0:20 – 1:10 | Y (web) — Scenario A: Guest Map Browsing
+- Open the deployed web app unauthenticated (pre-loaded tab).
+- Pan around Boğaziçi University South Campus area.
+- Zoom in past the high-detail threshold → indoor POI markers appear inside buildings.
+- Click an existing "Confirmed Obstacle" pin → popup shows description, photo, upvote/flag counts.
+- Attempt to upvote → read-only counts and "Sign in to vote" label appear; interactive buttons are absent.
+- X narrates: *"Guests have full read access — they can discover obstacles and browse the map freely — but write actions require an account."*
 
 ---
 
-### 1:30 – 4:00 | Scenario 1: Onboarding & Map (B speaks, B drives web)
-
-**1:30 – 2:00 (B):** "Let's start with Ayse, a new wheelchair-user student."
-- B clicks **Register** on the web app.
-- Fills in: `ayse@boun.edu.tr`, full name `Ayse Yilmaz`, password.
-- Submits → redirected to login. Logs in.
-
-**2:00 – 2:40 (B):** "First thing Ayse does is set up her mobility profile."
-- B navigates to **Profile** tab.
-- Sets mobility aid to **Electric Wheelchair**, toggles **Avoid stairs** on, sets max slope to **6%**.
-- Saves. Profile card updates to show the preferences.
-
-**2:40 – 3:20 (B):** "Now she saves her key campus locations."
-- B opens **Saved Places**.
-- Searches for "Kuzey Kampus Yurt" (North Campus Dormitory) → saves it.
-- Searches for "ETA" (Faculty of Education) → saves it.
-- Both appear in the saved places list.
-
-**3:20 – 4:00 (B):** "Let's explore the map."
-- B switches to the **Map** tab.
-- Campus map loads with obstacle markers.
-- B searches for "BM" (Computer Engineering building) using the search bar — map centers on it.
-- B toggles **Show passive obstacles** to reveal decayed unverified reports in a different style.
-- B: "Ayse can see 3 active obstacles near her faculty. Let's report a new one."
+### 1:10 – 1:45 | Y (web) — Login & Profile
+- Switch to pre-authenticated tab as **User X** (registered user, Mobility Profile: Wheelchair, Saved Places pre-loaded).
+- Open Profile tab briefly → show Mobility Profile card and Saved Places.
+- X narrates: *"Registered users have a permanent mobility profile and saved destinations tied to their account."*
 
 ---
 
-### 4:00 – 7:30 | Scenario 2: Reporting & Verification (C speaks, C drives mobile)
-
-**4:00 – 4:30 (C):** "Now switching to the mobile experience. Ayse is on campus and spots a broken ramp."
-- C shows the mobile app on a phone/emulator, already logged in as Ayse.
-
-**4:30 – 5:30 (C):** "She creates a report."
-- C taps the **Report** tab.
-- Fills in: title "Broken ramp near BM building", category **Broken Ramp**, context **Outdoor**.
-- Adds a photo from the gallery.
-- Taps the map to set the obstacle location.
-- Submits → success message.
-
-**5:30 – 6:00 (C):** "The obstacle immediately appears on the map."
-- C switches to the **Map** tab on mobile.
-- The new obstacle marker is visible near BM building.
-- C taps the marker → report detail screen opens showing the photo, description, and "Unverified" status.
-
-**6:00 – 6:45 (C):** "Now, another community member Mehmet sees this and upvotes it."
-- C switches to a **pre-loaded browser tab** already authenticated as Mehmet (web app).
-- Mehmet navigates to the same obstacle on the map, opens the report detail.
-- Clicks **Upvote**. The upvote count increments.
-- C: "In our system, a report needs enough upvotes to become VERIFIED. We've pre-populated upvotes from other users so this vote pushes it over the threshold."
-
-**6:45 – 7:15 (C):** "The report is now verified."
-- The report detail now shows status **Verified**.
-- C switches back to Ayse's mobile app.
-- Opens **Notifications** tab → a notification appears: "Your report 'Broken ramp near BM building' has been verified."
-- C taps the notification → it's marked as read.
-
-**7:15 – 7:30 (C):** "This verification also increased Ayse's trust score — we'll see that reflected later."
+### 1:45 – 2:45 | Z (mobile) — Scenario B: Outdoor Report Submission
+- Logged in as User X on mobile.
+- Tap Report tab → report form loads immediately (no sign-in prompt).
+- Select context: **Outdoor**. Category: **Broken Ramp**.
+- Upload a pre-saved photo. Add description: *"The ramp at the south entrance has a crack making it impassable for wheelchair users."*
+- Submit → success screen appears with report ID.
+- X narrates: *"The system assigns status 'Unverified' on submission. No trust score changes yet — the community must validate it first."*
 
 ---
 
-### 7:30 – 10:30 | Scenario 3: Authority Resolution & Routing (D speaks)
-
-**7:30 – 8:15 (D):** "Now the infrastructure authority gets involved."
-- D opens a **pre-loaded browser tab** authenticated as the Authority user on the web app.
-- D: "The authority can see verified reports that need attention."
-- Navigates to the verified report for the broken ramp.
-- Clicks **Resolve** → report status changes to RESOLVED_AWAITING_VALIDATION.
-
-**8:15 – 8:45 (D):** "All stakeholders are notified."
-- D switches to Ayse's mobile app → Notifications tab.
-- A new notification: "Report 'Broken ramp near BM building' has been resolved."
-- D: "Mehmet and all other upvoters also received this notification."
-
-**8:45 – 10:00 (D):** "Now let's see how routing works with obstacles."
-- D opens the web app as Ayse.
-- Goes to the **Plan** / route planning screen.
-- Sets origin: "Kuzey Kampus Yurt" (from saved places), destination: "BM".
-- D: "Watch — the route avoids the area where an active obstacle was previously reported."
-- Route displays on the map, showing a path that routes around known obstacles.
-- D: "Now that the broken ramp is resolved, if we recalculate..."
-- Recalculates route → the route now takes a more direct path through the ramp area.
-
-**10:00 – 10:30 (D):** "The system integrates OSRM for real pedestrian routing with our obstacle data as penalties, giving mobility-impaired users the safest path."
+### 2:45 – 3:30 | Y (web) — Community Upvote → Verified
+- Switch to pre-authenticated tab as **User Y** (Trusted Contributor — badge visible on profile).
+- The new "Unverified" pin appears near South Gate on the map.
+- Click the pin → popup shows 0 upvotes, status "Unverified".
+- Press Upvote → optimistic counter increments instantly.
+- X narrates: *"Trusted Contributors carry a lower verification threshold. A single upvote from User Y is enough to push this report to 'Confirmed Obstacle'. User X's trust score increases automatically."*
+- Pin style updates on the map to reflect the new status.
 
 ---
 
-### 10:30 – 12:30 | Scenario 4: Admin Moderation & Trust (A speaks, A drives web)
-
-**10:30 – 11:15 (A):** "Not all reports are legitimate. Let's look at moderation."
-- A opens a **pre-loaded tab** authenticated as the Admin user.
-- Navigates to the **Moderation Queue**.
-- Shows a spam report (pre-seeded): "asdfasdf" with nonsense description.
-- A clicks **Delete as Malicious** → report is removed.
-- A: "The reporter's trust score has been penalized."
-
-**11:15 – 12:00 (A):** "Meanwhile, good contributors are rewarded."
-- A switches to Ayse's profile (web app).
-- Shows her trust score has increased from having a verified report.
-- A: "Once a user exceeds the reputation threshold, they're automatically promoted to Trusted Contributor."
-- Shows the **Trusted Contributor** badge on Ayse's profile card.
-- A: "Trusted Contributors' reports carry more weight in the verification process."
-
-**12:00 – 12:30 (A):** "This creates a self-sustaining ecosystem — good reports get verified faster, bad actors get penalized, and the map data stays reliable."
+### 3:30 – 4:10 | Z (mobile) — Scenario C: Indoor Report
+- Still logged in as User X on mobile.
+- Zoom into a university building — indoor POI markers become visible.
+- Tap Report → select context: **Indoor**. Category: **Elevator Out of Service**.
+- Upload photo, submit.
+- Y switches to the web and zooms into the same building — indoor pin is inside the building footprint, not on the street layer.
+- X narrates: *"Indoor obstacles are excluded from route calculations and are only rendered at high zoom — they don't clutter the street-level view."*
 
 ---
 
-### 12:30 – 14:00 | Cross-Platform Recap (B speaks)
-
-**12:30 – 13:15 (B):**
-- B shows the web and mobile side by side (if possible).
-- B: "Everything you've seen works across both platforms. The web app serves desktop users and the mobile app is for on-the-go reporting."
-- Brief recap: "We demonstrated registration, mobility profiles, saved places, obstacle reporting with photos, community verification through upvotes, authority resolution, accessible routing, notifications, admin moderation, and the trust score system."
-
-**13:15 – 14:00 (B):**
-- B: "Under the hood: Django REST API with JWT auth, PostgreSQL on Supabase, OSRM for routing, Expo React Native for cross-platform mobile and web. The backend is deployed on Render, the web frontend on Vercel, and we have Android APK builds via EAS."
+### 4:10 – 4:50 | Y (web) — Route Planning & Passive Filter
+- Open a guest tab (unauthenticated).
+- Route planner: start = Beşiktaş Ferry Terminal, destination = Boğaziçi South Gate.
+- Route renders as a static blueprint, routing around the confirmed ramp.
+- Toggle "Show Inactive" chip → passive (stale) reports appear with semi-transparent styling.
+- X narrates: *"Passive reports are excluded from routing by default but users can choose to make them visible on the map."*
 
 ---
 
-### 14:00 – 15:00 | Wrap-Up (A speaks)
-
-- A: "AccessMap makes Bogazici campus more navigable for everyone with mobility challenges. Thank you."
-- Ready for Q&A.
+### 4:50 – 6:00 | Y (web) — Scenario D: Authority Resolution
+- Switch to pre-authenticated tab as **User Z** (Infrastructure Authority role).
+- Open Authority Dashboard → filter by Confirmed Obstacle status → broken ramp appears.
+- Open the report, upload post-repair verification photo, append repair note.
+- Click **Mark as Resolved – Awaiting Validation**.
+- X narrates: *"The authority cannot simply close the report — it transitions to 'Resolved – Awaiting Validation' and the system automatically notifies the original reporter and all upvoters."*
 
 ---
 
-## Demo-Data Strategy
+### 6:00 – 6:45 | Z (mobile) — Scenario F: Notifications & Profile
+- Switch to User X's mobile session.
+- Open Notifications tab → notification: *"Your report status changed to Resolved – Awaiting Validation."*
+- Tap the notification → navigates to report detail.
+- Open Profile → Trusted Contributor badge now visible.
+- Toggle Notifications off in profile settings → Notifications tab shows "Notifications are off" banner.
+- X narrates: *"User X earned Trusted Contributor status automatically after their trust score crossed the threshold."*
+
+---
+
+### 6:45 – 7:30 | Y (web) — Scenario E: Admin Moderation
+- Switch to pre-authenticated tab as **Admin**.
+- Open Flagged Reports queue → 3 pre-seeded fake reports listed with flag counts.
+- Permanently delete one malicious report.
+- Navigate to User Management → locate the spam account → Suspend.
+- X narrates: *"Admins can remove malicious content and restrict abusive accounts. Legitimate reports from other users are untouched."*
+
+---
+
+### 7:30 – 8:10 | Y + Z — Resolution Validation: Closing the Loop
+- Z (mobile, as User Y — previous upvoter): notification shows "Resolved – Awaiting Validation".
+- Tap "Confirm Resolution" → vote registered.
+- Y (web): threshold is met → status transitions to **Closed/Archived** — pin is removed from the active map layer.
+- X narrates: *"Closure is community-gated, not unilateral. The marker is only removed after citizens confirm the fix — closing the full lifecycle."*
+
+---
+
+### 8:10 – 8:30 | Z (mobile) — Registration Flow (quick)
+- Log out as User X on mobile.
+- Show guest view of the Report tab → "Sign in to report" prompt with Sign in / Create account buttons.
+- Tap Register → show registration form fields (email, full name, birth date, password).
+- X narrates: *"New users can register in seconds. Guests are gently prompted to sign up when they try to take an action that requires an account."*
+
+---
+
+### 8:30 – 9:00 | X — Password Reset & Wrap-Up
+- X briefly shows the "Forgot Password" flow on a pre-loaded browser tab (reset link sent to email).
+- X: *"We've demonstrated the complete obstacle lifecycle — guest discovery, outdoor and indoor reporting, trust-based community verification, authority resolution, admin moderation, and in-app notifications — all live on our deployed platform. Thank you."*
+
+---
+
+## 3. Demo Data Strategy
 
 ### User Accounts
+| Handle | Role | Trust Score | Notes |
+|---|---|---|---|
+| (no account) | Guest | — | Unauthenticated browser tab |
+| user_x | Registered User | Just below Trusted Contributor threshold | Reporter; mobile device |
+| user_y | Trusted Contributor | Above threshold — badge visible | Upvoter; web tab pre-authenticated |
+| user_z | Infrastructure Authority | — | Authority dashboard tab pre-authenticated |
+| admin | Admin | — | Admin panel tab pre-authenticated |
+| spam_user | Regular (suspended live) | — | 3 pre-seeded flagged fake reports attached |
 
-| User | Email | Role | Purpose |
-|------|-------|------|---------|
-| Ayse Yilmaz | ayse@boun.edu.tr | REGISTERED_USER → TRUSTED_CONTRIBUTOR | Main protagonist, reporter |
-| Mehmet Demir | mehmet@boun.edu.tr | REGISTERED_USER | Community verifier, upvoter |
-| Campus Authority | authority@boun.edu.tr | INFRASTRUCTURE_AUTHORITY | Resolves reports |
-| Admin | admin@boun.edu.tr | ADMINISTRATOR | Moderates content |
-| Spam User | spammer@test.com | REGISTERED_USER | Submits a malicious report for moderation demo |
-| Voter 1–5 | voter1@test.com – voter5@test.com | REGISTERED_USER | Pre-populated upvotes to bring reports near verification threshold |
+### Pre-populated Reports
+- **Broken Ramp, Boğaziçi South Gate** — Unverified, 0 upvotes, submitted by user_x. Upvoted to Confirmed live during demo.
+- **Narrow Sidewalk, Beşiktaş** — Confirmed Obstacle, 7 upvotes. Shows confirmed pin style on the map before the demo's live action.
+- **Missing Tactile Paving, Kabataş** — Passive status. Demonstrates passive semi-transparent style and the "Show Inactive" filter toggle.
+- **Elevator OOS, Engineering Building** — Unverified, Indoor context. Demonstrates indoor pin at high zoom.
+- **3 fake reports** — each flagged by multiple users, linked to spam_user. Used in the admin moderation segment.
 
-### Pre-Populated Reports
+### Pre-populated Notifications
+- user_y has one pre-existing unread notification (Confirmed Obstacle for the Beşiktaş report they previously upvoted) — shows the notifications list is populated before the live demo triggers new ones.
 
-| Report | Category | Location | Status | Purpose |
-|--------|----------|----------|--------|---------|
-| "Construction blocking wheelchair path" | ROAD_CONSTRUCTION | Near library | VERIFIED | Existing obstacle on map |
-| "Elevator out of service — ETA building" | BROKEN_ELEVATOR | ETA building | VERIFIED | Indoor obstacle example |
-| "Narrow sidewalk near cafeteria" | NARROW_SIDEWALK | South campus | UNVERIFIED | Shows unverified state |
-| "Old pothole — fixed last month" | DAMAGED_SURFACE | Near gate | PASSIVE | Shows passive/decayed obstacle (toggle demo) |
-| "asdfasdf" | OTHER | Random | UNVERIFIED | Malicious report for moderation demo |
-
-### Pre-Populated Interactions
-
-- Reports near BM building should have 5 pre-populated upvotes (from Voter 1–5) so that Mehmet's upvote during the demo pushes it to VERIFIED status.
-- Ayse should have at least one previously verified report so her trust score is near the promotion threshold.
-
-### Saved Places
-
-- Pre-populate Ayse's saved places: "Kuzey Kampus Yurt" and "ETA" for the routing demo (or create them live during Scenario 1).
-
-### Campus Data
-
-- Run `seed_campus_locations` and `seed_campus_graph` management commands to populate the campus map with buildings, gates, and path edges.
+### Saved Places & Profile Data
+- user_x: Mobility Profile (Wheelchair), Saved Places ("Home", "Boğaziçi South Gate").
+- user_y: Trusted Contributor badge visible on profile page.
 
 ---
 
-## Role Assignments
+## 4. Role Assignments
 
 | Role | Person | Responsibility |
-|------|--------|----------------|
-| **Presenter A** | _[fill in]_ | Introduction (0:00–1:30), Admin moderation (10:30–12:30), Wrap-up (14:00–15:00) |
-| **Presenter B** | _[fill in]_ | Scenario 1 — web onboarding & map (1:30–4:00), Architecture recap (12:30–14:00) |
-| **Presenter C** | _[fill in]_ | Scenario 2 — mobile reporting & verification (4:00–7:30) |
-| **Presenter D** | _[fill in]_ | Scenario 3 — authority resolution & routing (7:30–10:30) |
-| **Timekeeper** | _[fill in — assign to one of A/B/C/D]_ | Keeps a visible timer, signals at 12:00 and 14:00 |
-| **Backup driver** | _[fill in]_ | Ready to take over screen sharing if primary presenter has tech issues |
+|---|---|---|
+| Presenter / Narrator | X | Speaks throughout; explains business logic and transitions |
+| Web Demo Operator | Y | Controls browser tabs, performs web actions |
+| Mobile Demo Operator | Z | Runs the mobile app; handles report submission and notification segments |
+| Timekeeper | — | Signals at 5:00, 8:00, and 9:30 marks |
+| Observer / Notes | — | Watches for glitches; notes audience reactions |
 
 ---
 
-## Backup Plan
+## 5. Technical Checklist Before Demo
 
-| Failure | Mitigation |
-|---------|------------|
-| **Render backend is slow/cold-starts** | Hit the health endpoint (`/health/`) 5 minutes before the demo to warm up the server. Have a second warm-up request ready. |
-| **Internet goes down** | Pre-record a 3-minute screen capture of the core flow (Scenarios 1–2) as a backup video. |
-| **Mobile device/emulator fails** | Have the mobile screens pre-captured as screenshots. Switch to web-only demo — all features are accessible on web. |
-| **A specific API call fails during demo** | Presenter acknowledges briefly ("Let me refresh") and retries once. If it fails again, move to the next scenario — do not debug live. |
-| **Database is empty / seed data missing** | Run seed commands (`seed_campus_locations`, `seed_campus_graph`) and the data setup script at least 1 hour before the demo. Verify by opening the map. |
-| **Photo upload fails** | Skip the photo step in the report creation — it's not critical to the narrative. |
-
----
-
-## Pre-Demo Checklist
-
-- [ ] All 6+ user accounts created on the deployed backend
-- [ ] `seed_campus_locations` and `seed_campus_graph` commands executed
-- [ ] 5 pre-populated reports with correct statuses seeded
-- [ ] 5 upvotes pre-populated on the report Mehmet will verify
-- [ ] Malicious report seeded for admin moderation demo
-- [ ] Web app tabs pre-loaded and authenticated for: Ayse, Mehmet, Authority, Admin
-- [ ] Mobile app logged in as Ayse
-- [ ] Backend warmed up (hit `/health/` endpoint)
-- [ ] Timer app ready
-- [ ] Backup video recorded
-- [ ] All presenters have rehearsed at least once
+- [ ] Deployed app is live on HTTPS and reachable from the demo venue network
+- [ ] All user accounts created and login tokens confirmed working
+- [ ] Pre-seeded data verified in production DB (reports, notifications, badges, saved places)
+- [ ] Browser tabs opened, pre-authenticated, and arranged in presentation order
+- [ ] Mobile device charged; user_x and user_y sessions logged in
+- [ ] Indoor pin zoom threshold tested — markers appear and disappear at correct zoom level
+- [ ] Route planner tested with demo start/end points
+- [ ] Authority dashboard filter tested
+- [ ] Admin delete and suspend tested on throwaway data beforehand
+- [ ] Passive filter toggle tested on live data
+- [ ] Password reset email flow tested (email delivery confirmed)
