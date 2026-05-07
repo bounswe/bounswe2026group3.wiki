@@ -1,7 +1,7 @@
 ## Individual Contributions
 
 ### Bora Aydemir
-
+- Collaborated with team members on the creation and organization of the Final Demo Plan.
 
 ### Arif Evren
 
@@ -11,7 +11,5 @@
 - Collaborated with team members on the creation and organization of the Final Demo Plan.
 
 ### Baran Önder
-- Collaborated with team members on the creation and organization of the Final Demo Plan.
-
 
 
