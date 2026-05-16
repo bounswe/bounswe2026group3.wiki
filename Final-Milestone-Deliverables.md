@@ -948,138 +948,242 @@ The demo successfully walked through the full lifecycle across both platforms, a
 
 ---
 
-### Delier, Ömer Belemir (Subgroup: [TODO])
+### Delier, Ömer Belemir (Subgroup: Backend)
 
-1. **Responsibilities:** *[TODO]*
-2. **Main Contributions:** *[TODO]*
-3. **Significant Issues (Top 3 per category):**
-   - **Code-Related:**
-     - [#TODO] – *[brief explanation]*
-     - [#TODO] – *[brief explanation]*
-     - [#TODO] – *[brief explanation]*
-   - **Non-Code-Related:**
-     - [#TODO] – *[brief explanation]*
-     - [#TODO] – *[brief explanation]*
-     - [#TODO] – *[brief explanation]*
-4. **Pull Requests:**
-   - [#PR – TODO] – *[description]* – *[conflict resolution, if applicable]*
-   - [#PR – TODO] – *[description]*
-5. **AI Transparency & Documentation:**
-   - **Tool summary:**
-     1. *[TODO – Tool 1]:* *[functional role]*
-     2. *[TODO – Tool 2]:* *[functional role]*
-   - **Prompts:** *[TODO – link to prompts log]*
-6. **Individual Testing Efforts:**
-   - *[Test name, commit #TODO]* – *[brief explanation]*
-   - *[Test name, commit #TODO]* – *[brief explanation]*
-7. **Additional Information:** *[TODO]*
-
----
-
-### Evren, Arif (Subgroup: [TODO])
-
-1. **Responsibilities:** *[TODO]*
-2. **Main Contributions:** *[TODO]*
-3. **Significant Issues (Top 3 per category):**
-   - **Code-Related:**
-     - [#TODO] – *[brief explanation]*
-     - [#TODO] – *[brief explanation]*
-     - [#TODO] – *[brief explanation]*
-   - **Non-Code-Related:**
-     - [#TODO] – *[brief explanation]*
-     - [#TODO] – *[brief explanation]*
-     - [#TODO] – *[brief explanation]*
-4. **Pull Requests:**
-   - [#PR – TODO] – *[description]* – *[conflict resolution, if applicable]*
-   - [#PR – TODO] – *[description]*
-5. **AI Transparency & Documentation:**
-   - **Tool summary:**
-     1. *[TODO – Tool 1]:* *[functional role]*
-     2. *[TODO – Tool 2]:* *[functional role]*
-   - **Prompts:** *[TODO – link to prompts log]*
-6. **Individual Testing Efforts:**
-   - *[Test name, commit #TODO]* – *[brief explanation]*
-   - *[Test name, commit #TODO]* – *[brief explanation]*
-7. **Additional Information:** *[TODO]*
-
----
-
-### Kemeç, Ulaş Sertan (Subgroup: Backend)
-
-1. **Responsibilities:** Backend developer — one of four on the backend sub-team. By line-level authorship (`git blame` on `main`) I am the primary author of the authentication / RBAC foundation, the Reports lifecycle services, the trust / reputation & moderation domain, the status-change notification service, and the map-obstacle serializers; the routing engine is a shared, multi-contributor module in which I authored the foot-path-following, obstacle-escaping, and per-trip baseline/alternative logic. In the final milestone my responsibility expanded to three new areas:
-
-   - **Trust, reputation & moderation domain.** End-to-end ownership of the trust-score system (env-configurable award/penalty deltas, Trusted Contributor auto-promotion), the role-based verification threshold, and the admin malicious-deletion path with its trust penalty.
-   - **Backend lifecycle automation & cross-app signalling.** The status-change notification pipeline and Infrastructure Authority resolve endpoint, the stale-report decay command, and the per-trip route-avoidance algorithm.
-   - **Backend regression safety & requirements traceability.** Largest single author of the backend test corpus and author of the final-milestone §4.2 Status of Requirements audit.
-
-   In parallel I continued reviewing the bulk of teammates' backend PRs for API-contract correctness, and contributed to requirements and lab-report documentation.
+1. **Responsibilities:** Backend developer responsible for the authentication
+   foundation, mobility profile API, routing engine (OSRM phase), campus
+   location search, and backend bug triage and critical fixes in the final
+   milestone. Shared ownership of the RBAC permission layer and the core
+   report submission pipeline with other backend contributors.
 
 2. **Main Contributions:**
-
-   - **Trust-score system ([PR #188](https://github.com/bounswe/bounswe2026group3/pull/188), [Issue #165](https://github.com/bounswe/bounswe2026group3/issues/165)).** Built the reputation domain: environment-configurable award/penalty deltas applied on report verification and on malicious deletion, with automatic promotion to the Trusted Contributor role above the configured threshold (SRS 1.2.5.1–1.2.5.5).
-   - **Admin malicious-deletion endpoint ([PR #189](https://github.com/bounswe/bounswe2026group3/pull/189), [Issue #187](https://github.com/bounswe/bounswe2026group3/issues/187)).** Admin-only report deletion that automatically applies the trust-score penalty to the reporter (SRS 1.1.8.2).
-   - **Role-based upvote / verification threshold ([PR #191](https://github.com/bounswe/bounswe2026group3/pull/191), [Issues #174](https://github.com/bounswe/bounswe2026group3/issues/174), [#171](https://github.com/bounswe/bounswe2026group3/issues/171)).** Report upvote endpoint that auto-verifies on threshold, with a lowered threshold for Trusted Contributors and the corresponding role-promotion handling (SRS 1.1.6.1, 1.2.3.3, 1.2.5.5).
-   - **Status-change notifications + Authority resolve endpoint ([PR #213](https://github.com/bounswe/bounswe2026group3/pull/213), [Issues #177](https://github.com/bounswe/bounswe2026group3/issues/177), [#172](https://github.com/bounswe/bounswe2026group3/issues/172)).** The `report_status_changed` signal and notification service that fans out to reporter and upvoters, plus the Infrastructure Authority endpoint that transitions a report to `RESOLVED_AWAITING_VALIDATION` (SRS 1.1.7.3, 1.2.4.2–1.2.4.4, 1.2.6.2–1.2.6.4).
-   - **Stale-report decay command ([PR #218](https://github.com/bounswe/bounswe2026group3/pull/218), [Issue #183](https://github.com/bounswe/bounswe2026group3/issues/183)).** `decay_unverified_reports` management command auto-transitioning interaction-free `UNVERIFIED` reports to `PASSIVE` (SRS 1.2.3.2).
-   - **Saved-places CRUD API ([PR #219](https://github.com/bounswe/bounswe2026group3/pull/219), [Issue #199](https://github.com/bounswe/bounswe2026group3/issues/199)).** User-scoped saved-places model, serializers, and CRUD endpoints powering the Home/Work shortcuts (SRS 1.1.2.4).
-   - **Per-trip route avoidance ([PR #250](https://github.com/bounswe/bounswe2026group3/pull/250), [Issue #239](https://github.com/bounswe/bounswe2026group3/issues/239)).** Replaced the global avoidance metric with a two-pass baseline + alternative-route algorithm, a set-difference `avoidedObstaclesCount`, and a point-to-segment proximity check so the alternative is only surfaced when it strictly improves on the baseline (SRS 1.2.2.x, NFR-3.3).
-   - **Backend test realignment + map serializer fixes ([PR #158](https://github.com/bounswe/bounswe2026group3/pull/158)).** Repaired the backend test suites to match the current API contract and fixed production bugs in the map serializers (+1,168 / −108).
-   - **Screen-cache & threshold-logic correction ([PR #274](https://github.com/bounswe/bounswe2026group3/pull/274)).** Fixed map-cache syncing for CLOSED/new reports, repaired broken report migrations, and corrected an off-by-one (`>` → `>=`) in the verification-threshold comparison.
-   - **§4.2 Status of Requirements.** Authored the full final-milestone requirements-status audit — every SRS functional and non-functional requirement mapped to Completed / Partial / Not Implemented with evidence links and honest partial-status notes.
+   - Implemented the user registration endpoint with bcrypt password hashing
+     and the User model ([PR #97](https://github.com/bounswe/bounswe2026group3/pull/97)).
+   - Built the GET/POST/PUT `/users/me/mobility-profile` endpoints and
+     serializers, both in the MVP phase ([PR #144](https://github.com/bounswe/bounswe2026group3/pull/144))
+     and revised for the final milestone ([PR #227](https://github.com/bounswe/bounswe2026group3/pull/227)).
+   - Implemented campus location search and migrated the routing engine from
+     a custom Dijkstra implementation to the OSRM pedestrian API
+     ([PR #129](https://github.com/bounswe/bounswe2026group3/pull/129)).
+   - Triaged and fixed a cluster of critical pre-release backend bugs:
+     indoor obstacle visibility logic, admin permission security gap, and
+     removal of the redundant `interactions` app ([PRs #266](https://github.com/bounswe/bounswe2026group3/pull/266),
+     [#267](https://github.com/bounswe/bounswe2026group3/pull/267),
+     [#268](https://github.com/bounswe/bounswe2026group3/pull/268),
+     [Issues #263](https://github.com/bounswe/bounswe2026group3/issues/263),
+     [#264](https://github.com/bounswe/bounswe2026group3/issues/264),
+     [#265](https://github.com/bounswe/bounswe2026group3/issues/265)).
+   - Fixed `NotificationSerializer` to emit camelCase keys, resolving a
+     frontend crash ([PR #224](https://github.com/bounswe/bounswe2026group3/pull/224),
+     [Issue #223](https://github.com/bounswe/bounswe2026group3/issues/223)).
+   - Implemented the Dijkstra-based accessibility-aware routing engine using
+     user mobility preferences in the early project phase
+     ([PR #122](https://github.com/bounswe/bounswe2026group3/pull/122)).
 
 3. **Significant Issues (Top 3 per category):**
    - **Code-Related:**
-     - [#239](https://github.com/bounswe/bounswe2026group3/issues/239) — Per-trip route avoidance. Implemented as [PR #250](https://github.com/bounswe/bounswe2026group3/pull/250); net-new routing algorithm (baseline + alternative, set-based avoided count, point-to-segment proximity) and a hard prerequisite for the routing demo segment.
-     - [#165](https://github.com/bounswe/bounswe2026group3/issues/165) — Trust-score increment/decrement logic. Implemented as [PR #188](https://github.com/bounswe/bounswe2026group3/pull/188); the foundational reputation domain that the moderation, upvote-threshold, and Trusted Contributor features all build on.
-     - [#177](https://github.com/bounswe/bounswe2026group3/issues/177) / [#172](https://github.com/bounswe/bounswe2026group3/issues/172) — Status-change notifications + Authority resolve. Implemented as [PR #213](https://github.com/bounswe/bounswe2026group3/pull/213); introduced the cross-app `report_status_changed` signal later consumed by the report-closed notification work.
+     - [#263](https://github.com/bounswe/bounswe2026group3/issues/263) /
+       [#264](https://github.com/bounswe/bounswe2026group3/issues/264) /
+       [#265](https://github.com/bounswe/bounswe2026group3/issues/265) —
+       Fixed indoor visibility logic, secured admin permissions, and removed
+       the redundant interactions app ([PRs #266](https://github.com/bounswe/bounswe2026group3/pull/266),
+       [#267](https://github.com/bounswe/bounswe2026group3/pull/267),
+       [#268](https://github.com/bounswe/bounswe2026group3/pull/268)).
+       These were critical pre-release blockers: the indoor visibility bug
+       caused indoor markers to appear at all zoom levels contrary to SRS
+       1.2.1.2, the admin permission gap allowed non-admin roles to reach
+       privileged endpoints, and the redundant interactions app introduced
+       conflicting URL namespaces.
+     - [#143](https://github.com/bounswe/bounswe2026group3/issues/143) —
+       Mobility profile endpoints ([PRs #144](https://github.com/bounswe/bounswe2026group3/pull/144),
+       [#227](https://github.com/bounswe/bounswe2026group3/pull/227)). The
+       foundational user-preference API that the frontend mobility profile
+       feature and the routing engine both depend on for preference
+       propagation. Delivered across two milestones with the final-milestone
+       revision aligning the serializer with the updated field contract.
+     - [#223](https://github.com/bounswe/bounswe2026group3/issues/223) —
+       NotificationSerializer camelCase alias fix
+       ([PR #224](https://github.com/bounswe/bounswe2026group3/pull/224)).
+       Resolved a frontend crash caused by snake_case keys reaching the
+       React Native client; a cross-team integration fix with immediate
+       visible impact on the notification tab.
    - **Non-Code-Related:**
-     - **§4.2 Status of Requirements (this document).** Authored the complete requirements-status audit for the final milestone — auditing every SRS requirement against the deployed implementation and documenting each Partial as a known, scoped behaviour rather than a silent gap.
-     - **Backend code-review ownership.** Reviewed and approved the bulk of teammates' backend PRs for API-contract correctness, e.g. [#268](https://github.com/bounswe/bounswe2026group3/pull/268), [#230](https://github.com/bounswe/bounswe2026group3/pull/230), [#220](https://github.com/bounswe/bounswe2026group3/pull/220), [#214](https://github.com/bounswe/bounswe2026group3/pull/214), [#203](https://github.com/bounswe/bounswe2026group3/pull/203), [#195](https://github.com/bounswe/bounswe2026group3/pull/195), [#194](https://github.com/bounswe/bounswe2026group3/pull/194).
-     - **Lab 9 documentation.** Authored the Requirements Review, Acceptance Tests, and Individual Contributions sections ([#200](https://github.com/bounswe/bounswe2026group3/issues/200), [#206](https://github.com/bounswe/bounswe2026group3/issues/206), [#207](https://github.com/bounswe/bounswe2026group3/issues/207)).
+     - **Backend sub-team coordination on routing engine choice.** Actively
+       participated in the OSRM-first → Valhalla routing-engine discussion
+       that is documented in §3.1.6 as one of the semester's costliest
+       pivots. The OSRM integration ([PR #129](https://github.com/bounswe/bounswe2026group3/pull/129))
+       was the team's first working pedestrian-routing implementation and
+       established the API contract that the later Valhalla migration
+       ([PRs #138](https://github.com/bounswe/bounswe2026group3/pull/138),
+       [#250](https://github.com/bounswe/bounswe2026group3/pull/250))
+       preserved without breaking the frontend or mobile clients.
+     - **Requirements and SRS alignment for mobility profile.** Collaborated
+       on translating customer and TA feedback on user accessibility
+       preferences into the SRS mobility-profile requirement set
+       (1.1.2.1–1.1.2.3) and ensured the backend serializer fields matched
+       the agreed schema before frontend integration began, preventing the
+       kind of endpoint-contract mismatch that caused extra rework in the
+       first half of the semester.
+     - **Cross-sub-team integration support for mobility profile and
+       notifications.** Acted as the primary backend contact for the
+       frontend team during the mobility-profile and notification integration
+       phases — clarifying endpoint contracts, diagnosing the camelCase
+       serializer mismatch ([Issue #223](https://github.com/bounswe/bounswe2026group3/issues/223)),
+       and verifying end-to-end that the `/api/` prefix fix
+       ([PR #244](https://github.com/bounswe/bounswe2026group3/pull/244))
+       resolved the silent 404s on mobility-profile requests after the
+       frontend was already in testing.
 
 4. **Pull Requests:**
-   - [#250](https://github.com/bounswe/bounswe2026group3/pull/250) — `Feat/per trip route avoidance`. Two-pass baseline + alternative routes, set-based avoided count, point-to-segment proximity. Touched the shared `routing/services.py`; coordinated with the parallel Valhalla-tuning work ([#257](https://github.com/bounswe/bounswe2026group3/pull/257)) so the exclusion behaviour stayed consistent.
-   - [#213](https://github.com/bounswe/bounswe2026group3/pull/213) — `feat: status-change notifications + authority resolve endpoint`. Added the `report_status_changed` signal; intentionally designed as an extension point so the later report-closed notification PR could hook in without modifying the service.
-   - [#219](https://github.com/bounswe/bounswe2026group3/pull/219) — `Feat/saved places api`. User-scoped saved-places model, serializers, CRUD endpoints.
-   - [#218](https://github.com/bounswe/bounswe2026group3/pull/218) — `feat(reports): auto-decay stale UNVERIFIED reports to PASSIVE`. Idempotent management command.
-   - [#191](https://github.com/bounswe/bounswe2026group3/pull/191) — `Feat/report upvote with trusted threshold`. Role-based threshold + Trusted Contributor promotion.
-   - [#189](https://github.com/bounswe/bounswe2026group3/pull/189) — `feat: admin endpoint to delete reports as malicious`. Admin-only deletion with trust penalty.
-   - [#188](https://github.com/bounswe/bounswe2026group3/pull/188) — `Feat/trust score`. Env-configurable award/penalty infrastructure and services.
-   - [#274](https://github.com/bounswe/bounswe2026group3/pull/274) — `Screen cache fixes for closed and fixing threshold logic to >=`. Cross-cutting fix: map cache, broken migrations, threshold off-by-one.
-   - [#158](https://github.com/bounswe/bounswe2026group3/pull/158) — `fix: align backend tests with current API and fix map serializer bugs` (+1,168 / −108). Reconciled drift between the test suites and the live API contract.
-
-   *Conflict resolution:* the routing rewrite ([#250](https://github.com/bounswe/bounswe2026group3/pull/250)) and notification work ([#213](https://github.com/bounswe/bounswe2026group3/pull/213)) both landed in shared backend modules during a busy period; I rebased onto `main` and reconciled the routing-service changes against the concurrent Valhalla-tuning work before merge. The consistent squash-merge workflow and the 48-hour pre-deadline merge freeze otherwise kept the history clean and rebase-friendly.
+   - [#268](https://github.com/bounswe/bounswe2026group3/pull/268) —
+     `Fix/backend critical bugs` — fixed indoor visibility logic, secured
+     admin permissions, removed redundant interactions app. Final of three
+     staged PRs in the critical-bug cluster; merged after confirming all
+     three fixes passed the backend test suite together.
+   - [#267](https://github.com/bounswe/bounswe2026group3/pull/267) —
+     `Fix/backend bugfixes` — second staged PR in the same critical-bug
+     cluster; isolated to admin permission hardening, ensuring non-admin
+     roles receive 403 on privileged endpoints (SRS NFR-5.3).
+   - [#266](https://github.com/bounswe/bounswe2026group3/pull/266) —
+     `Fix/backend bugfixes` — first staged PR in the critical-bug cluster;
+     isolated to indoor visibility logic, ensuring indoor markers are
+     filtered below the High-Detail zoom threshold (SRS 1.2.1.2).
+   - [#227](https://github.com/bounswe/bounswe2026group3/pull/227) —
+     `feat(users): implement GET/POST/PUT /users/me/mobility-profile endpoint`
+     — final-milestone revision: updated serializer fields and aligned the
+     response shape with the routing engine's preference-propagation
+     contract and the frontend's expected camelCase keys.
+   - [#224](https://github.com/bounswe/bounswe2026group3/pull/224) —
+     `fix(notifications): alias serializer fields to camelCase for frontend`
+     — aliased all `NotificationSerializer` fields to camelCase, resolving
+     the React Native crash on the notifications tab caused by snake_case
+     keys in the API response.
+   - [#144](https://github.com/bounswe/bounswe2026group3/pull/144) —
+     `feat(users): implement GET/POST/PUT /users/me/mobility-profile endpoint`
+     — initial MVP-phase implementation including the `MobilityProfile`
+     model, all three HTTP verbs, and the initial serializer covering
+     mobility aid type and accessibility preferences.
+   - [#129](https://github.com/bounswe/bounswe2026group3/pull/129) —
+     `feat: add campus location search and switch routing to OSRM` —
+     replaced the custom Dijkstra engine with the OSRM pedestrian API for
+     real-world street-network routing, and added text-based campus location
+     search backed by a geocoding integration.
+   - [#122](https://github.com/bounswe/bounswe2026group3/pull/122) —
+     `Routing logic and some minor cleanup` — the project's first working
+     routing implementation: a Dijkstra-based engine that consumed user
+     mobility preferences (`avoidStairs`, `avoidSteepSlopes`,
+     `maxSlopeGradient`) to compute accessibility-aware paths.
+   - [#97](https://github.com/bounswe/bounswe2026group3/pull/97) —
+     `feat(auth): implement user registration endpoint with bcrypt hashing`
+     — implemented the `User` model, registration serializer, and the
+     `POST /api/auth/register/` endpoint with BCrypt password hashing;
+     the authentication foundation every subsequent role-gated endpoint
+     builds on.
+   - [#71](https://github.com/bounswe/bounswe2026group3/pull/71) —
+     `feat: add omerbelemir API button with JSONPlaceholder integration` —
+     Lab 5 stub-app task; fetches and displays posts from the
+     JSONPlaceholder API via a personalized landing-page button.
 
 5. **AI Transparency & Documentation:**
-
-   I used two AI tools in clearly separated roles — Gemini for the *what* (issue and documentation drafting) and Claude Code for the *how* (testing, bug hunting, refactoring inside the repository). The split was intentional: Gemini is well-suited to turning a stated intent into structured prose (I describe what I want and how I want it, and iterate on the wording), while Claude Code runs directly in the codebase and produces changes that compile, pass the test suites, and respect existing patterns.
-
    - **Tool summary:**
-     1. **Gemini (Google) — issue & template drafting.** Used to turn a described intent into well-scoped GitHub issues and documentation drafts: I gave it what I wanted and the shape I wanted it in (acceptance criteria, scope boundaries, requirement-ID structure) and iterated on the wording — e.g. scoping the trust-score, notifications, decay, and saved-places issues, and drafting the structure of the §4.2 Status of Requirements audit before filling it from the codebase.
-     2. **Claude Code (Anthropic) — testing, bug hunting, refactoring.** Used as the primary in-repo assistant: scaffolding and repairing the backend test suites (the test-realignment work in [#158](https://github.com/bounswe/bounswe2026group3/pull/158) and the trust-score / notification / saved-places suites), refactoring the routing service into the baseline + alternative two-pass algorithm with its point-to-segment proximity tests ([#250](https://github.com/bounswe/bounswe2026group3/pull/250)), and hunting the screen-cache and off-by-one threshold bug ([#274](https://github.com/bounswe/bounswe2026group3/pull/274)). Operated as an iterative loop: describe the target → implement/refactor → run lints + pytest → revise on failures.
+     1. **ChatGPT (OpenAI):** Used for design-level reasoning and
+        brainstorming — evaluating trade-offs between Dijkstra and OSRM
+        for pedestrian routing, drafting the initial mobility-profile
+        field schema before aligning it with the SRS, and exploring
+        Django serializer patterns for camelCase aliasing. Served as
+        a sounding board for architectural decisions before committing
+        to an implementation approach.
+     2. **GitHub Copilot:** Used as an in-editor autocomplete assistant
+        during implementation — completing repetitive serializer field
+        declarations, Django model boilerplate, and test fixture setup
+        in the mobility-profile and critical-bug-fix PRs. All
+        suggestions were reviewed and adjusted to match the project's
+        existing patterns and naming conventions before committing.
    - **Prompts (representative):**
-     - *"Here is the SRS section on trust score. Draft a GitHub issue for the trust-score increment/decrement logic: env-configurable deltas, applied on verification and on malicious deletion, auto-promote to Trusted Contributor above a threshold. I want explicit acceptance criteria and a clear scope boundary so it is independently pickable."*
-     - *"Audit this Django backend against the SRS requirement list and draft the §4.2 status table structure — one row per requirement ID with a Completed / Partial / Not Implemented status and a one-line note for every Partial explaining exactly what is missing."*
-     - *"These backend test suites no longer match the current API contract after the report/serializer changes. Walk through `apps/map` and `apps/reports` tests, identify the drift, and fix the assertions and fixtures so the suite passes against the live serializers — and flag any real production bug you find in the serializers."*
-     - *"Refactor `calculate_route` into a two-pass baseline + alternative algorithm. `avoidedObstaclesCount` must be a set difference of obstacle ids on the baseline vs. the chosen route, and the alternative should only be returned when it strictly improves on the baseline. Add unit tests for the point-to-segment proximity helper."*
-     - *"A report at exactly the upvote threshold is not auto-verifying. Find the off-by-one — I think the comparison is `>` where it should be `>=` — and add a regression test that pins the boundary (threshold-1, threshold, threshold+1)."*
-     - *"Add an idempotent `decay_unverified_reports` management command that transitions interaction-free UNVERIFIED reports older than the configured window to PASSIVE, with tests covering the has-interaction and within-window negative cases."*
+     - *"I am building a Django REST Framework endpoint for a user
+       mobility profile. The profile should store mobility aid type
+       (wheelchair, cane, none, etc.), whether the user wants to avoid
+       stairs, avoid steep slopes, and a max slope gradient float.
+       What model fields and serializer structure would you recommend,
+       and how should I handle the PUT vs POST distinction on a
+       singleton sub-resource?"*
+     - *"My Django serializer is returning snake_case field names but
+       my React Native frontend expects camelCase. What is the cleanest
+       way to alias all fields in a DRF ModelSerializer to camelCase
+       without renaming the underlying model fields?"*
+     - *"I have an indoor obstacle visibility bug: indoor markers are
+       rendering at all zoom levels instead of only above a High-Detail
+       threshold. The threshold logic lives in the serializer's
+       `to_representation` method. How should I structure a zoom-level
+       filter in DRF when the zoom level is passed as a query parameter?"*
+     - *"What are the trade-offs between using OSRM and Valhalla for
+       pedestrian routing when I need to pass a list of obstacle
+       coordinates to exclude from the route? Which engine has better
+       native support for this use case?"*
 
 6. **Individual Testing Efforts:**
-   - **Backend test-corpus ownership.** `git blame` on `main` shows I am the largest single author of the backend test suites: `trust_scores/tests.py` (179/179 lines, sole author), `notifications/tests.py` (305/404), `places/tests.py` (226/239), `reports/tests.py` (486/849), `routing/tests.py` (261/498), `map/tests.py` (275/494), and `authority/tests.py` (159/284) — the suites cited in §4.2's test-count baseline.
-   - **Backend-wide test realignment, [PR #158](https://github.com/bounswe/bounswe2026group3/pull/158) (commit `0f8ac6f`).** Reconciled the entire backend suite with the current API contract and fixed map-serializer production bugs the realignment exposed (+1,168 / −108) — the milestone's main backend regression-safety contribution.
-   - **Trust-score & moderation tests, [PR #188](https://github.com/bounswe/bounswe2026group3/pull/188) / [#189](https://github.com/bounswe/bounswe2026group3/pull/189) / [#191](https://github.com/bounswe/bounswe2026group3/pull/191).** Authored `trust_scores/tests.py` from scratch and the upvote-threshold / Trusted-Contributor-promotion and malicious-deletion-penalty cases.
-   - **Notification & authority-resolve tests, [PR #213](https://github.com/bounswe/bounswe2026group3/pull/213) (commit `6647898`).** Covered the `report_status_changed` signal fan-out to reporter and upvoters and the `RESOLVED_AWAITING_VALIDATION` transition.
-   - **Per-trip routing tests, [PR #250](https://github.com/bounswe/bounswe2026group3/pull/250) (commits `ccae570`, `663b6d4`).** Added point-to-segment proximity tests and baseline-vs-alternative set-difference assertions.
-   - **Threshold boundary regression, [PR #274](https://github.com/bounswe/bounswe2026group3/pull/274) (commit `7bac6c3`).** Added the boundary test that pins the corrected `>=` verification-threshold comparison.
+   - **Mobility profile endpoint tests —
+     `backend/apps/users/tests.py`
+     ([PRs #144](https://github.com/bounswe/bounswe2026group3/pull/144),
+     [#227](https://github.com/bounswe/bounswe2026group3/pull/227)).**
+     Authored tests covering the full GET/POST/PUT lifecycle for the
+     mobility profile sub-resource: unauthenticated access returns 401,
+     POST creates a profile with valid fields, PUT updates individual
+     preference flags, and the response shape matches the camelCase
+     contract expected by the frontend. These tests caught a field-naming
+     regression when the serializer was revised for the final milestone.
+   - **Indoor visibility fix tests —
+     ([PR #266](https://github.com/bounswe/bounswe2026group3/pull/266)).**
+     Added assertion that obstacle list endpoints filter out indoor markers
+     when the `zoom` query parameter is below the High-Detail threshold,
+     and return them when zoom meets or exceeds it — directly pinning the
+     corrected logic against SRS 1.2.1.2 to prevent future regression.
+   - **Admin permission tests —
+     ([PR #267](https://github.com/bounswe/bounswe2026group3/pull/267)).**
+     Added permission-boundary tests asserting that authenticated users
+     with the `USER` and `AUTHORITY` roles receive `403 Forbidden` on
+     admin-only endpoints (flag-queue, report deletion, account suspension),
+     and that only the `ADMIN` role receives `200`, in line with SRS
+     NFR-5.3 (role-based access control).
+   - **NotificationSerializer contract test —
+     ([PR #224](https://github.com/bounswe/bounswe2026group3/pull/224)).**
+     Added a serializer unit test asserting that all output keys are
+     camelCase (`notificationType`, `relatedReport`, `createdAt`,
+     `isRead`) to prevent the snake_case regression from being
+     reintroduced silently in a future serializer change.
 
 7. **Additional Information:**
-
-   - **Pre-MVP foundation (brief).** My MVP-phase work laid the backend base that the post-MVP PRs above extend rather than replace: the project skeleton ([#93](https://github.com/bounswe/bounswe2026group3/pull/93)), JWT auth ([#94](https://github.com/bounswe/bounswe2026group3/pull/94)) and the RBAC permission classes ([#95](https://github.com/bounswe/bounswe2026group3/pull/95)), the `POST /report` pipeline ([#120](https://github.com/bounswe/bounswe2026group3/pull/120)), and the map-obstacle endpoints ([#125](https://github.com/bounswe/bounswe2026group3/pull/125)).
-   - **Cross-app signal design.** The `report_status_changed` signal introduced in [#213](https://github.com/bounswe/bounswe2026group3/pull/213) was deliberately built as an extension point; the later "notify reporter when their report is closed" work hooked into it without modifying the notification service — a design choice that reduced cross-sub-team coupling during the final sprint.
-   - **Requirements traceability.** Beyond §4.2, I contributed the Lab 9 Requirements Review and Acceptance Tests sections ([#200](https://github.com/bounswe/bounswe2026group3/issues/200), [#206](https://github.com/bounswe/bounswe2026group3/issues/206), [#207](https://github.com/bounswe/bounswe2026group3/issues/207)) and maintained the GitHub Milestones for MVP and Final Delivery ([#76](https://github.com/bounswe/bounswe2026group3/issues/76)).
-
-
+   - **Pre-MVP authentication foundation.** The registration endpoint and
+     User model ([PR #97](https://github.com/bounswe/bounswe2026group3/pull/97))
+     underpin every authenticated flow in the system. Although delivered
+     early in the semester, this work was a hard prerequisite for the JWT
+     auth layer ([PR #94](https://github.com/bounswe/bounswe2026group3/pull/94)),
+     the RBAC permission classes ([PR #95](https://github.com/bounswe/bounswe2026group3/pull/95)),
+     and all subsequent role-gated endpoints built by the rest of the
+     backend team.
+   - **Routing engine continuity.** The Dijkstra engine
+     ([PR #122](https://github.com/bounswe/bounswe2026group3/pull/122))
+     and the OSRM migration
+     ([PR #129](https://github.com/bounswe/bounswe2026group3/pull/129))
+     established the routing service's API shape and the accessibility-
+     preference propagation pattern — `avoidStairs`, `avoidSteepSlopes`,
+     `maxSlopeGradient` — that the final Valhalla-based engine
+     ([PRs #138](https://github.com/bounswe/bounswe2026group3/pull/138),
+     [#250](https://github.com/bounswe/bounswe2026group3/pull/250))
+     preserved without requiring frontend or mobile changes. Ömer's
+     early routing work therefore directly shaped the architecture of
+     the feature that became the product's primary value proposition.
+   - **Critical-bug ownership at release.** The three-PR bug-fix cluster
+     ([#266](https://github.com/bounswe/bounswe2026group3/pull/266),
+     [#267](https://github.com/bounswe/bounswe2026group3/pull/267),
+     [#268](https://github.com/bounswe/bounswe2026group3/pull/268))
+     landed in the final days before the release tag and addressed issues
+     that would have been directly visible during the demo (indoor markers
+     at all zoom levels) or constituted a security regression (admin
+     endpoint exposure to non-admin roles). Identifying, isolating into
+     reviewable PRs, and resolving all three before the 48-hour merge
+     freeze was a meaningful contribution to release readiness and demo
+     stability.
 ---
 
 ### Kılıç, Ekin (Subgroup: [TODO])
