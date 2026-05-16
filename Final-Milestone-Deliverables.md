@@ -710,29 +710,7 @@ curl -X POST "https://api.example.com/path" \
 ## 6. Final Software Release & Setup
 
 - **Release Tag:** `final-milestone`
-- **Release Name:** `1.0.0` (Official release — **not** marked pre-release)
 - **Live Deployment:** [bounswe2026group3-azure.vercel.app](https://bounswe2026group3-azure.vercel.app/)
-- **README Instructions:** *[TODO – link to root `README.md` on `main` branch]*
-- **Docker Setup:** *[TODO – link to `docker-compose.yml`]*
-- **Mobile APK:** *[TODO – link to the `.apk` release asset on the `final-milestone` GitHub Release]*
-
-### 6.1 Web Application Setup
-
-> The root `README.md` must let a developer with no prior knowledge build, run, and seed the web app.
-
-- **`docker-compose.yml`:** *[TODO – path/link]*
-- **`.env.example`:** *[TODO – path/link – lists every required env var]*
-- **Development & Production instructions:** *[TODO – sections in README]*
-- **Data Seeding:** *[TODO – script or strict instructions to populate the database with essential mock data (categories, tags, sample content) so the app is not empty on launch]*
-- **Default Credentials:**
-  - Admin: *[TODO – email / password]*
-  - Regular User: *[TODO – email / password]*
-
-### 6.2 Mobile Application Setup
-
-- **`.env.example`:** *[TODO – path/link – includes API endpoint(s)]*
-- **Development & Production build instructions:** *[TODO – sections in README]*
-- **Network Configuration:** *[TODO – explain how to point the mobile app at the backend (host machine IP, Docker Compose service name, etc.) so it does not fail on `localhost`]*
-- **Release Artifact (.apk):** *[TODO – link to attached `.apk` on the `final-milestone` GitHub Release]*
-
-> **Verification:** Setup instructions have been tested in a clean environment ([TODO – note when/where this was verified]).
+- **README Instructions:** [README.md](https://github.com/bounswe/bounswe2026group3/blob/main/README.md)
+- **Docker Setup:** [docker-compose.yml](https://github.com/bounswe/bounswe2026group3/blob/main/docker-compose.yml)
+- **Mobile APK:** [final-milestone release](https://github.com/bounswe/bounswe2026group3/releases/tag/final-milestone)
