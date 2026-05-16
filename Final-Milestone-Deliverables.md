@@ -646,31 +646,94 @@ curl -X POST "https://bounswe2026group3-2.onrender.com/api/routes/calculate" \
 
 ### 4.5 Utilized Standards
 
-> Document the key W3C standards applied in the project.
+> Documents the W3C-led and closely related open web standards we applied in the final-milestone release. The list below matches the standards committed to in §3.1.2 (W3C Standards Compliance Documentation). A more discursive, pre-final overview lives on the [Use of Standards](Use-of-Standards) wiki page.
 
 #### Compliance Summary
 
-*[TODO] One bulleted list of every W3C standard implemented in the final milestone release (e.g., WCAG 2.1, Activity Streams 2.0, JSON-LD, …).*
-
-- *[TODO – Standard 1]*
-- *[TODO – Standard 2]*
-- *[TODO – Standard 3]*
+- **WCAG 2.1** — Web Content Accessibility Guidelines (W3C Recommendation).
+- **Schema.org** — Structured-data vocabulary (W3C-affiliated community standard).
+- **GeoJSON (RFC 7946)** — JSON encoding of geographic data structures.
+- **JSON Web Tokens (RFC 7519)** — Compact, signed token format used for authentication.
+- **ISO 8601** — International date and time representation.
+- **Activity Streams 2.0** — W3C Recommendation for representing notifications / social activities.
 
 #### Deep Dive
 
-> For each standard listed above, repeat the block below.
+##### Standard: WCAG 2.1 (Web Content Accessibility Guidelines)
 
-##### Standard: *[TODO – name, e.g., WCAG 2.1]*
+- **Evidence:**
+  - PR [#262](https://github.com/bounswe/bounswe2026group3/pull/262) (Issue [#261](https://github.com/bounswe/bounswe2026group3/issues/261)) — *feat(reports): accessibility standard violation chips on submit and detail*. Surfaces, on every report, which accessibility standards an obstacle violates (TS-EN 17210, ADA / WCAG analogues for the built environment), turning the standards catalogue into a first-class UI affordance.
+  - PR [#229](https://github.com/bounswe/bounswe2026group3/pull/229) (Issue [#181](https://github.com/bounswe/bounswe2026group3/issues/181)) — *feat(authority): dashboard UI for infrastructure authority role*. Built with explicit `accessibilityRole` / `accessibilityLabel` props on every interactive element and meets minimum touch-target sizing.
+  - PR [#246](https://github.com/bounswe/bounswe2026group3/pull/246) (Issue [#240](https://github.com/bounswe/bounswe2026group3/issues/240)) — *feat: show progress toward verification and resolution*. Progress indicators reinforce information by both colour and shape (SC 1.4.1 — Use of Color), not colour alone.
+- **Code Coverage:**
+  - `frontend/src/constants/theme.ts` — central colour palette with documented foreground/background pairs chosen to clear WCAG AA contrast against neutral surfaces (e.g. `green700 #27724A`, `gray900 #111827` on `white #FFFFFF`).
+  - `frontend/src/components/profile/AidTypeChips.tsx` — chip buttons declare `accessibilityRole="radio"` plus `accessibilityState={{ checked: active }}`, render with a minimum 80 dp touch target (SC 2.5.5 — Target Size), and persist focus/selection visibly.
+  - `frontend/src/components/profile/MobilityProfileCard.tsx`, `frontend/src/components/profile/TrustedContributorBadge.tsx` — every actionable / informational element carries an explicit `accessibilityLabel` and `accessibilityRole` so screen readers announce purpose and state.
+  - `frontend/src/components/reports/ReportForm.tsx`, `frontend/src/components/map/MapView.web.tsx` — semantic form controls, labelled inputs, and `alt` text on obstacle photos (SC 1.1.1 — Non-text Content).
+  - **Product-level accessibility**: `backend/apps/routing/services.py` passes verified outdoor obstacles to Valhalla's `exclude_locations` so wheelchair / reduced-mobility users get physically-accessible routes — a direct expression of the WCAG principle of perceivable, operable, navigable infrastructure extended to the built environment.
+- **Reasoning:** The product's whole purpose is mobility access, so WCAG is applied at two levels. *In-app* we follow the operational SC family relevant to a React Native / Leaflet UI — colour contrast (1.4.3), use of colour as redundant signal (1.4.1), info & relationships exposed semantically via the React Native accessibility API (1.3.1), target size (2.5.5), and name/role/value on every interactive control (4.1.2). *Beyond the app*, the routing engine itself acts as an accessibility-conformance tool: it computes paths that avoid the very obstacles WCAG-style accessibility audits would flag in the physical world. We have not run a third-party WCAG AA audit (called out honestly under NFR-4.1 in §4.2), so we describe this as principled WCAG-aligned implementation rather than certified Level AA conformance.
 
-- **Evidence:** *[TODO – link to the relevant Issue or Pull Request that contains the source code]*
-- **Code Coverage:** *[TODO – which file(s) / module(s) cover the standard]*
-- **Reasoning:** *[TODO – describe clearly how the implementation fulfills the requirements or intent of the standard]*
+##### Standard: Schema.org
 
-##### Standard: *[TODO – name]*
+- **Evidence:**
+  - PR [#219](https://github.com/bounswe/bounswe2026group3/pull/219) (Issue [#199](https://github.com/bounswe/bounswe2026group3/issues/199)) — *feat: saved places API*. Saved-place entities (Home / Work) are modelled on `schema:Place` with `schema:name`, `schema:latitude`, `schema:longitude`.
+  - PR [#227](https://github.com/bounswe/bounswe2026group3/pull/227) (Issue [#143](https://github.com/bounswe/bounswe2026group3/issues/143)) — *feat(users): mobility-profile endpoint*. User & profile fields map to `schema:Person` (`name`, `birthDate`) plus mobility-aid extension fields aligned with `schema:accessibilityFeature`.
+  - PR [#262](https://github.com/bounswe/bounswe2026group3/pull/262) — accessibility violation chips map our obstacle categories to the Schema.org `schema:accessibilityHazard` value space (e.g. `noPavingAccessibility`, `stairsOnly`-style hazards).
+- **Code Coverage:**
+  - `backend/apps/map/serializers.py` — `LocationSerializer` and `ObstacleDetailSerializer` expose lat/lng plus a category enum drawn from the Schema.org accessibility vocabulary.
+  - `backend/apps/places/serializers.py` — saved-place serializer (name + lat/lng) mirrors `schema:Place`.
+  - `backend/apps/users/serializers.py` — `UserProfileSerializer` uses `fullName` / `birthDate` matching `schema:Person`.
+  - `frontend/src/constants/accessibilityStandards.ts` — the catalogue PR #262 wires into the UI references Schema.org accessibility-hazard / accessibility-feature terms.
+- **Reasoning:** Schema.org gives us a stable, widely understood vocabulary so the JSON API is self-documenting and trivially indexable by external semantic tooling. We adopt the *property names* from Schema.org (`name`, `latitude`, `longitude`, `birthDate`, accessibility hazard / feature concepts) without emitting full `@context` JSON-LD framing — this keeps the wire format lean for the React Native client while keeping the data model isomorphic to Schema.org `Place` and `Person` types.
 
-- **Evidence:** *[TODO]*
-- **Code Coverage:** *[TODO]*
-- **Reasoning:** *[TODO]*
+##### Standard: GeoJSON (RFC 7946)
+
+- **Evidence:**
+  - PR [#250](https://github.com/bounswe/bounswe2026group3/pull/250) (Issue [#239](https://github.com/bounswe/bounswe2026group3/issues/239)) — *feat: per-trip route avoidance*. Encodes obstacle exclusions as GeoJSON-style `[lat, lng]` coordinate pairs passed to Valhalla's `exclude_locations`, and produces baseline + alternative polylines decoded into the same coordinate format.
+  - PR [#257](https://github.com/bounswe/bounswe2026group3/pull/257) — *fix(routing): always pass verified obstacles to Valhalla*. Guarantees the verified obstacle set is serialised consistently as GeoJSON coordinates on every routing request.
+  - PR [#138](https://github.com/bounswe/bounswe2026group3/pull/138) — *replace OSRM hacky rerouting with Valhalla `exclude_locations`*. The point at which the routing layer was rebuilt on top of GeoJSON-style exclusion polygons.
+- **Code Coverage:**
+  - `backend/apps/routing/services.py` — builds the request body for Valhalla using `[lat, lng]` coordinates and decodes returned polylines into coordinate arrays consistent with RFC 7946 axis ordering rules.
+  - `backend/apps/map/serializers.py` — obstacle locations are serialised as `{ "latitude": …, "longitude": … }` pairs, equivalent to GeoJSON `Point` coordinates with a stable axis order.
+  - `frontend/src/components/map/MapView.tsx`, `frontend/src/components/map/MapView.web.tsx` — Leaflet markers and polylines consume `[lat, lng]` directly, end-to-end with no custom transformation layer.
+- **Reasoning:** GeoJSON is the de facto interchange format for geographic data on the web; aligning to it (even when we do not emit a full `FeatureCollection` envelope) means our coordinates flow unmodified between the Django backend, Leaflet / `react-leaflet` on the frontend, and the Valhalla routing service. This kept the OSRM → Valhalla pivot (PR #134 → PR #138 → PR #250) low-friction: only the request-shape changed, not the coordinate format.
+
+##### Standard: JSON Web Tokens (RFC 7519)
+
+- **Evidence:**
+  - PR [#94](https://github.com/bounswe/bounswe2026group3/pull/94) (Issue [#89](https://github.com/bounswe/bounswe2026group3/issues/89)) — *feat: implement JWT auth endpoints (login, refresh, logout)*. Establishes the project's JWT auth via `djangorestframework-simplejwt`, including rotation and blacklist on logout.
+  - PR [#194](https://github.com/bounswe/bounswe2026group3/pull/194) (Issue [#175](https://github.com/bounswe/bounswe2026group3/issues/175)) — *feat: password reset request and confirm endpoints*. Issues short-lived, single-purpose tokens for the password-reset flow.
+  - PR [#221](https://github.com/bounswe/bounswe2026group3/pull/221) (Issue [#164](https://github.com/bounswe/bounswe2026group3/issues/164)) — *feat: suspend and ban user endpoints*. Server-side checks against the JWT subject claim enforce account-status gating on every authenticated request.
+- **Code Coverage:**
+  - `backend/config/settings.py` — `SIMPLE_JWT` block: access tokens 30 min, refresh tokens 7 days, `ROTATE_REFRESH_TOKENS=True`, `BLACKLIST_AFTER_ROTATION=True`. Standard claims (`iss`, `sub`, `iat`, `exp`, `jti`) are emitted by the library.
+  - `backend/apps/users/views.py`, `backend/apps/users/urls.py` — login / refresh / logout endpoints built on `simplejwt`.
+  - `frontend/src/services/auth.ts` — client-side token lifecycle: persists access (`am_access`) and refresh (`am_refresh`) tokens, attaches `Authorization: Bearer <token>` to every protected request, and refreshes on 401.
+- **Reasoning:** RFC 7519 specifies a stateless, signed token format with a well-defined claim set. Using `djangorestframework-simplejwt` gives us a vetted implementation — no hand-rolled crypto — and the stateless property keeps the API horizontally scalable (no server-side session table). Token rotation plus blacklisting closes the "stolen refresh token" gap that pure stateless JWT would otherwise leave open.
+
+##### Standard: ISO 8601 (Date and Time)
+
+- **Evidence:**
+  - PR [#224](https://github.com/bounswe/bounswe2026group3/pull/224) (Issue [#223](https://github.com/bounswe/bounswe2026group3/issues/223)) — *fix(notifications): alias serializer fields to camelCase*. Notification timestamps are emitted as `createdAt` in ISO 8601 (`YYYY-MM-DDTHH:mm:ssZ`) for a clean wire contract.
+  - PR [#213](https://github.com/bounswe/bounswe2026group3/pull/213) (Issues [#177](https://github.com/bounswe/bounswe2026group3/issues/177), [#172](https://github.com/bounswe/bounswe2026group3/issues/172)) — *feat: status-change notifications + authority resolve endpoint*. All status-change timestamps are recorded and serialised in ISO 8601.
+  - PR [#227](https://github.com/bounswe/bounswe2026group3/pull/227) — *feat(users): mobility-profile endpoint*. `birthDate` serialised as ISO 8601 date (`YYYY-MM-DD`).
+- **Code Coverage:**
+  - `backend/apps/reports/serializers.py`, `backend/apps/notifications/serializers.py`, `backend/apps/users/serializers.py` — every `DateTimeField` / `DateField` uses DRF's default ISO 8601 serialisation; `createdAt`, `updatedAt`, `birthDate`, `closedAt` all flow through this path.
+  - `backend/apps/reports/models.py` — `auto_now_add` / `auto_now` timestamps stored in UTC, serialised to ISO 8601 on read.
+  - `frontend/src/services/*.ts` — frontend parses ISO 8601 strings with the built-in `Date` constructor; no custom format negotiation.
+- **Reasoning:** ISO 8601 is unambiguous across locales and time zones — exactly the property we need across a Django backend (UTC), a React Native frontend (device-local), and any third-party that touches our API. We get this nearly for free by relying on DRF defaults; the only place we deviated was to alias snake_case → camelCase on the wire (PR #224), which is orthogonal to the date format.
+
+##### Standard: Activity Streams 2.0
+
+- **Evidence:**
+  - PR [#213](https://github.com/bounswe/bounswe2026group3/pull/213) (Issues [#177](https://github.com/bounswe/bounswe2026group3/issues/177), [#172](https://github.com/bounswe/bounswe2026group3/issues/172)) — *feat: status-change notifications + authority resolve endpoint*. Introduces the `report_status_changed` signal and a `Notification` model whose fields map to the AS 2.0 core activity shape (recipient / type / object / published).
+  - PR [#212](https://github.com/bounswe/bounswe2026group3/pull/212) (Issue [#208](https://github.com/bounswe/bounswe2026group3/issues/208)) — *feat: implement notifications tab and in-app notification list*. The frontend renders notifications as activity items with type-aware iconography (`REPORT_VERIFIED`, `REPORT_RESOLVED`, `REPORT_CLOSED`).
+  - PR [#277](https://github.com/bounswe/bounswe2026group3/pull/277) (Issue [#273](https://github.com/bounswe/bounswe2026group3/issues/273)) — *feat(notifications): notify reporter when their report is closed*. Hooks a new activity type into the same `report_status_changed` pipeline without touching the notification service — a benefit of designing the model around AS 2.0's extensible `type` vocabulary.
+- **Code Coverage:**
+  - `backend/apps/notifications/models.py` — `Notification` has `user` (AS 2.0 recipient / `target`), `notification_type` (AS 2.0 `type`, drawn from `NotificationType` text-choices: `REPORT_VERIFIED`, `REPORT_RESOLVED`, `REPORT_CLOSED`), `related_report` (AS 2.0 `object`), `created_at` (AS 2.0 `published`), and `message` (rendered `summary`).
+  - `backend/apps/notifications/services.py` — fans a single status-change event out to the reporter and all prior upvoters, each materialised as its own `Notification` row. Respects the per-user `notifications_enabled` flag.
+  - `backend/apps/notifications/signals.py` — listens for the `report_status_changed` signal emitted by the reports app, decoupling activity production from activity delivery.
+  - `backend/apps/notifications/serializers.py` — exposes the activity over a paginated newest-first endpoint with camelCase field names (`notificationType`, `relatedReport`, `createdAt`).
+- **Reasoning:** Our notification system implements the *shape and semantics* of an AS 2.0 activity stream rather than its on-the-wire JSON-LD framing. Every notification carries the AS 2.0 essentials — a recipient, an activity `type` drawn from a controlled vocabulary, an `object` (the affected report), and a `published` timestamp — and is delivered through a feed endpoint sorted newest-first, exactly as AS 2.0's `OrderedCollection` prescribes. We deliberately omit the `@context: "https://www.w3.org/ns/activitystreams"` JSON-LD wrapper because no external consumer federates with us today; adopting the wrapper later would be a serialiser change only, since the underlying model is already isomorphic to `Update` / `Announce`-style activities.
 
 ### 4.6 Testing & Quality Assurance
 
