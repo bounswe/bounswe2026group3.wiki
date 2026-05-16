@@ -2,6 +2,8 @@
 
 > Due dates: Software release **12.05.2026, 22:00** · Other deliverables **16.05.2026, 22:00**
 
+> Group Number: 3
+
 ---
 
 ## 1. Meeting Notes
