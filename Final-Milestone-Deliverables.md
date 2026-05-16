@@ -690,31 +690,71 @@ curl -X POST "https://api.example.com/path" \
 
 ---
 
-### Aydemir, Bora (Subgroup: [TODO])
+### Aydemir, Bora (Subgroup: Frontend / Mobile)
 
-1. **Responsibilities:** *[TODO]*
-2. **Main Contributions:** *[TODO]*
+1. **Responsibilities:** Owner of the React Native / Expo frontend and mobile codebase. In the final milestone my responsibility expanded from feature ownership (Report Obstacle, Mobility Profile, route planning integration during MVP) to two new areas:
+
+   - **Authority-facing frontend.** End-to-end ownership of the Infrastructure Authority dashboard UI — the surface the Authority role uses to triage, resolve, and validate reports.
+   - **Frontend QA infrastructure.** Stood up the project's first dedicated end-to-end test suite (Playwright) and wired it into CI, closing the E2E gap explicitly flagged as a milestone risk in [D6 §D6.4](https://github.com/bounswe/bounswe2026group3/wiki/D6.-Milestone-Review).
+
+   In parallel I continued contributing to design and requirements work (UML refinement, SRS revisions for new flows), to sprint planning (opening scoped issues for the team's post-MVP work), and to project-level documentation (the wiki template that the team is filling in right now).
+
+2. **Main Contributions:**
+
+   - **Authority Dashboard UI ([PR #229](https://github.com/bounswe/bounswe2026group3/pull/229), [Issue #181](https://github.com/bounswe/bounswe2026group3/issues/181)).** Built the dedicated dashboard surface for the Infrastructure Authority role: filterable report queue, report-detail flow with the "Mark as Resolved – Awaiting Validation" action, required post-repair photo upload, and the official repair-note field. Covers SRS 1.1.7.1 – 1.1.7.5.
+   - **Playwright E2E smoke test suite ([PR #279](https://github.com/bounswe/bounswe2026group3/pull/279), [Issue #178](https://github.com/bounswe/bounswe2026group3/issues/178)).** Added the project's first end-to-end suite (`frontend/e2e/`) covering core user flows — guest browse, register, login, submit report, view report detail — and wired it into the CI pipeline gated by `E2E_*_URL` repo variables.
+   - **Unverified marker rendering + auto-verify revert ([PR #243](https://github.com/bounswe/bounswe2026group3/pull/243), [Issue #235](https://github.com/bounswe/bounswe2026group3/issues/235)).** Rendered `UNVERIFIED` reports on the map with a hollow / dashed style and reverted the MVP-era auto-verify shortcut so new reports are submitted with the correct initial status (SRS 1.2.1.3, 1.2.3.1).
+   - **Verification & resolution progress indicators ([PR #246](https://github.com/bounswe/bounswe2026group3/pull/246), [Issue #240](https://github.com/bounswe/bounswe2026group3/issues/240)).** Added the progress UI showing how close a report is to the upvote-verification threshold and to the resolution-confirmation threshold, making the trust-score / community-gating logic visible to users.
+   - **Accessibility standard violation chips ([PR #262](https://github.com/bounswe/bounswe2026group3/pull/262), [Issue #261](https://github.com/bounswe/bounswe2026group3/issues/261)).** Wired the W3C / domain accessibility standards catalog into the report submit and detail flows: reports now surface which standards an obstacle violates.
+   - **Saved-place tap-to-focus + precision fixes ([PR #256](https://github.com/bounswe/bounswe2026group3/pull/256), [PR #245](https://github.com/bounswe/bounswe2026group3/pull/245)).** Made saved places (Home / Work) tappable on the profile to focus directly on the map, increased coordinate precision so saved places match map state, and surfaced real save errors instead of swallowing them.
+   - **Mobility profile API prefix fix ([PR #244](https://github.com/bounswe/bounswe2026group3/pull/244), [Issue #231](https://github.com/bounswe/bounswe2026group3/issues/231)).** Fixed silent 404s on mobility-profile requests caused by the missing `/api/` prefix — a cross-team integration bug that had been swallowed.
+   - **Profile UI cleanup ([PR #254](https://github.com/bounswe/bounswe2026group3/pull/254)) and Notifications / max-slope input fixes ([PR #270](https://github.com/bounswe/bounswe2026group3/pull/270)).** Removed the unused ACTIVE pill and stub Badges card based on role, fixed a duplicate Notifications heading, and fixed the max-slope-gradient input in the mobility profile form.
+   - **Final Milestone Deliverables wiki template.** Drafted the full structure of this document (every section / subsection per the official template) with explicit English `[TODO]` markers so the team could fill the remaining slots in parallel.
+   - **Sprint planning post-MVP ([Issues #170, #180, #182, #185, #186](https://github.com/bounswe/bounswe2026group3/issues/170)).** Translated customer / TA feedback from the MVP demo into scoped, independently pickable issues that drove the team's first post-MVP sprint.
+
 3. **Significant Issues (Top 3 per category):**
    - **Code-Related:**
-     - [#TODO] – *[brief explanation]*
-     - [#TODO] – *[brief explanation]*
-     - [#TODO] – *[brief explanation]*
+     - [#178](https://github.com/bounswe/bounswe2026group3/issues/178) — E2E smoke test suite [QA]. Implemented as PR #279; resolved the E2E coverage gap that D6 flagged as the main quality risk going into the final milestone.
+     - [#181](https://github.com/bounswe/bounswe2026group3/issues/181) — Authority dashboard UI. Implemented as PR #229; net new surface for the Authority role and a hard prerequisite for the Authority demo segment.
+     - [#261](https://github.com/bounswe/bounswe2026group3/issues/261) — Accessibility standard violation chips. Implemented as PR #262; surfaces the standards catalog (1.2.x.x family) in the report flows.
    - **Non-Code-Related:**
-     - [#TODO] – *[brief explanation]*
-     - [#TODO] – *[brief explanation]*
-     - [#TODO] – *[brief explanation]*
+     - [#170](https://github.com/bounswe/bounswe2026group3/issues/170), [#180](https://github.com/bounswe/bounswe2026group3/issues/180), [#182](https://github.com/bounswe/bounswe2026group3/issues/182), [#185](https://github.com/bounswe/bounswe2026group3/issues/185), [#186](https://github.com/bounswe/bounswe2026group3/issues/186) — Post-MVP sprint-planning issues. Opened with explicit scope and acceptance criteria following the retrospective's "finer-grained issues" commitment; defined the team's first post-MVP sprint backlog.
+     - [#225](https://github.com/bounswe/bounswe2026group3/issues/225) — Final Demo Plan organisation. Collaborated on structuring the scripted demo flow (scenarios A–F, role assignments, pre-seeded demo data strategy) on the [Final Demo Plan](https://github.com/bounswe/bounswe2026group3/wiki/Final-Demo-Plan) wiki.
+     - **Final Milestone Deliverables wiki template** (this document). Authored the full template structure replacing the half-Turkish placeholders, so all seven teammates could fill their sections in parallel.
+
 4. **Pull Requests:**
-   - [#PR – TODO] – *[description]* – *[conflict resolution, if applicable]*
-   - [#PR – TODO] – *[description]*
+   - [#279](https://github.com/bounswe/bounswe2026group3/pull/279) — `test(e2e): Playwright smoke test suite [QA]`. New E2E suite for core flows, gated in CI.
+   - [#270](https://github.com/bounswe/bounswe2026group3/pull/270) — `fix(frontend): remove duplicate Notifications heading and max slope gradient input`.
+   - [#262](https://github.com/bounswe/bounswe2026group3/pull/262) — `feat(reports): accessibility standard violation chips on submit and detail`.
+   - [#256](https://github.com/bounswe/bounswe2026group3/pull/256) — `feat(frontend): tap a saved place on profile to focus it on the map`.
+   - [#254](https://github.com/bounswe/bounswe2026group3/pull/254) — `refactor(frontend): drop ACTIVE pill and stub Badges card from profile`.
+   - [#246](https://github.com/bounswe/bounswe2026group3/pull/246) — `feat: show progress toward verification and resolution`.
+   - [#245](https://github.com/bounswe/bounswe2026group3/pull/245) — `fix(places): accept high-precision lat/lng + surface real save errors + UX polish`.
+   - [#244](https://github.com/bounswe/bounswe2026group3/pull/244) — `fix(frontend): prefix mobility profile requests with /api/`. Cross-team integration fix.
+   - [#243](https://github.com/bounswe/bounswe2026group3/pull/243) — `feat: show UNVERIFIED reports on the map (hollow + dashed) and submit reports as UNVERIFIED by default`.
+   - [#229](https://github.com/bounswe/bounswe2026group3/pull/229) — `feat(authority): dashboard UI for infrastructure authority role`.
+
+   *Conflict resolution:* none of the above required non-trivial merge-conflict resolution. The merge-freeze policy in the final 48 hours and the consistent squash-merge workflow on `main` kept the branch history clean and rebase-friendly.
+
 5. **AI Transparency & Documentation:**
+
+   I used two AI tools in clearly separated roles across this milestone — Gemini for the *what* (specification, design, planning) and Claude Code for the *how* (implementation, refactoring, testing). The split was intentional: Gemini is well-suited to long-form, requirement-shaped thinking (translating customer Q&A into structured requirement IDs, iterating on UML diagrams, sanity-checking scenario coverage against use cases), and Claude Code is well-suited to running directly inside the repository and producing working code that compiles, passes tests, and respects existing patterns. Gemini also frequently sat *upstream* of Claude Code: when I had a coding intent that was still vague (e.g. "I want to display verification progress on the map and on the report detail screen, in a way that doesn't conflict with the existing trust-score UI"), I would describe it to Gemini in conversational form, have it produce a precise, well-scoped prompt with the relevant files, constraints, and acceptance criteria, and then hand that prompt to Claude Code for execution.
+
    - **Tool summary:**
-     1. *[TODO – Tool 1]:* *[functional role]*
-     2. *[TODO – Tool 2]:* *[functional role]*
-   - **Prompts:** *[TODO – link to prompts log]*
+     1. **Gemini (Google) — design, requirements, planning, prompt generation.** Used primarily during the design and specification phases throughout the semester, and continuously during the final milestone for: (a) drafting and refining the SRS requirement hierarchy (`1.x.x` numbering) and translating customer-meeting transcripts and TA feedback into structured requirements; (b) iterating on UML diagrams — Class Diagram alignment between frontend models and the Django ORM, Sequence Diagram for the obstacle reporting flow, Use Case Diagram for the Municipality Resolution scenario; (c) scoping post-MVP sprint issues (acceptance criteria, dependencies, effort estimates) before opening them on GitHub; and (d) acting as a "prompt generator" upstream of Claude Code — turning a conversational coding intent into a precise, file-scoped, constraint-aware prompt. Conversation archive: [gemini.google.com/app/a857719f084f36e8](https://gemini.google.com/app/a857719f084f36e8?hl=tr).
+     2. **Claude Code (Anthropic) — implementation, refactoring, testing, debugging.** Used as the primary in-editor coding assistant: scaffolded the Playwright E2E suite ([PR #279](https://github.com/bounswe/bounswe2026group3/pull/279)) including the page-object pattern and CI config; implemented the Authority Dashboard UI ([PR #229](https://github.com/bounswe/bounswe2026group3/pull/229)) and the verification/resolution progress indicators ([PR #246](https://github.com/bounswe/bounswe2026group3/pull/246)); diagnosed the silent `/api/` prefix bug on mobility-profile requests ([PR #244](https://github.com/bounswe/bounswe2026group3/pull/244)); refactored the saved-place coordinate handling for high-precision lat/lng ([PR #245](https://github.com/bounswe/bounswe2026group3/pull/245)); and drafted the structural skeleton of this very Final Milestone Deliverables wiki page. Operated as an iterative loop: receive a Gemini-shaped prompt → implement → run lints/tests → revise based on failures.
+   - **Prompts:** Gemini conversation archive (covers requirements, UML iteration, and prompt-generation sessions for Claude): [gemini.google.com/app/a857719f084f36e8](https://gemini.google.com/app/a857719f084f36e8?hl=tr). Claude Code sessions are not centrally archived as a single transcript; the workflow and concrete usage points are described above and each PR's commit history reflects the resulting changes.
+
 6. **Individual Testing Efforts:**
-   - *[Test name, commit #TODO]* – *[brief explanation]*
-   - *[Test name, commit #TODO]* – *[brief explanation]*
-7. **Additional Information:** *[TODO]*
+   - **Playwright E2E smoke suite — new this milestone.** [`frontend/e2e/`](https://github.com/bounswe/bounswe2026group3/tree/main/frontend/e2e) introduced in [PR #279](https://github.com/bounswe/bounswe2026group3/pull/279) ([Issue #178](https://github.com/bounswe/bounswe2026group3/issues/178)). Covers guest map browse, register, login, submit report, and report-detail flows; runs in CI gated by `E2E_*_URL` repo variables and `MOCK=true` until backend test-mode is finalised.
+   - **Frontend Jest component / hook / API tests — carried and extended from MVP.** I authored the original suites for `MobilityProfileCard` (244 lines), `ReportForm` (120 lines), `ReportSuccessScreen` (77 lines), `mobilityProfileApi` (132 lines), `useLocation` (73 lines), and the reports API client (84 lines) during MVP (documented in [D6 §D6.4](https://github.com/bounswe/bounswe2026group3/wiki/D6.-Milestone-Review)). These suites continued to gate frontend regressions in the final milestone — the duplicate Notifications heading and max-slope-input bugs ([PR #270](https://github.com/bounswe/bounswe2026group3/pull/270)) were caught against this baseline.
+   - **Manual / contract testing on cross-team integration fixes.** The `/api/` prefix fix ([PR #244](https://github.com/bounswe/bounswe2026group3/pull/244)) and the saved-place precision fix ([PR #245](https://github.com/bounswe/bounswe2026group3/pull/245)) were both validated end-to-end against the deployed backend before merge to ensure no other endpoints had silent contract drift.
+
+7. **Additional Information:**
+
+   - **Final Milestone Deliverables template authorship.** I authored the structural skeleton of this wiki page — replacing the half-Turkish placeholder content with the full English template, splitting Section 5 into one editable subsection per team member sorted alphabetically by surname, and tagging every empty slot with an explicit `[TODO]` marker so the team could fill remaining sections in parallel without coordination overhead. The push history on the wiki repo shows this as the initial "full template" commit and the subsequent fill-in commits.
+   - **Post-MVP planning ownership.** Lab 8 documented this in detail: I synthesised TA and customer feedback from the MVP demo into the team's revised plan and opened five scoped issues ([#170](https://github.com/bounswe/bounswe2026group3/issues/170), [#180](https://github.com/bounswe/bounswe2026group3/issues/180), [#182](https://github.com/bounswe/bounswe2026group3/issues/182), [#185](https://github.com/bounswe/bounswe2026group3/issues/185), [#186](https://github.com/bounswe/bounswe2026group3/issues/186)) that defined the first post-MVP sprint backlog. I also performed peer review on the team's Lab 8 deliverables ([Project Retrospective](https://github.com/bounswe/bounswe2026group3/wiki/Project-Retrospective), [Use of Standards](https://github.com/bounswe/bounswe2026group3/wiki/Use-of-Standards)) to keep them aligned with the actual codebase state.
+   - **Continuity with MVP responsibilities.** The Test Plan & Coverage wiki, the Mobility Profile feature, the Report Obstacle flow, and the route-planning integration that I owned during MVP all remained under my maintenance in the final milestone; the new PRs above are extensions or corrections of those areas, not net-new ownership.
 
 ---
 
