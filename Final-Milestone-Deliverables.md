@@ -871,7 +871,7 @@ curl -X POST "https://api.example.com/path" \
 
 ---
 
-### Önder, Baran (Subgroup: Frontend)
+### Önder, Baran (Subgroup: Frontend / Mobile)
 
 1. **Responsibilities:**
    Map & routing infrastructure (web and mobile), obstacle interaction system,
