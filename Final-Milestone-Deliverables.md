@@ -1186,6 +1186,93 @@ The demo successfully walked through the full lifecycle across both platforms, a
      stability.
 ---
 
+### Evren, Arif (Subgroup: Backend / Infrastructure)
+
+1. **Responsibilities:** Backend developer and infrastructure owner for the project. My responsibilities covered:
+
+   - **Backend API.** Implemented the report-interaction endpoints (upvote, flag, confirm-resolution), account enforcement (suspend/ban), and authentication utilities (password reset).
+   - **Database.** Set up and maintained the Supabase (PostgreSQL) connection, credentials, and storage configuration used by the backend.
+   - **Deployments.** Managed the three live environments: **Render** (backend), **Vercel** (React Native Web), and the **EAS / GitHub Actions** APK pipeline. Also set up the `docker-compose` local dev stack and CI workflow.
+   - **API documentation.** Added Swagger UI at the end of the milestone so the team and graders had a browsable API reference.
+   - **Bug fixes.** Fixed several issues close to the demo — CLOSED-report visibility, a Valhalla routing regression, and CORS.
+
+2. **Main Contributions:**
+
+   - **Report-interaction lifecycle backend — upvote, flag, confirm-resolution ([PR #220](https://github.com/bounswe/bounswe2026group3/pull/220), [PR #195](https://github.com/bounswe/bounswe2026group3/pull/195), [Issue #166](https://github.com/bounswe/bounswe2026group3/issues/166), [Issue #179](https://github.com/bounswe/bounswe2026group3/issues/179), [Issue #182](https://github.com/bounswe/bounswe2026group3/issues/182)).** Implemented `POST /api/reports/{id}/upvote` (idempotent, triggers `CONFIRMED` at threshold), `POST /api/reports/{id}/flag` (spam detection, threshold surfaces report in admin queue), and `POST /api/reports/{id}/confirm-resolution` (`RESOLVED_AWAITING_VALIDATION` → `CLOSED` when confirmation count is reached). Also excluded `CLOSED` reports from obstacle queries so they no longer appear on the map.
+
+   - **Account enforcement endpoints ([PR #221](https://github.com/bounswe/bounswe2026group3/pull/221), [Issue #164](https://github.com/bounswe/bounswe2026group3/issues/164)).** Admin-only `POST /api/users/{id}/suspend` and `POST /api/users/{id}/ban` endpoints, enforced at the permission layer so suspended/banned users receive 403 on all authenticated routes.
+
+   - **Password reset flow ([PR #194](https://github.com/bounswe/bounswe2026group3/pull/194), [Issue #175](https://github.com/bounswe/bounswe2026group3/issues/175)).** Two endpoints: `POST /api/auth/password-reset/` generates a single-use time-limited token and sends it by email; `POST /api/auth/password-reset/confirm/` validates the token and updates the password.
+
+   - **CLOSED-report visibility bug fix ([PR #271](https://github.com/bounswe/bounswe2026group3/pull/271), [Issue #272](https://github.com/bounswe/bounswe2026group3/issues/272)).** The backend detail endpoint excluded `CLOSED` status from its filter, returning 404 for resolved reports. Also hid the interaction bar and comment input on closed reports in the frontend, and opened confirm-resolution to any logged-in user (previously restricted to reporters and upvoters only).
+
+   - **Swagger UI / OpenAPI documentation ([PR #281](https://github.com/bounswe/bounswe2026group3/pull/281), [Issue #280](https://github.com/bounswe/bounswe2026group3/issues/280)).** Added `drf-spectacular` at the end of the milestone to serve `/api/schema/swagger-ui/` and `/api/schema/` (raw OpenAPI JSON).
+
+   - **Valhalla routing fix ([PR #257](https://github.com/bounswe/bounswe2026group3/pull/257)).** After a two-pass refactor, verified obstacles were only passed to Valhalla when detected within 40 m of the baseline polyline, missing nearby obstacles outside that window. The fix always passes verified obstacles as `exclude_locations`.
+
+   - **Deployment setup — Render + Vercel + EAS APK CI ([PR #96](https://github.com/bounswe/bounswe2026group3/pull/96), [PR #101](https://github.com/bounswe/bounswe2026group3/pull/101), [PR #157](https://github.com/bounswe/bounswe2026group3/pull/157), [PR #249](https://github.com/bounswe/bounswe2026group3/pull/249)).** Set up Docker + CI (PR #96), Supabase connection and health-check endpoint (PR #101), the `build-apk.yml` GitHub Actions workflow that builds the APK via EAS on pushes to `main` (PR #157), `vercel.json` for Expo Web export, and a fix for the Vercel build failure caused by missing `npm install` before `expo export` (PR #249).
+
+   - **GET/PUT `/api/auth/users/me` ([PR #128](https://github.com/bounswe/bounswe2026group3/pull/128), [Issue #121](https://github.com/bounswe/bounswe2026group3/issues/121)).** User profile view and update endpoints with `UserProfileSerializer`.
+
+   - **README rewrite ([PR #278](https://github.com/bounswe/bounswe2026group3/pull/278)).** Replaced the skeleton README with a document covering deployment URLs, Docker setup, local dev instructions, environment variables, tech stack, and key API endpoints.
+
+3. **Significant Issues (Top 3 per category):**
+
+   - **Code-Related:**
+     - [#272](https://github.com/bounswe/bounswe2026group3/issues/272) — *Multiple CLOSED-report bugs.* Backend returned 404 for CLOSED reports, the interaction bar stayed visible, and confirm-resolution was incorrectly gated. Resolved as [PR #271](https://github.com/bounswe/bounswe2026group3/pull/271).
+     - [#166](https://github.com/bounswe/bounswe2026group3/issues/166) — *Community resolution confirmation endpoint.* Users who reported or upvoted can confirm a resolved obstacle is fixed, transitioning it from `RESOLVED_AWAITING_VALIDATION` to `CLOSED`. Resolved as [PR #195](https://github.com/bounswe/bounswe2026group3/pull/195).
+     - [#164](https://github.com/bounswe/bounswe2026group3/issues/164) — *Account suspend/ban endpoints.* Admin enforcement via permission layer. Resolved as [PR #221](https://github.com/bounswe/bounswe2026group3/pull/221).
+
+   - **Non-Code-Related:**
+     - [#280](https://github.com/bounswe/bounswe2026group3/issues/280) — *Swagger UI / API documentation.* Opened and resolved to provide a browsable API reference for the team and graders.
+     - [#226](https://github.com/bounswe/bounswe2026group3/issues/226) — *Final Demo Plan.* Contributed to organising the demo scenario order, role assignments, and pre-seeded data plan.
+     - [#160](https://github.com/bounswe/bounswe2026group3/issues/160) — *Use of Standards (Wiki).* Authored the Use of Standards wiki section covering accessibility standards referenced in the project.
+
+4. **Pull Requests:**
+
+   - [#281](https://github.com/bounswe/bounswe2026group3/pull/281) — `feat(backend): add Swagger UI via drf-spectacular`.
+   - [#278](https://github.com/bounswe/bounswe2026group3/pull/278) — `docs: rewrite README with full project overview, setup, and API reference`.
+   - [#271](https://github.com/bounswe/bounswe2026group3/pull/271) — `fix(reports): show CLOSED reports as read-only on detail page`. Backend + frontend fix; required coordinating the status filter change with the frontend conditional rendering.
+   - [#257](https://github.com/bounswe/bounswe2026group3/pull/257) — `fix(routing): always pass verified obstacles to Valhalla`.
+   - [#221](https://github.com/bounswe/bounswe2026group3/pull/221) — `feat: suspend and ban user endpoints`.
+   - [#220](https://github.com/bounswe/bounswe2026group3/pull/220) — `feat: flag endpoint and exclude CLOSED reports from obstacle queries`.
+   - [#195](https://github.com/bounswe/bounswe2026group3/pull/195) — `feat: implement POST /api/reports/{id}/confirm-resolution`.
+   - [#194](https://github.com/bounswe/bounswe2026group3/pull/194) — `feat: implement password reset request and confirm endpoints`.
+   - [#157](https://github.com/bounswe/bounswe2026group3/pull/157) — `feature: Github Actions for APK flow added`.
+   - [#154](https://github.com/bounswe/bounswe2026group3/pull/154) — `hotfix: Allow CORS`. Unblocked the frontend from reaching the backend.
+   - [#140](https://github.com/bounswe/bounswe2026group3/pull/140) — `feature: all reports are now verified for MVP`. Set default status to `VERIFIED` to unblock the map flow for the MVP demo.
+   - [#132](https://github.com/bounswe/bounswe2026group3/pull/132) — `fixed report issue on backend`. Fixed `reportId` returned as integer instead of UUID; switched Supabase storage to service-role key.
+   - [#128](https://github.com/bounswe/bounswe2026group3/pull/128) — `added users changes`. `GET` and `PUT /api/auth/users/me`.
+   - [#101](https://github.com/bounswe/bounswe2026group3/pull/101) — `Feature/supabase connection`. Supabase client, `.env` setup, health-check endpoint.
+   - [#96](https://github.com/bounswe/bounswe2026group3/pull/96) — `infra(docker): set up Docker, CI pipeline, and project configuration`.
+
+5. **AI Transparency & Documentation:**
+
+   I used Claude Code (Anthropic) as my primary coding assistant throughout the final milestone.
+
+   - **Tool summary:**
+     1. **Claude Code (Anthropic) — implementation and debugging.** Used for scaffolding Django service layers and serializers (upvote, flag, confirm-resolution endpoints), diagnosing the Valhalla routing regression (PR #257), tracking down the CLOSED-report 404 and frontend interaction-visibility bugs (issue #272), and generating the README content (PR #278).
+
+   - **Prompts:** Claude Code does not produce shareable conversation URLs; representative prompts from key sessions are listed below.
+     - *Upvote / flag / confirm-resolution endpoints:* "Implement a Django REST Framework endpoint `POST /api/reports/{id}/upvote` that is idempotent (a second call by the same user is a no-op) and transitions the report status to `CONFIRMED` when the upvote count reaches a configurable threshold. Follow the same pattern for flag and confirm-resolution."
+     - *Valhalla routing regression:* "The route calculation introduced a two-pass check that only passes obstacles to Valhalla when they are detected within 40 m of the baseline polyline. This misses obstacles near but off the baseline. Trace the logic in `calculate_route` and fix it so verified obstacles are always included in `exclude_locations`."
+     - *CLOSED-report bug diagnosis:* "The obstacle detail endpoint returns 404 for reports with status `CLOSED`. Identify every place in the backend where the status filter excludes `CLOSED` and update them so the detail view returns the report. Also check the frontend to ensure the interaction bar and comment input are hidden for closed reports."
+     - *Suspend/ban permission enforcement:* "Implement admin-only `POST /api/users/{id}/suspend` and `POST /api/users/{id}/ban` endpoints. Enforcement should happen at the permission layer (not per-view) so that any `IsUser`-protected route immediately returns 403 for restricted accounts without additional changes in each view."
+
+6. **Individual Testing Efforts:**
+
+   - **Manual testing of backend endpoints via `curl` and Postman.** Verified upvote idempotency (two calls → one vote), flag and confirm-resolution threshold transitions, password reset token expiry, and suspend/ban 403 enforcement before opening each PR.
+   - **Deployment verification.** After deploy-affecting commits, checked the backend health endpoint on Render, loaded the app on Vercel, and installed the APK on a device. The Vercel `npm install` ordering bug (PR #249) was caught this way.
+   - **Routing fix validation.** After PR #257, requested routes near and far from obstacles via the API to confirm `exclude_locations` was always sent to Valhalla correctly.
+
+7. **Additional Information:**
+
+   - **Database setup and maintenance.** Set up the Supabase project, managed credentials across environments, handled the storage bucket RLS issue (switched to service-role key for photo uploads), and kept `.env.example` updated so teammates could onboard without chasing credentials.
+   - **Deployment ownership.** Managed Render, Vercel, and EAS throughout the project. Fixed deployment issues as they came up (CORS, Expo version conflicts, `npm install` ordering on Vercel).
+   - **APK pipeline.** The `build-apk.yml` GitHub Actions workflow (PR #157) automated Android APK builds via EAS on every push to `main`, making the APK available as a GitHub Actions artifact without requiring a local Android SDK.
+   - **Documentation and lab reports.** Contributed to lab reports, wiki sections (Use of Standards, Sequence Diagrams, Individual Contributions), and meeting notes across all milestones.
+
+
 ### Kılıç, Ekin (Subgroup: [TODO])
 
 1. **Responsibilities:** *[TODO]*
