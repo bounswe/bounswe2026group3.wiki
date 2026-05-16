@@ -629,21 +629,80 @@ curl -X POST "https://bounswe2026group3-2.onrender.com/api/routes/calculate" \
 }
 ```
 
+## 4.4 User Interface / User Experience
 
-### 4.4 User Interface / User Experience
+### Artifacts
 
-#### Artifacts
+- **Link to Frontend Code:** https://github.com/bounswe/bounswe2026group3/tree/7ec2fff74c1edb25fa433b3892b0d6fa42c96cc8/frontend
 
-- **Frontend Code (Web):** *[TODO – link to `bounswe2026group3/frontend` final commit / folder]*
-- **Frontend Code (Mobile):** *[TODO – link to `bounswe2026group3/mobile` final commit / folder]*
+> Note: Web and mobile share a single Expo Router codebase in `frontend/`. Platform-specific behavior is handled with `.web.tsx` / `.tsx` file pairs (for example `MapView.web.tsx` uses react-leaflet while `MapView.tsx` uses a WebView). There is no separate `mobile/` directory.
 
-#### Screenshots
+### Screenshots
 
-> Provide screenshots of **only the new or significantly modified** web and mobile interfaces developed in this milestone. Pair each image with a short description.
+The screens below are new or were significantly redesigned in this milestone.
 
-- *[TODO – screenshot link]* — *[TODO – description]*
-- *[TODO – screenshot link]* — *[TODO – description]*
-- *[TODO – screenshot link]* — *[TODO – description]*
+**Authority Dashboard** — Landing screen for authority users that lists VERIFIED reports they can pick up and resolve.
+
+<img width="1013" alt="Authority Dashboard" src="https://github.com/user-attachments/assets/027bbc5f-399d-4024-843e-760de7c8ce8a" />
+
+**Authority Report Detail** — Full report info for an authority, including a small map preview and a button that opens the resolve modal.
+
+<img width="1022" alt="Authority Report Detail" src="https://github.com/user-attachments/assets/d5f0568d-5fc5-4ade-ac58-67dda1d53f30" />
+
+**Resolve Report Modal** — Modal where an authority uploads a post-repair photo and optional notes to mark a report as awaiting validation.
+
+<img width="1013" alt="Resolve Report Modal" src="https://github.com/user-attachments/assets/0b580420-59d6-45f3-ae73-6bf414900c23" />
+
+**Apply to Become an Authority** — Form for regular users to submit a short application explaining why they should get authority access.
+
+<img width="1000" alt="Apply to Become an Authority" src="https://github.com/user-attachments/assets/23e88515-5170-47e6-85c9-e0516d441105" />
+
+**Forgot Password** — Screen where the user enters their email to request a reset link.
+
+<img width="1000" alt="Forgot Password" src="https://github.com/user-attachments/assets/0cee7560-0456-4f15-ad6c-32f3de66959a" />
+
+**Password Reset – Email Sent** — Confirmation screen shown right after a reset link is requested, with a resend option.
+
+<img width="1000" alt="Password Reset Email Sent" src="https://github.com/user-attachments/assets/fb0e628b-7d77-41f1-b838-e02b9a428a0d" />
+
+**Notifications Tab** — Tab that shows status changes and other events for reports the user cares about.
+
+<img width="1000" alt="Notifications Tab" src="https://github.com/user-attachments/assets/f9a9988c-472e-4dd9-a973-fd8d3fb3bace" />
+
+**Report Detail – Discussion Section** — Comments area at the bottom of a report so citizens can talk about it.
+
+<img width="1000" alt="Report Detail Discussion Section" src="https://github.com/user-attachments/assets/b74ceb70-3cce-4cea-93fb-ee91e524804d" />
+
+**Report Detail – Confirm Resolution** — Button shown to eligible citizens to confirm that a repair actually happened, with progress text toward the threshold.
+
+<img width="1000" alt="Report Detail Confirm Resolution" src="https://github.com/user-attachments/assets/6be9f3cc-4122-4429-b26d-c1c89afdab8a" />
+
+**Profile – Trust Score & Trusted Contributor Badge** — New Trust Score card and a green badge that shows up only for trusted contributors.
+
+<img width="1697" height="245" alt="image" src="https://github.com/user-attachments/assets/f21fb891-4096-4d64-a7ff-2aa5b007462c" />
+
+
+**Save Place Modal** — Modal opened from the map that lets the user save the current origin or destination with a label.
+
+<img width="1000" alt="Save Place Modal" src="https://github.com/user-attachments/assets/1de3a455-b5e8-4772-bceb-bf9c889b1cd1" />
+
+**Map – UNVERIFIED Hollow Markers and Passive Toggle** — Map now shows unverified reports as hollow dashed circles and adds a toggle for older passive reports.
+
+<img width="325" alt="Map UNVERIFIED Hollow Markers and Passive Toggle" src="https://github.com/user-attachments/assets/1e908e11-8a4a-415e-b6c3-948c1d2cacb0" />
+
+<!--
+STILL TO ADD — capture each screen, then add it in the same format: a bold caption line, a blank line, then the <img> tag on its own line, then a blank line.
+
+**Password Reset – Set New Password** — Final screen of the reset flow where the user sets a new password.
+
+**Profile – Apply to Authority Entry** — Row added to the profile that takes the user to the apply-to-authority form, hidden for users who are already authorities or admins.
+
+**Report Tab – Guest Sign-In Prompt** — Guests now see a sign-in card on the Report tab instead of the report form.
+
+**Report Popup – Read-Only Counts for Guests** — Map popup hides upvote and flag buttons for guests but still shows the counts.
+
+**Plan Route – Baseline and Alternative Routes** — Route planner now returns two routes so the user can compare the accessibility-aware path against the shortest path.
+-->
 
 ### 4.5 Utilized Standards
 
