@@ -21,13 +21,13 @@
 
 ## 2. Finalized Project Documentation
 
-### 2.1 Final SRS
-
-Buraya Software Requirements Specification linki gelecek.
-
-### 2.2 Final Design
-
-Buraya UML Class, Use Case ve Sequence diagram linkleri gelecek.
+- [Final SRS](https://github.com/bounswe/bounswe2026group3/wiki/Software-Requirements-Specification-(SRS))
+- Final Design:
+[Class Diagram](https://github.com/bounswe/bounswe2026group3/wiki/Class-Diagram)
+[Use Case Diagram](https://github.com/bounswe/bounswe2026group3/wiki/Use-Case-Diagram-(Final))
+[Sequence Diagrams](https://github.com/bounswe/bounswe2026group3/wiki/Sequence-Diagrams)
+- Deployed Web App: [bounswe2026group3-azure.vercel.app/](https://bounswe2026group3-azure.vercel.app/)
+- [Mobile Release](https://github.com/bounswe/bounswe2026group3/releases/tag/final-milestone)
 
 ---
 
