@@ -1272,33 +1272,82 @@ The demo successfully walked through the full lifecycle across both platforms, a
    - **APK pipeline.** The `build-apk.yml` GitHub Actions workflow (PR #157) automated Android APK builds via EAS on every push to `main`, making the APK available as a GitHub Actions artifact without requiring a local Android SDK.
    - **Documentation and lab reports.** Contributed to lab reports, wiki sections (Use of Standards, Sequence Diagrams, Individual Contributions), and meeting notes across all milestones.
 
+### Kılıç, Ekin (Subgroup: Frontend / Mobile)
 
-### Kılıç, Ekin (Subgroup: [TODO])
+**Responsibilities:**
 
-1. **Responsibilities:** *[TODO]*
-2. **Main Contributions:** *[TODO]*
-3. **Significant Issues (Top 3 per category):**
-   - **Code-Related:**
-     - [#TODO] – *[brief explanation]*
-     - [#TODO] – *[brief explanation]*
-     - [#TODO] – *[brief explanation]*
-   - **Non-Code-Related:**
-     - [#TODO] – *[brief explanation]*
-     - [#TODO] – *[brief explanation]*
-     - [#TODO] – *[brief explanation]*
-4. **Pull Requests:**
-   - [#PR – TODO] – *[description]* – *[conflict resolution, if applicable]*
-   - [#PR – TODO] – *[description]*
-5. **AI Transparency & Documentation:**
-   - **Tool summary:**
-     1. *[TODO – Tool 1]:* *[functional role]*
-     2. *[TODO – Tool 2]:* *[functional role]*
-   - **Prompts:** *[TODO – link to prompts log]*
-6. **Individual Testing Efforts:**
-   - *[Test name, commit #TODO]* – *[brief explanation]*
-   - *[Test name, commit #TODO]* – *[brief explanation]*
-7. **Additional Information:** *[TODO]*
+This milestone I owned a chunk of the public-facing flows on the Expo Router frontend in `frontend/`, which is a single codebase that ships to web, iOS, and Android. The areas I drove from start to finish were the password reset flow, the Trusted Contributor badge and Trust Score display on the profile page, the apply-to-be-an-authority application screen, the CLOSED-report filtering on the map, and the guest gating on the report interaction bar. I also picked up a couple of cross-cutting fixes that other team members were hitting in their own work: a fix to `parseDRFError` so backend validation errors stopped rendering as "[object Object]", and a small map-preview component reused on the authority report detail. Most of my work touched both the React Native side and the web side through the project's `.web.tsx` / `.tsx` file-pair pattern, so I had to make sure each feature degraded sensibly across both platforms.
 
+Outside of the screens themselves, I tried to keep the code style aligned with the rest of the frontend, in particular the `COLORS` theme tokens, the green-banner header pattern from `register.tsx`, and the `{ ok, status, data }` API client convention. I wrote Jest tests with `@testing-library/react-native` for each new visible behavior so we wouldn't lose coverage as the surface area grew.
+
+**Main Contributions:**
+
+- **Password reset flow end to end.** Built the three-screen flow (Forgot Password, Email Sent confirmation with resend cooldown, Set New Password) plus the friendly token-error state, and wired it through to `requestPasswordReset` and `confirmPasswordReset` in `src/services/auth.ts`. The success path redirects to login with a success toast, expired and invalid tokens both surface a "Request new link" CTA, and the form blocks short or mismatched passwords inline (PR [[#194](https://github.com/bounswe/bounswe2026group3/pull/194)](https://github.com/bounswe/bounswe2026group3/pull/194), Issue [[#83](https://github.com/bounswe/bounswe2026group3/issues/83)](https://github.com/bounswe/bounswe2026group3/issues/83)).
+- **Trust Score display + Trusted Contributor badge on profile.** Added a numerical Trust Score card and a `TrustedContributorBadge` SVG component that renders only when `role === 'TRUSTED_CONTRIBUTOR'`. The badge uses `react-native-svg` with theme tokens so dark mode does not need a redo, and I extended `UserProfile` with a `role` field plus a default in `getMe()` (PR [[#188](https://github.com/bounswe/bounswe2026group3/pull/188)](https://github.com/bounswe/bounswe2026group3/pull/188)). Jest tests cover the badge being absent for the regular and admin roles and present for trusted contributors.
+- **Apply-to-Authority application screen.** New route at `frontend/app/apply-authority.tsx` with a reason textarea (30 to 500 characters, live counter), optional organization email, validated submit, 600 ms mocked POST with a clear TODO for the real endpoint, and a success state on the same screen. Also added the conditional entry-point row on the profile so it only shows for non-authority and non-admin users (PR [[#248](https://github.com/bounswe/bounswe2026group3/pull/248)](https://github.com/bounswe/bounswe2026group3/pull/248), Issue [[#228](https://github.com/bounswe/bounswe2026group3/issues/228)](https://github.com/bounswe/bounswe2026group3/issues/228)).
+- **Hide CLOSED reports from the map.** Added a `filterVisibleObstacles` helper in `src/api/map.ts` applied both at the fetch boundary and at render time (web JSX and the native WebView's inline JS), so a status flip to CLOSED removes the marker without a full reload. The `includePassive` query parameter and the existing passive-marker styling stayed completely untouched (PR [[#216](https://github.com/bounswe/bounswe2026group3/pull/216)](https://github.com/bounswe/bounswe2026group3/pull/216), Issue [[#180](https://github.com/bounswe/bounswe2026group3/issues/180)](https://github.com/bounswe/bounswe2026group3/issues/180)).
+- **Guest gating on upvote and flag buttons.** Wrapped the interactive section of `InteractionBar` with an `isLoggedIn()` guard so the upvote and flag buttons are completely absent from the tree for guests, not just disabled (PR [[#217](https://github.com/bounswe/bounswe2026group3/pull/217)](https://github.com/bounswe/bounswe2026group3/pull/217), partial of Issue [[#90](https://github.com/bounswe/bounswe2026group3/issues/90)](https://github.com/bounswe/bounswe2026group3/issues/90)). I also updated the old `InteractionBar.test.tsx` to default `isLoggedIn` to true and deleted a test that was checking pre-#90 alert behavior that no longer exists.
+- **Backend error envelope unwrap in `parseDRFError`.** Backend's custom exception handler wraps validation errors as `{ error: { detail: "..." } }`, which the helper was stringifying as `"[object Object]"` in the UI. Added the unwrap branch before the generic fallback so registering with a weak password now shows the real backend message everywhere `parseDRFError` is used: login, register, profile edit, password reset (PR [[#247](https://github.com/bounswe/bounswe2026group3/pull/247)](https://github.com/bounswe/bounswe2026group3/pull/247), Issue [[#233](https://github.com/bounswe/bounswe2026group3/issues/233)](https://github.com/bounswe/bounswe2026group3/issues/233)).
+- **`ReportMapPreview` component on the authority report detail.** A small non-interactive map preview with a single marker, available as both `ReportMapPreview.tsx` (WebView + Leaflet) and `ReportMapPreview.web.tsx` (react-leaflet) so the authority detail screen shows the report's location at a glance instead of just lat/lng text (commit `6a98813`, Issue [[#238](https://github.com/bounswe/bounswe2026group3/issues/238)](https://github.com/bounswe/bounswe2026group3/issues/238)). I deliberately did not reuse the full `MapView` for this because it is a self-driving full-screen app with its own search and routing UI.
+
+**Significant Issues (Top 3 per category):**
+
+*Code-Related:*
+
+- [[#83](https://github.com/bounswe/bounswe2026group3/issues/83)](https://github.com/bounswe/bounswe2026group3/issues/83) — Password reset flow. The largest piece of UI work I did this milestone. Three screens, friendly error states for expired and invalid tokens, and the corresponding service functions in `auth.ts`. Unblocked anyone who had forgotten their password since registration went live, and gave us a real flow for the demo.
+- [[#228](https://github.com/bounswe/bounswe2026group3/issues/228)](https://github.com/bounswe/bounswe2026group3/issues/228) — Authority self-registration screen. The full apply-to-authority form with a mocked submit handler so the backend endpoint can land as a separate PR. The mock isolates the call site so swapping to a real fetch later is roughly three lines.
+- [[#180](https://github.com/bounswe/bounswe2026group3/issues/180)](https://github.com/bounswe/bounswe2026group3/issues/180) — Remove CLOSED reports from map markers. Required filtering at both the API boundary and at render time so a mid-session status flip to CLOSED removes the marker without a reload. Important because it shapes the default map state that every user sees.
+
+*Non-Code-Related:*
+
+- [[#200](https://github.com/bounswe/bounswe2026group3/issues/200)](https://github.com/bounswe/bounswe2026group3/issues/200) — Lab 9 Report: Requirements Review & Example Acceptance Test. I wrote the Requirements Review section for the milestone: went through our original requirements against the issue backlog, decided which ones we would realistically cover for the final delivery (authority role, upvote/flag, trust score and badges, spam moderation, passive reports, suspend/ban) and which ones we were scoping down, and broke the remaining work into a week-by-week plan. I also wrote the example acceptance test in the lecture's format, covering the full upvote path on the obstacle detail screen end to end.
+- Final Milestone Deliverables wiki page (not tracked as a single issue, see the Final Milestone Deliverables wiki page revision history). Filled in the sections I owned against the shared team template: the §4.4 UI/UX artifact links and the screenshot table for the screens I built (password reset, profile badge, apply-to-authority, CLOSED-report map), and this individual-contribution subsection. Working off the shared template meant all seven of us could fill the document in parallel without coordination overhead.
+- Wiki documentation maintenance (see the GitHub Wiki revision history). I am the 2nd most active wiki contributor on the project with 41 edits, and continued maintaining the report pages and the Home page link list this milestone so reviewers could find each deliverable from one place instead of digging through the wiki tree.
+
+**Pull Requests:**
+
+- [[#188](https://github.com/bounswe/bounswe2026group3/pull/188)](https://github.com/bounswe/bounswe2026group3/pull/188) — `feat(profile): add Trust Score display + Trusted Contributor badge`. New SVG badge component, Trust Score card, role field on `UserProfile`, and Jest tests.
+- [[#194](https://github.com/bounswe/bounswe2026group3/pull/194)](https://github.com/bounswe/bounswe2026group3/pull/194) — `feat: implement password reset flow`. Three-screen flow, token error state, success toast, resend cooldown.
+- [[#216](https://github.com/bounswe/bounswe2026group3/pull/216)](https://github.com/bounswe/bounswe2026group3/pull/216) — `feat(map): exclude CLOSED reports from map markers`. Fetch-time and render-time filter, tests for the helper plus a mid-session rerender scenario.
+- [[#217](https://github.com/bounswe/bounswe2026group3/pull/217)](https://github.com/bounswe/bounswe2026group3/pull/217) — `feat(interactions): hide upvote/flag buttons from guests`. Single early-return guard plus a fresh `InteractionBarGuest.test.tsx` and a small clean-up of the existing test file to drop the obsolete sign-in-alert assertion.
+- [[#247](https://github.com/bounswe/bounswe2026group3/pull/247)](https://github.com/bounswe/bounswe2026group3/pull/247) — `fix(frontend): unwrap backend error envelope in parseDRFError`. Eight-line addition placed after the existing `data.detail` check so the DRF standard path still wins and every other shape continues to flow through the existing loop.
+- [[#248](https://github.com/bounswe/bounswe2026group3/pull/248)](https://github.com/bounswe/bounswe2026group3/pull/248) — `feat(frontend): add apply-to-authority screen`. New route, mocked submit, profile entry-point row gated by role. There was a small follow-up commit by Baran (`c8307b3`) on the same branch to restore some threshold fields and tighten `maxLength`, which I had missed in the original PR.
+- Map preview work was rebased onto main as commit `6a98813` and tracks Issue [[#238](https://github.com/bounswe/bounswe2026group3/issues/238)](https://github.com/bounswe/bounswe2026group3/issues/238).
+- In-flight: branch `fix/popup-stale-after-detail-ekin` fixes a stale-popup bug after the user round-trips through the report detail screen and back. The fix re-fetches detail on every marker click and closes the leaflet popup before navigating. Not merged at the time of writing, but ready for review.
+
+*Conflict resolution:* none of the above required non-trivial merge-conflict resolution. Keeping each PR scoped to a single feature or fix, plus the team's consistent squash-merge workflow and the 48-hour pre-deadline merge freeze, kept the branch history clean and rebase-friendly. The only follow-up on a branch of mine was Baran's small commit `c8307b3` on #248, which was an additive fix rather than a conflict.
+
+**AI Transparency & Documentation:**
+
+*Tool summary:*
+
+- **Claude Code (Anthropic):** planning each PR, drafting React component scaffolds, writing Jest tests, and diagnosing bugs (especially the parseDRFError envelope issue and the popup stale-state bug after detail). I used it as an interactive pair-programmer, not as an auto-generator. Every diff was reviewed before I committed it, and several times I rejected its first proposal because it was either over-engineered or missed a constraint that I had not stated clearly enough.
+- **GitHub Copilot in VS Code:** small inline completions while writing styles and prop types. Mostly used for routine boilerplate inside the StyleSheet blocks that all look similar across the project.
+
+*Prompts:* representative prompts from this milestone:
+
+- "Read the entire frontend codebase, understand the project structure, auth flow, and existing screens. Then create a new branch called feature/password-reset-ekin and implement the Password Reset Flow (Issue #83)."
+- "Implement Issue: Trust Score & Trusted Contributor badge on profile page. Backend already returns trustScore and role. Badge must be an SVG component, dark-mode safe, only render when role === 'TRUSTED_CONTRIBUTOR'."
+- "Implement Issue #180: Remove CLOSED reports from map. CLOSED filtering must be orthogonal to includePassive and apply on every render so a mid-session status flip removes the marker without a reload."
+- "Implement PARTIAL Issue #90: Hide upvote/flag buttons for guests. Completely absent from the tree, not disabled. Don't touch the existing InteractionBar tests beyond what is needed."
+- "I'm fixing a bug. The map marker popup PHOTO area gets corrupted after the user opens a report detail and returns to the map. Investigate first, do not change code yet."
+
+A consolidated prompts log lives on the team Wiki and will be linked here once the central prompts page is finalized.
+
+**Individual Testing Efforts:**
+
+- `frontend/src/__tests__/TrustedContributorBadge.test.tsx` (PR [[#188](https://github.com/bounswe/bounswe2026group3/pull/188)](https://github.com/bounswe/bounswe2026group3/pull/188)) — standalone render of the SVG badge, plus integration through the Profile screen asserting badge presence for `TRUSTED_CONTRIBUTOR`, absence for `USER` and `ADMIN`, and correct numerical Trust Score (137 and the missing-field 0 fallback). Mocks `react-native-svg`, `services/auth`, `savedPlaces`, `expo-router`.
+- `frontend/src/__tests__/MapClosedFilter.test.tsx` (PR [[#216](https://github.com/bounswe/bounswe2026group3/pull/216)](https://github.com/bounswe/bounswe2026group3/pull/216)) — ten tests across three describe blocks: the pure helper (drops CLOSED, leaves PASSIVE alone, no input mutation), `fetchObstacles` (URL query preservation, CLOSED stripped even when `includePassive=true`), and a render-time scenario that rerenders the marker list after flipping a marker's status to CLOSED, verifying the marker disappears without remount.
+- `frontend/src/__tests__/InteractionBarGuest.test.tsx` (PR [[#217](https://github.com/bounswe/bounswe2026group3/pull/217)](https://github.com/bounswe/bounswe2026group3/pull/217)) — guest path renders neither `upvote-button` nor `flag-button`, logged-in path renders both. Mocks `services/auth` at module level so `isLoggedIn` is controllable per test.
+- Updates to `frontend/src/__tests__/InteractionBar.test.tsx` (also PR [[#217](https://github.com/bounswe/bounswe2026group3/pull/217)](https://github.com/bounswe/bounswe2026group3/pull/217)) — added the module-level mock defaulting `isLoggedIn` to true, deleted the obsolete sign-in-alert test, and removed the now-unused `Alert` import.
+
+**Additional Information:**
+
+- I tried to keep my PRs scoped tight, one feature or one fix at a time, so they were quick to review. The biggest one was password reset, which I deliberately split out of any other work because the three-screen flow needed its own discussion.
+- A repeated pattern in my work was the platform pair. Several pieces (CLOSED filter, map preview) had to be applied in both `MapView.tsx` (React Native with a WebView-injected Leaflet HTML string) and `MapView.web.tsx` (React + react-leaflet). I made sure that the filter helpers and shared components lived in a single source of truth where possible, and that the WebView's inline JS had its own copy of the small filter logic since it cannot import TypeScript.
+- The parseDRFError fix was small (eight lines) but unlocked everyone's flow because the bug was previously showing up across every form on the app. I noticed it during my own password-reset testing when a weak password came back as `[object Object]`.
+- For the apply-to-authority feature there is no backend endpoint yet, so the submit handler is a mock with a `// TODO(#228)` comment isolated in a small function at the top of the file. Whoever picks up the backend side later changes only that function. I wrote it that way specifically so we did not need to coordinate a frontend and backend PR for the M3 demo.
+- Beyond the code, the Lab 9 Requirements Review work (#200) fed directly into how the team scoped the final milestone. Going through the backlog and splitting it into a week-by-week plan made the blocking order between issues visible and helped the team agree early on what was in scope for the final delivery versus what stayed a stretch goal, which kept the last sprint from sprawling.
 ---
 
 ### Önder, Baran (Subgroup: Frontend / Mobile)
