@@ -2,7 +2,7 @@
 
 > Due dates: Software release **12.05.2026, 22:00** · Other deliverables **16.05.2026, 22:00**
 
-> Group Number: 3
+> **Group Number:** 3
 
 ---
 
@@ -19,17 +19,18 @@
 - [2026-04-22: Weekly Meeting #7](https://github.com/bounswe/bounswe2026group3/wiki/Weekly-Meeting-7)
 - [2026-04-29: Weekly Meeting #8](https://github.com/bounswe/bounswe2026group3/wiki/Weekly-Meeting-8)
 - [2026-05-06: Weekly Meeting #9](https://github.com/bounswe/bounswe2026group3/wiki/Weekly-Meeting-9)
+
 ---
 
 ## 2. Finalized Project Documentation
 
-- [Final SRS](https://github.com/bounswe/bounswe2026group3/wiki/Software-Requirements-Specification-(SRS))
-- Final Design:
-[Class Diagram](https://github.com/bounswe/bounswe2026group3/wiki/Class-Diagram)
-[Use Case Diagram](https://github.com/bounswe/bounswe2026group3/wiki/Use-Case-Diagram-(Final))
-[Sequence Diagrams](https://github.com/bounswe/bounswe2026group3/wiki/Sequence-Diagrams)
-- Deployed Web App: [bounswe2026group3-azure.vercel.app/](https://bounswe2026group3-azure.vercel.app/)
-- [Mobile Release](https://github.com/bounswe/bounswe2026group3/releases/tag/final-milestone)
+- **Final SRS:** [Software Requirements Specification](https://github.com/bounswe/bounswe2026group3/wiki/Software-Requirements-Specification-(SRS))
+- **Final Design:**
+  - [Class Diagram](https://github.com/bounswe/bounswe2026group3/wiki/Class-Diagram)
+  - [Use Case Diagram](https://github.com/bounswe/bounswe2026group3/wiki/Use-Case-Diagram-(Final))
+  - [Sequence Diagrams](https://github.com/bounswe/bounswe2026group3/wiki/Sequence-Diagrams)
+- **Deployed Web App:** [bounswe2026group3-azure.vercel.app](https://bounswe2026group3-azure.vercel.app/)
+- **Mobile Release (.apk):** [GitHub Release `final-milestone`](https://github.com/bounswe/bounswe2026group3/releases/tag/final-milestone)
 
 ---
 
@@ -39,27 +40,31 @@
 
 #### 3.1.1 Project Status Summary
 
-Buraya genel proje durumunun özeti gelecek.
+*[TODO] Provide a high-level summary of the overall project status at the Final Milestone. Cover: what was built, what works end-to-end, what is partially delivered, and what was descoped — written for a reader who has not seen the project before.*
 
 #### 3.1.2 Status of Deliverables
 
-Buraya her bir deliverable'ın durumu gelecek.
+*[TODO] For each major deliverable (web app, mobile app, backend API, SRS, design docs, test reports, release artifacts), state whether it is complete, partial, or missing. One row per deliverable; keep it factual.*
+
+| Deliverable | Status | Notes |
+| --- | --- | --- |
+|  |  |  |
 
 #### 3.1.3 Final Release Notes
 
-Buraya v1.0.0 için release notları gelecek.
+*[TODO] Write the v1.0.0 release notes: headline features, notable improvements since MVP, known limitations, and the link to the GitHub release page. Mirror what is published under the `final-milestone` tag.*
 
 #### 3.1.4 Process Changes Since Previous Milestones
 
-Buraya önceki milestone'lardan bu yana süreçte yapılan değişiklikler ve etkileri gelecek.
+*[TODO] Describe the concrete process changes the team adopted after the MVP (e.g. branching policy, PR review rules, stand-up cadence, testing gates), why they were introduced, and what measurable effect they had on the Final Milestone.*
 
 #### 3.1.5 Final Milestone Demo Reflections
 
-Buraya demo'dan çıkarılan dersler ve refleksiyonlar gelecek.
+*[TODO] Reflections on the demo itself: what landed well, what feedback the instructors/customer gave, lessons learned, and what we would change in our demo approach. Distinct from 4.7 (which carries the raw notes).*
 
 #### 3.1.6 What Could Have Been Done Differently at the Start
 
-Buraya projeye başlarken farklı yapılabilecek şeyler ve nedenleri gelecek.
+*[TODO] Honest retrospective: decisions made at the start of the project that we would now make differently, and the reasoning behind each. Aim for 3–5 concrete items, not generic platitudes.*
 
 ---
 
@@ -67,15 +72,21 @@ Buraya projeye başlarken farklı yapılabilecek şeyler ve nedenleri gelecek.
 
 ### 4.1 Team Member Contributions
 
-Buraya takım üyelerinin katkıları tablo olarak gelecek (soyada göre alfabetik, ters kronolojik sırada).
+> Sorted alphabetically by surname. Include only issues, documentation, and efforts that are **merged into the final product**.
 
 | Member (Surname, Name) | Core Contributions | Related PRs | Related Issues |
 | --- | --- | --- | --- |
-|  |  |  |  |
+| Akkaya, Ali |  |  |  |
+| Aydemir, Bora |  |  |  |
+| Delier, Ömer Belemir |  |  |  |
+| Evren, Arif |  |  |  |
+| Kemeç, Ulaş Sertan |  |  |  |
+| Kılıç, Ekin |  |  |  |
+| Önder, Baran |  |  |  |
 
 ### 4.2 Status of Requirements
 
-Buraya requirement listesi ve durumları tablo olarak gelecek. Completed = implemented + tested + documented + deployed.
+> *Completed = implemented + tested + documented + deployed.*
 
 #### 1.1.1 Registration & Authentication
 
@@ -309,18 +320,419 @@ Buraya requirement listesi ve durumları tablo olarak gelecek. Completed = imple
 
 #### 4.3.1 API Documentation
 
-Buraya canlı Swagger UI / OpenAPI dokümantasyon linki gelecek.
+*[TODO] Link to the live Swagger UI / OpenAPI documentation here. It must cover every endpoint available in the final release and be consistent with the Final SRS. Any endpoint deprecated since the previous milestone must be removed or clearly marked deprecated.*
+
+- **Live API Docs:** *[TODO – paste deployed Swagger/OpenAPI URL]*
 
 #### 4.3.2 Sample Usage Scenarios
 
-Buraya dört adet kullanım senaryosu gelecek. En az üçü yeni fonksiyonaliteyi göstermeli, basit data retrieval olmamalı.
+> Provide **four** scenarios. At least **three must demonstrate new functionality** added after the previous milestone. Do **not** show simple data retrieval (e.g., "Get User Profile") — choose endpoints that involve logic (multi-step workflows, state transitions, validations, side effects).
+>
+> For each scenario, include: HTTP method + URL, a one-sentence description of what the user is achieving, a multi-line `curl` command (using `\` line continuations) with the request body and only essential headers, and the actual JSON response (truncate the middle of long lists but keep structure visible).
 
-##### Scenario 1
+##### Scenario 1: [TODO – Name of Scenario]
 
-**Endpoint:** Buraya HTTP metodu ve URL gelecek.
-
-**Scenario Description:** Buraya kullanıcının ne yaptığını anlatan bir cümle gelecek.
-
-**The Request (cURL):**
+- **Endpoint:** `[METHOD] /api/path`
+- **Scenario Description:** *[TODO – one sentence: what the user is achieving]*
+- **The Request:**
 
 ```bash
+curl -X POST "https://api.example.com/path" \
+  -H "Authorization: Bearer <token>" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "field": "value"
+  }'
+```
+
+- **The Response:**
+
+```json
+{
+  "field": "value"
+}
+```
+
+##### Scenario 2: [TODO – Name of Scenario]
+
+- **Endpoint:** `[METHOD] /api/path`
+- **Scenario Description:** *[TODO]*
+- **The Request:**
+
+```bash
+curl -X POST "https://api.example.com/path" \
+  -H "Authorization: Bearer <token>" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "field": "value"
+  }'
+```
+
+- **The Response:**
+
+```json
+{
+  "field": "value"
+}
+```
+
+##### Scenario 3: [TODO – Name of Scenario]
+
+- **Endpoint:** `[METHOD] /api/path`
+- **Scenario Description:** *[TODO]*
+- **The Request:**
+
+```bash
+curl -X POST "https://api.example.com/path" \
+  -H "Authorization: Bearer <token>" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "field": "value"
+  }'
+```
+
+- **The Response:**
+
+```json
+{
+  "field": "value"
+}
+```
+
+##### Scenario 4: [TODO – Name of Scenario]
+
+- **Endpoint:** `[METHOD] /api/path`
+- **Scenario Description:** *[TODO]*
+- **The Request:**
+
+```bash
+curl -X POST "https://api.example.com/path" \
+  -H "Authorization: Bearer <token>" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "field": "value"
+  }'
+```
+
+- **The Response:**
+
+```json
+{
+  "field": "value"
+}
+```
+
+### 4.4 User Interface / User Experience
+
+#### Artifacts
+
+- **Frontend Code (Web):** *[TODO – link to `bounswe2026group3/frontend` final commit / folder]*
+- **Frontend Code (Mobile):** *[TODO – link to `bounswe2026group3/mobile` final commit / folder]*
+
+#### Screenshots
+
+> Provide screenshots of **only the new or significantly modified** web and mobile interfaces developed in this milestone. Pair each image with a short description.
+
+- *[TODO – screenshot link]* — *[TODO – description]*
+- *[TODO – screenshot link]* — *[TODO – description]*
+- *[TODO – screenshot link]* — *[TODO – description]*
+
+### 4.5 Utilized Standards
+
+> Document the key W3C standards applied in the project.
+
+#### Compliance Summary
+
+*[TODO] One bulleted list of every W3C standard implemented in the final milestone release (e.g., WCAG 2.1, Activity Streams 2.0, JSON-LD, …).*
+
+- *[TODO – Standard 1]*
+- *[TODO – Standard 2]*
+- *[TODO – Standard 3]*
+
+#### Deep Dive
+
+> For each standard listed above, repeat the block below.
+
+##### Standard: *[TODO – name, e.g., WCAG 2.1]*
+
+- **Evidence:** *[TODO – link to the relevant Issue or Pull Request that contains the source code]*
+- **Code Coverage:** *[TODO – which file(s) / module(s) cover the standard]*
+- **Reasoning:** *[TODO – describe clearly how the implementation fulfills the requirements or intent of the standard]*
+
+##### Standard: *[TODO – name]*
+
+- **Evidence:** *[TODO]*
+- **Code Coverage:** *[TODO]*
+- **Reasoning:** *[TODO]*
+
+### 4.6 Testing & Quality Assurance
+
+#### Test Execution Reports
+
+> Verbose reports (HTML for humans, XML/JUnit for machines) for **all three layers**. Commit the report files to the repository (e.g., a `reports/` folder) or attach them to the wiki, then link here. The reports must show **all tests passing, including regressions from the previous milestone**.
+
+- **Backend API:** [HTML Report]() · [XML Report]()
+- **Web App:** [HTML Report]() · [XML Report]()
+- **Mobile App:** [HTML Report]() · [XML Report]()
+
+#### New Test Evidence
+
+> Direct links to the **source code** of the new tests added in this milestone.
+
+- **Integration Tests (new API & service interactions):** *[TODO – link to source]*
+- **End-to-end (E2E) Tests (final user workflows):** *[TODO – link to source]*
+- **UI/UX Tests (mobile & web interfaces):** *[TODO – link to source]*
+
+#### Impact Analysis
+
+> Reflect on the value the new tests provided. Do **not** dryly list every test case.
+
+- **Coverage:** *[TODO – which critical new functionality is now fully covered by these tests?]*
+- **Bug Detection:** Describe at least **two specific bugs or edge cases** these new tests caught and that we fixed before the final release.
+  1. *[TODO – bug #1: what the test caught, what we fixed]*
+  2. *[TODO – bug #2: what the test caught, what we fixed]*
+- **Readiness:** *[TODO – how does this test suite confirm the system is stable enough for an Official Release?]*
+
+### 4.7 Demo Reflections & Notes
+
+#### Notes Taken During the Demo
+
+*[TODO – link to wiki page containing raw demo notes, or paste them inline.]*
+
+#### Reflections
+
+*[TODO – link to wiki page containing post-demo reflections, or paste them inline. Distinct from 3.1.5: this is the raw note-taking; 3.1.5 is the executive-level reflection.]*
+
+---
+
+## 5. Individual Contributions
+
+> Each member adds a subsection below. Subsections are **sorted alphabetically by surname**. Include **only contributions made since the previous milestone**. Every claim must be backed by a hyperlink to a GitHub PR or Issue.
+>
+> **Strict limits:** Top **3** issues per category (Code-Related, Non-Code-Related). Listing more than 3 per category incurs a grade penalty.
+
+### Akkaya, Ali (Subgroup: [TODO])
+
+1. **Responsibilities:** *[TODO – assigned role / "Job Description", e.g., "Backend Team Lead"]*
+2. **Main Contributions:** *[TODO – execution summary: features, tasks, artifacts actually delivered this milestone]*
+3. **Significant Issues (Top 3 per category):**
+   - **Code-Related:**
+     - [#TODO] – *[brief explanation]*
+     - [#TODO] – *[brief explanation]*
+     - [#TODO] – *[brief explanation]*
+   - **Non-Code-Related:**
+     - [#TODO] – *[brief explanation]*
+     - [#TODO] – *[brief explanation]*
+     - [#TODO] – *[brief explanation]*
+4. **Pull Requests:**
+   - [#PR – TODO] – *[description]* – *[conflict resolution, if applicable]*
+   - [#PR – TODO] – *[description]*
+5. **AI Transparency & Documentation:**
+   - **Tool summary:**
+     1. *[TODO – Tool 1, e.g., Cursor]:* *[functional role: debugging, design generation, brainstorming, …]*
+     2. *[TODO – Tool 2, e.g., Claude]:* *[functional role]*
+   - **Prompts:** *[TODO – link to the prompts log stored in the GitHub Wiki]*
+6. **Individual Testing Efforts:**
+   - *[Test name, commit #TODO]* – *[brief explanation]*
+   - *[Test name, commit #TODO]* – *[brief explanation]*
+7. **Additional Information:** *[TODO – any other significant task not captured above]*
+
+---
+
+### Aydemir, Bora (Subgroup: [TODO])
+
+1. **Responsibilities:** *[TODO]*
+2. **Main Contributions:** *[TODO]*
+3. **Significant Issues (Top 3 per category):**
+   - **Code-Related:**
+     - [#TODO] – *[brief explanation]*
+     - [#TODO] – *[brief explanation]*
+     - [#TODO] – *[brief explanation]*
+   - **Non-Code-Related:**
+     - [#TODO] – *[brief explanation]*
+     - [#TODO] – *[brief explanation]*
+     - [#TODO] – *[brief explanation]*
+4. **Pull Requests:**
+   - [#PR – TODO] – *[description]* – *[conflict resolution, if applicable]*
+   - [#PR – TODO] – *[description]*
+5. **AI Transparency & Documentation:**
+   - **Tool summary:**
+     1. *[TODO – Tool 1]:* *[functional role]*
+     2. *[TODO – Tool 2]:* *[functional role]*
+   - **Prompts:** *[TODO – link to prompts log]*
+6. **Individual Testing Efforts:**
+   - *[Test name, commit #TODO]* – *[brief explanation]*
+   - *[Test name, commit #TODO]* – *[brief explanation]*
+7. **Additional Information:** *[TODO]*
+
+---
+
+### Delier, Ömer Belemir (Subgroup: [TODO])
+
+1. **Responsibilities:** *[TODO]*
+2. **Main Contributions:** *[TODO]*
+3. **Significant Issues (Top 3 per category):**
+   - **Code-Related:**
+     - [#TODO] – *[brief explanation]*
+     - [#TODO] – *[brief explanation]*
+     - [#TODO] – *[brief explanation]*
+   - **Non-Code-Related:**
+     - [#TODO] – *[brief explanation]*
+     - [#TODO] – *[brief explanation]*
+     - [#TODO] – *[brief explanation]*
+4. **Pull Requests:**
+   - [#PR – TODO] – *[description]* – *[conflict resolution, if applicable]*
+   - [#PR – TODO] – *[description]*
+5. **AI Transparency & Documentation:**
+   - **Tool summary:**
+     1. *[TODO – Tool 1]:* *[functional role]*
+     2. *[TODO – Tool 2]:* *[functional role]*
+   - **Prompts:** *[TODO – link to prompts log]*
+6. **Individual Testing Efforts:**
+   - *[Test name, commit #TODO]* – *[brief explanation]*
+   - *[Test name, commit #TODO]* – *[brief explanation]*
+7. **Additional Information:** *[TODO]*
+
+---
+
+### Evren, Arif (Subgroup: [TODO])
+
+1. **Responsibilities:** *[TODO]*
+2. **Main Contributions:** *[TODO]*
+3. **Significant Issues (Top 3 per category):**
+   - **Code-Related:**
+     - [#TODO] – *[brief explanation]*
+     - [#TODO] – *[brief explanation]*
+     - [#TODO] – *[brief explanation]*
+   - **Non-Code-Related:**
+     - [#TODO] – *[brief explanation]*
+     - [#TODO] – *[brief explanation]*
+     - [#TODO] – *[brief explanation]*
+4. **Pull Requests:**
+   - [#PR – TODO] – *[description]* – *[conflict resolution, if applicable]*
+   - [#PR – TODO] – *[description]*
+5. **AI Transparency & Documentation:**
+   - **Tool summary:**
+     1. *[TODO – Tool 1]:* *[functional role]*
+     2. *[TODO – Tool 2]:* *[functional role]*
+   - **Prompts:** *[TODO – link to prompts log]*
+6. **Individual Testing Efforts:**
+   - *[Test name, commit #TODO]* – *[brief explanation]*
+   - *[Test name, commit #TODO]* – *[brief explanation]*
+7. **Additional Information:** *[TODO]*
+
+---
+
+### Kemeç, Ulaş Sertan (Subgroup: [TODO])
+
+1. **Responsibilities:** *[TODO]*
+2. **Main Contributions:** *[TODO]*
+3. **Significant Issues (Top 3 per category):**
+   - **Code-Related:**
+     - [#TODO] – *[brief explanation]*
+     - [#TODO] – *[brief explanation]*
+     - [#TODO] – *[brief explanation]*
+   - **Non-Code-Related:**
+     - [#TODO] – *[brief explanation]*
+     - [#TODO] – *[brief explanation]*
+     - [#TODO] – *[brief explanation]*
+4. **Pull Requests:**
+   - [#PR – TODO] – *[description]* – *[conflict resolution, if applicable]*
+   - [#PR – TODO] – *[description]*
+5. **AI Transparency & Documentation:**
+   - **Tool summary:**
+     1. *[TODO – Tool 1]:* *[functional role]*
+     2. *[TODO – Tool 2]:* *[functional role]*
+   - **Prompts:** *[TODO – link to prompts log]*
+6. **Individual Testing Efforts:**
+   - *[Test name, commit #TODO]* – *[brief explanation]*
+   - *[Test name, commit #TODO]* – *[brief explanation]*
+7. **Additional Information:** *[TODO]*
+
+---
+
+### Kılıç, Ekin (Subgroup: [TODO])
+
+1. **Responsibilities:** *[TODO]*
+2. **Main Contributions:** *[TODO]*
+3. **Significant Issues (Top 3 per category):**
+   - **Code-Related:**
+     - [#TODO] – *[brief explanation]*
+     - [#TODO] – *[brief explanation]*
+     - [#TODO] – *[brief explanation]*
+   - **Non-Code-Related:**
+     - [#TODO] – *[brief explanation]*
+     - [#TODO] – *[brief explanation]*
+     - [#TODO] – *[brief explanation]*
+4. **Pull Requests:**
+   - [#PR – TODO] – *[description]* – *[conflict resolution, if applicable]*
+   - [#PR – TODO] – *[description]*
+5. **AI Transparency & Documentation:**
+   - **Tool summary:**
+     1. *[TODO – Tool 1]:* *[functional role]*
+     2. *[TODO – Tool 2]:* *[functional role]*
+   - **Prompts:** *[TODO – link to prompts log]*
+6. **Individual Testing Efforts:**
+   - *[Test name, commit #TODO]* – *[brief explanation]*
+   - *[Test name, commit #TODO]* – *[brief explanation]*
+7. **Additional Information:** *[TODO]*
+
+---
+
+### Önder, Baran (Subgroup: [TODO])
+
+1. **Responsibilities:** *[TODO]*
+2. **Main Contributions:** *[TODO]*
+3. **Significant Issues (Top 3 per category):**
+   - **Code-Related:**
+     - [#TODO] – *[brief explanation]*
+     - [#TODO] – *[brief explanation]*
+     - [#TODO] – *[brief explanation]*
+   - **Non-Code-Related:**
+     - [#TODO] – *[brief explanation]*
+     - [#TODO] – *[brief explanation]*
+     - [#TODO] – *[brief explanation]*
+4. **Pull Requests:**
+   - [#PR – TODO] – *[description]* – *[conflict resolution, if applicable]*
+   - [#PR – TODO] – *[description]*
+5. **AI Transparency & Documentation:**
+   - **Tool summary:**
+     1. *[TODO – Tool 1]:* *[functional role]*
+     2. *[TODO – Tool 2]:* *[functional role]*
+   - **Prompts:** *[TODO – link to prompts log]*
+6. **Individual Testing Efforts:**
+   - *[Test name, commit #TODO]* – *[brief explanation]*
+   - *[Test name, commit #TODO]* – *[brief explanation]*
+7. **Additional Information:** *[TODO]*
+
+---
+
+## 6. Final Software Release & Setup
+
+- **Release Tag:** `final-milestone`
+- **Release Name:** `1.0.0` (Official release — **not** marked pre-release)
+- **Live Deployment:** [bounswe2026group3-azure.vercel.app](https://bounswe2026group3-azure.vercel.app/)
+- **README Instructions:** *[TODO – link to root `README.md` on `main` branch]*
+- **Docker Setup:** *[TODO – link to `docker-compose.yml`]*
+- **Mobile APK:** *[TODO – link to the `.apk` release asset on the `final-milestone` GitHub Release]*
+
+### 6.1 Web Application Setup
+
+> The root `README.md` must let a developer with no prior knowledge build, run, and seed the web app.
+
+- **`docker-compose.yml`:** *[TODO – path/link]*
+- **`.env.example`:** *[TODO – path/link – lists every required env var]*
+- **Development & Production instructions:** *[TODO – sections in README]*
+- **Data Seeding:** *[TODO – script or strict instructions to populate the database with essential mock data (categories, tags, sample content) so the app is not empty on launch]*
+- **Default Credentials:**
+  - Admin: *[TODO – email / password]*
+  - Regular User: *[TODO – email / password]*
+
+### 6.2 Mobile Application Setup
+
+- **`.env.example`:** *[TODO – path/link – includes API endpoint(s)]*
+- **Development & Production build instructions:** *[TODO – sections in README]*
+- **Network Configuration:** *[TODO – explain how to point the mobile app at the backend (host machine IP, Docker Compose service name, etc.) so it does not fail on `localhost`]*
+- **Release Artifact (.apk):** *[TODO – link to attached `.apk` on the `final-milestone` GitHub Release]*
+
+> **Verification:** Setup instructions have been tested in a clean environment ([TODO – note when/where this was verified]).
