@@ -817,31 +817,81 @@ curl -X POST "https://api.example.com/path" \
 
 ---
 
-### Kemeç, Ulaş Sertan (Subgroup: [TODO])
+### Kemeç, Ulaş Sertan (Subgroup: Backend)
 
-1. **Responsibilities:** *[TODO]*
-2. **Main Contributions:** *[TODO]*
+1. **Responsibilities:** Backend developer — one of four on the backend sub-team. By line-level authorship (`git blame` on `main`) I am the primary author of the authentication / RBAC foundation, the Reports lifecycle services, the trust / reputation & moderation domain, the status-change notification service, and the map-obstacle serializers; the routing engine is a shared, multi-contributor module in which I authored the foot-path-following, obstacle-escaping, and per-trip baseline/alternative logic. In the final milestone my responsibility expanded to three new areas:
+
+   - **Trust, reputation & moderation domain.** End-to-end ownership of the trust-score system (env-configurable award/penalty deltas, Trusted Contributor auto-promotion), the role-based verification threshold, and the admin malicious-deletion path with its trust penalty.
+   - **Backend lifecycle automation & cross-app signalling.** The status-change notification pipeline and Infrastructure Authority resolve endpoint, the stale-report decay command, and the per-trip route-avoidance algorithm.
+   - **Backend regression safety & requirements traceability.** Largest single author of the backend test corpus and author of the final-milestone §4.2 Status of Requirements audit.
+
+   In parallel I continued reviewing the bulk of teammates' backend PRs for API-contract correctness, and contributed to requirements and lab-report documentation.
+
+2. **Main Contributions:**
+
+   - **Trust-score system ([PR #188](https://github.com/bounswe/bounswe2026group3/pull/188), [Issue #165](https://github.com/bounswe/bounswe2026group3/issues/165)).** Built the reputation domain: environment-configurable award/penalty deltas applied on report verification and on malicious deletion, with automatic promotion to the Trusted Contributor role above the configured threshold (SRS 1.2.5.1–1.2.5.5).
+   - **Admin malicious-deletion endpoint ([PR #189](https://github.com/bounswe/bounswe2026group3/pull/189), [Issue #187](https://github.com/bounswe/bounswe2026group3/issues/187)).** Admin-only report deletion that automatically applies the trust-score penalty to the reporter (SRS 1.1.8.2).
+   - **Role-based upvote / verification threshold ([PR #191](https://github.com/bounswe/bounswe2026group3/pull/191), [Issues #174](https://github.com/bounswe/bounswe2026group3/issues/174), [#171](https://github.com/bounswe/bounswe2026group3/issues/171)).** Report upvote endpoint that auto-verifies on threshold, with a lowered threshold for Trusted Contributors and the corresponding role-promotion handling (SRS 1.1.6.1, 1.2.3.3, 1.2.5.5).
+   - **Status-change notifications + Authority resolve endpoint ([PR #213](https://github.com/bounswe/bounswe2026group3/pull/213), [Issues #177](https://github.com/bounswe/bounswe2026group3/issues/177), [#172](https://github.com/bounswe/bounswe2026group3/issues/172)).** The `report_status_changed` signal and notification service that fans out to reporter and upvoters, plus the Infrastructure Authority endpoint that transitions a report to `RESOLVED_AWAITING_VALIDATION` (SRS 1.1.7.3, 1.2.4.2–1.2.4.4, 1.2.6.2–1.2.6.4).
+   - **Stale-report decay command ([PR #218](https://github.com/bounswe/bounswe2026group3/pull/218), [Issue #183](https://github.com/bounswe/bounswe2026group3/issues/183)).** `decay_unverified_reports` management command auto-transitioning interaction-free `UNVERIFIED` reports to `PASSIVE` (SRS 1.2.3.2).
+   - **Saved-places CRUD API ([PR #219](https://github.com/bounswe/bounswe2026group3/pull/219), [Issue #199](https://github.com/bounswe/bounswe2026group3/issues/199)).** User-scoped saved-places model, serializers, and CRUD endpoints powering the Home/Work shortcuts (SRS 1.1.2.4).
+   - **Per-trip route avoidance ([PR #250](https://github.com/bounswe/bounswe2026group3/pull/250), [Issue #239](https://github.com/bounswe/bounswe2026group3/issues/239)).** Replaced the global avoidance metric with a two-pass baseline + alternative-route algorithm, a set-difference `avoidedObstaclesCount`, and a point-to-segment proximity check so the alternative is only surfaced when it strictly improves on the baseline (SRS 1.2.2.x, NFR-3.3).
+   - **Backend test realignment + map serializer fixes ([PR #158](https://github.com/bounswe/bounswe2026group3/pull/158)).** Repaired the backend test suites to match the current API contract and fixed production bugs in the map serializers (+1,168 / −108).
+   - **Screen-cache & threshold-logic correction ([PR #274](https://github.com/bounswe/bounswe2026group3/pull/274)).** Fixed map-cache syncing for CLOSED/new reports, repaired broken report migrations, and corrected an off-by-one (`>` → `>=`) in the verification-threshold comparison.
+   - **§4.2 Status of Requirements.** Authored the full final-milestone requirements-status audit — every SRS functional and non-functional requirement mapped to Completed / Partial / Not Implemented with evidence links and honest partial-status notes.
+
 3. **Significant Issues (Top 3 per category):**
    - **Code-Related:**
-     - [#TODO] – *[brief explanation]*
-     - [#TODO] – *[brief explanation]*
-     - [#TODO] – *[brief explanation]*
+     - [#239](https://github.com/bounswe/bounswe2026group3/issues/239) — Per-trip route avoidance. Implemented as [PR #250](https://github.com/bounswe/bounswe2026group3/pull/250); net-new routing algorithm (baseline + alternative, set-based avoided count, point-to-segment proximity) and a hard prerequisite for the routing demo segment.
+     - [#165](https://github.com/bounswe/bounswe2026group3/issues/165) — Trust-score increment/decrement logic. Implemented as [PR #188](https://github.com/bounswe/bounswe2026group3/pull/188); the foundational reputation domain that the moderation, upvote-threshold, and Trusted Contributor features all build on.
+     - [#177](https://github.com/bounswe/bounswe2026group3/issues/177) / [#172](https://github.com/bounswe/bounswe2026group3/issues/172) — Status-change notifications + Authority resolve. Implemented as [PR #213](https://github.com/bounswe/bounswe2026group3/pull/213); introduced the cross-app `report_status_changed` signal later consumed by the report-closed notification work.
    - **Non-Code-Related:**
-     - [#TODO] – *[brief explanation]*
-     - [#TODO] – *[brief explanation]*
-     - [#TODO] – *[brief explanation]*
+     - **§4.2 Status of Requirements (this document).** Authored the complete requirements-status audit for the final milestone — auditing every SRS requirement against the deployed implementation and documenting each Partial as a known, scoped behaviour rather than a silent gap.
+     - **Backend code-review ownership.** Reviewed and approved the bulk of teammates' backend PRs for API-contract correctness, e.g. [#268](https://github.com/bounswe/bounswe2026group3/pull/268), [#230](https://github.com/bounswe/bounswe2026group3/pull/230), [#220](https://github.com/bounswe/bounswe2026group3/pull/220), [#214](https://github.com/bounswe/bounswe2026group3/pull/214), [#203](https://github.com/bounswe/bounswe2026group3/pull/203), [#195](https://github.com/bounswe/bounswe2026group3/pull/195), [#194](https://github.com/bounswe/bounswe2026group3/pull/194).
+     - **Lab 9 documentation.** Authored the Requirements Review, Acceptance Tests, and Individual Contributions sections ([#200](https://github.com/bounswe/bounswe2026group3/issues/200), [#206](https://github.com/bounswe/bounswe2026group3/issues/206), [#207](https://github.com/bounswe/bounswe2026group3/issues/207)).
+
 4. **Pull Requests:**
-   - [#PR – TODO] – *[description]* – *[conflict resolution, if applicable]*
-   - [#PR – TODO] – *[description]*
+   - [#250](https://github.com/bounswe/bounswe2026group3/pull/250) — `Feat/per trip route avoidance`. Two-pass baseline + alternative routes, set-based avoided count, point-to-segment proximity. Touched the shared `routing/services.py`; coordinated with the parallel Valhalla-tuning work ([#257](https://github.com/bounswe/bounswe2026group3/pull/257)) so the exclusion behaviour stayed consistent.
+   - [#213](https://github.com/bounswe/bounswe2026group3/pull/213) — `feat: status-change notifications + authority resolve endpoint`. Added the `report_status_changed` signal; intentionally designed as an extension point so the later report-closed notification PR could hook in without modifying the service.
+   - [#219](https://github.com/bounswe/bounswe2026group3/pull/219) — `Feat/saved places api`. User-scoped saved-places model, serializers, CRUD endpoints.
+   - [#218](https://github.com/bounswe/bounswe2026group3/pull/218) — `feat(reports): auto-decay stale UNVERIFIED reports to PASSIVE`. Idempotent management command.
+   - [#191](https://github.com/bounswe/bounswe2026group3/pull/191) — `Feat/report upvote with trusted threshold`. Role-based threshold + Trusted Contributor promotion.
+   - [#189](https://github.com/bounswe/bounswe2026group3/pull/189) — `feat: admin endpoint to delete reports as malicious`. Admin-only deletion with trust penalty.
+   - [#188](https://github.com/bounswe/bounswe2026group3/pull/188) — `Feat/trust score`. Env-configurable award/penalty infrastructure and services.
+   - [#274](https://github.com/bounswe/bounswe2026group3/pull/274) — `Screen cache fixes for closed and fixing threshold logic to >=`. Cross-cutting fix: map cache, broken migrations, threshold off-by-one.
+   - [#158](https://github.com/bounswe/bounswe2026group3/pull/158) — `fix: align backend tests with current API and fix map serializer bugs` (+1,168 / −108). Reconciled drift between the test suites and the live API contract.
+
+   *Conflict resolution:* the routing rewrite ([#250](https://github.com/bounswe/bounswe2026group3/pull/250)) and notification work ([#213](https://github.com/bounswe/bounswe2026group3/pull/213)) both landed in shared backend modules during a busy period; I rebased onto `main` and reconciled the routing-service changes against the concurrent Valhalla-tuning work before merge. The consistent squash-merge workflow and the 48-hour pre-deadline merge freeze otherwise kept the history clean and rebase-friendly.
+
 5. **AI Transparency & Documentation:**
+
+   I used two AI tools in clearly separated roles — Gemini for the *what* (issue and documentation drafting) and Claude Code for the *how* (testing, bug hunting, refactoring inside the repository). The split was intentional: Gemini is well-suited to turning a stated intent into structured prose (I describe what I want and how I want it, and iterate on the wording), while Claude Code runs directly in the codebase and produces changes that compile, pass the test suites, and respect existing patterns.
+
    - **Tool summary:**
-     1. *[TODO – Tool 1]:* *[functional role]*
-     2. *[TODO – Tool 2]:* *[functional role]*
-   - **Prompts:** *[TODO – link to prompts log]*
+     1. **Gemini (Google) — issue & template drafting.** Used to turn a described intent into well-scoped GitHub issues and documentation drafts: I gave it what I wanted and the shape I wanted it in (acceptance criteria, scope boundaries, requirement-ID structure) and iterated on the wording — e.g. scoping the trust-score, notifications, decay, and saved-places issues, and drafting the structure of the §4.2 Status of Requirements audit before filling it from the codebase.
+     2. **Claude Code (Anthropic) — testing, bug hunting, refactoring.** Used as the primary in-repo assistant: scaffolding and repairing the backend test suites (the test-realignment work in [#158](https://github.com/bounswe/bounswe2026group3/pull/158) and the trust-score / notification / saved-places suites), refactoring the routing service into the baseline + alternative two-pass algorithm with its point-to-segment proximity tests ([#250](https://github.com/bounswe/bounswe2026group3/pull/250)), and hunting the screen-cache and off-by-one threshold bug ([#274](https://github.com/bounswe/bounswe2026group3/pull/274)). Operated as an iterative loop: describe the target → implement/refactor → run lints + pytest → revise on failures.
+   - **Prompts (representative):**
+     - *"Here is the SRS section on trust score. Draft a GitHub issue for the trust-score increment/decrement logic: env-configurable deltas, applied on verification and on malicious deletion, auto-promote to Trusted Contributor above a threshold. I want explicit acceptance criteria and a clear scope boundary so it is independently pickable."*
+     - *"Audit this Django backend against the SRS requirement list and draft the §4.2 status table structure — one row per requirement ID with a Completed / Partial / Not Implemented status and a one-line note for every Partial explaining exactly what is missing."*
+     - *"These backend test suites no longer match the current API contract after the report/serializer changes. Walk through `apps/map` and `apps/reports` tests, identify the drift, and fix the assertions and fixtures so the suite passes against the live serializers — and flag any real production bug you find in the serializers."*
+     - *"Refactor `calculate_route` into a two-pass baseline + alternative algorithm. `avoidedObstaclesCount` must be a set difference of obstacle ids on the baseline vs. the chosen route, and the alternative should only be returned when it strictly improves on the baseline. Add unit tests for the point-to-segment proximity helper."*
+     - *"A report at exactly the upvote threshold is not auto-verifying. Find the off-by-one — I think the comparison is `>` where it should be `>=` — and add a regression test that pins the boundary (threshold-1, threshold, threshold+1)."*
+     - *"Add an idempotent `decay_unverified_reports` management command that transitions interaction-free UNVERIFIED reports older than the configured window to PASSIVE, with tests covering the has-interaction and within-window negative cases."*
+
 6. **Individual Testing Efforts:**
-   - *[Test name, commit #TODO]* – *[brief explanation]*
-   - *[Test name, commit #TODO]* – *[brief explanation]*
-7. **Additional Information:** *[TODO]*
+   - **Backend test-corpus ownership.** `git blame` on `main` shows I am the largest single author of the backend test suites: `trust_scores/tests.py` (179/179 lines, sole author), `notifications/tests.py` (305/404), `places/tests.py` (226/239), `reports/tests.py` (486/849), `routing/tests.py` (261/498), `map/tests.py` (275/494), and `authority/tests.py` (159/284) — the suites cited in §4.2's test-count baseline.
+   - **Backend-wide test realignment, [PR #158](https://github.com/bounswe/bounswe2026group3/pull/158) (commit `0f8ac6f`).** Reconciled the entire backend suite with the current API contract and fixed map-serializer production bugs the realignment exposed (+1,168 / −108) — the milestone's main backend regression-safety contribution.
+   - **Trust-score & moderation tests, [PR #188](https://github.com/bounswe/bounswe2026group3/pull/188) / [#189](https://github.com/bounswe/bounswe2026group3/pull/189) / [#191](https://github.com/bounswe/bounswe2026group3/pull/191).** Authored `trust_scores/tests.py` from scratch and the upvote-threshold / Trusted-Contributor-promotion and malicious-deletion-penalty cases.
+   - **Notification & authority-resolve tests, [PR #213](https://github.com/bounswe/bounswe2026group3/pull/213) (commit `6647898`).** Covered the `report_status_changed` signal fan-out to reporter and upvoters and the `RESOLVED_AWAITING_VALIDATION` transition.
+   - **Per-trip routing tests, [PR #250](https://github.com/bounswe/bounswe2026group3/pull/250) (commits `ccae570`, `663b6d4`).** Added point-to-segment proximity tests and baseline-vs-alternative set-difference assertions.
+   - **Threshold boundary regression, [PR #274](https://github.com/bounswe/bounswe2026group3/pull/274) (commit `7bac6c3`).** Added the boundary test that pins the corrected `>=` verification-threshold comparison.
+
+7. **Additional Information:**
+
+   - **Pre-MVP foundation (brief).** My MVP-phase work laid the backend base that the post-MVP PRs above extend rather than replace: the project skeleton ([#93](https://github.com/bounswe/bounswe2026group3/pull/93)), JWT auth ([#94](https://github.com/bounswe/bounswe2026group3/pull/94)) and the RBAC permission classes ([#95](https://github.com/bounswe/bounswe2026group3/pull/95)), the `POST /report` pipeline ([#120](https://github.com/bounswe/bounswe2026group3/pull/120)), and the map-obstacle endpoints ([#125](https://github.com/bounswe/bounswe2026group3/pull/125)).
+   - **Cross-app signal design.** The `report_status_changed` signal introduced in [#213](https://github.com/bounswe/bounswe2026group3/pull/213) was deliberately built as an extension point; the later "notify reporter when their report is closed" work hooked into it without modifying the notification service — a design choice that reduced cross-sub-team coupling during the final sprint.
+   - **Requirements traceability.** Beyond §4.2, I contributed the Lab 9 Requirements Review and Acceptance Tests sections ([#200](https://github.com/bounswe/bounswe2026group3/issues/200), [#206](https://github.com/bounswe/bounswe2026group3/issues/206), [#207](https://github.com/bounswe/bounswe2026group3/issues/207)) and maintained the GitHub Milestones for MVP and Final Delivery ([#76](https://github.com/bounswe/bounswe2026group3/issues/76)).
+
 
 ---
 
