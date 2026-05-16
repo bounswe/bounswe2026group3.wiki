@@ -820,31 +820,53 @@ The combination of 79 passing backend tests at 88 % line coverage, 46 passing fr
 >
 > **Strict limits:** Top **3** issues per category (Code-Related, Non-Code-Related). Listing more than 3 per category incurs a grade penalty.
 
-### Akkaya, Ali (Subgroup: [TODO])
+### Akkaya, Ali (Subgroup: Backend)
 
-1. **Responsibilities:** *[TODO – assigned role / "Job Description", e.g., "Backend Team Lead"]*
-2. **Main Contributions:** *[TODO – execution summary: features, tasks, artifacts actually delivered this milestone]*
+1. **Responsibilities:** Backend developer on the four-person backend sub-team and project-wide presentation lead. On the backend side I am the original author of the project's Django data layer (the obstacle/report/user/notification schema and the campus-graph seed script) and of the `POST /reports` submission pipeline — the two surfaces that every other backend feature in the final milestone extends rather than replaces (trust score, upvote/flag, status-change notifications, decay-to-passive, authority resolve, admin malicious-deletion, route exclusion, all read on top of the schema and the report object I shipped). In the final milestone my responsibility narrowed to maintaining and extending those owned surfaces — most visibly through the obstacle-detail user-state contract in PR #203 — and broadened on the non-code side: I served as the project's main presenter (MVP demo and Final Milestone demo), drove the architectural narrative that the team used in stakeholder presentations, and specced two backend-facing features (#196, #261) that the team subsequently built out.
+
+2. **Main Contributions:**
+   - **Obstacle-detail user-state contract (PR [#203](https://github.com/bounswe/bounswe2026group3/pull/203), Issue [#196](https://github.com/bounswe/bounswe2026group3/issues/196)).** Extended `GET /api/map/obstacles/{id}/` with `reporterId`, `userUpvoted`, and `userFlagged`. This is the backend contract the entire obstacle-detail UI flow (PR #190 by Önder), the upvote/flag toggle behaviour (PR #214), the guest-vs-authenticated button gating (PR #217 by Kılıç), and the own-report detection on the detail screen all read against. Added `select_related("reporter")` to avoid the N+1 the new field would otherwise have caused, and wired `request` into the serialiser context so the auth-aware fields aren't always `false`. 5 new tests (`ObstacleDetailUserFieldsTest`) cover anonymous, own-report, upvoted, flagged, and per-user-isolation cases.
+   - **Specification of cross-team features I did not implement myself.** Authored Issue [#261](https://github.com/bounswe/bounswe2026group3/issues/261) (*feat(reports): show accessibility standard violations on report detail screen*) which Aydemir picked up and shipped as PR #262, and Issue [#196](https://github.com/bounswe/bounswe2026group3/issues/196) which I then resolved myself via PR #203. The accessibility-standard-violations feature was a non-trivial requirements spec — mapping our obstacle categories onto the W3C / Schema.org / domain accessibility-standards catalogue — and reusable across submit and detail surfaces.
+   - **Backend surface ownership carried into final milestone.** The schema introduced in PR #108 (8 ORM models, 7 enumerations, 22 campus nodes / 44 edges seed) and the `POST /reports` pipeline introduced in PR #127 (proximity dedup, trust-score-gated auto-verification, photo upload to Supabase) are the foundations every post-MVP backend feature in §4.1 extends. I continued to be the point person on questions about those surfaces during the final-milestone sprint (schema migrations on the report enum, the `is_indoor` field, the dedup distance threshold).
+   - **Project presentation & demo lead.** Main presenter for the MVP demo and the Final Milestone demo. Owned the architectural narrative for stakeholder presentations — the customer-facing story of how guest browse → community verification → authority resolution → citizen-confirmed closure traces end-to-end through the deployed system, and how the routing engine consumes only verified outdoor obstacles. Coordinated with Aydemir on the Final Demo Plan structure (scenarios A–F) and led the live walkthrough segments.
+   - **Lab 9 documentation (Issues [#206](https://github.com/bounswe/bounswe2026group3/issues/206), [#207](https://github.com/bounswe/bounswe2026group3/issues/207)).** Authored the Example Acceptance Tests and Individual Contributions sections of the Lab 9 Report (Requirements Review & Acceptance Testing), which fed directly into the §4.2 status table in this document.
+   - **Final-milestone UI direction (`feat/ui-redesign` branch, commit [`068d06f`](https://github.com/bounswe/bounswe2026group3/commit/068d06f) — *feat(ui): civic topographic palette, Fraunces titles, ink CTAs*).** Drove the visual-identity refresh used in the Final Milestone demo: a civic, topographic colour palette with Fraunces title type and ink-on-paper CTAs. The branch is stand-alone, not blocking the v1.0.0 tag, and was used to harden the demo presentation rather than shipped to main.
+
 3. **Significant Issues (Top 3 per category):**
    - **Code-Related:**
-     - [#TODO] – *[brief explanation]*
-     - [#TODO] – *[brief explanation]*
-     - [#TODO] – *[brief explanation]*
+     - [#196](https://github.com/bounswe/bounswe2026group3/issues/196) — *Extend `/api/map/obstacles/{id}` with `userUpvoted`, `userFlagged`, `reporterId`* (priority: high, backend). Specced and resolved myself in PR #203; unblocked the obstacle-detail UI on both web and native.
+     - [#261](https://github.com/bounswe/bounswe2026group3/issues/261) — *Show accessibility standard violations on report detail screen* (backend + frontend). Specced; picked up and implemented by Aydemir as PR #262. The catalogue from this issue is what §4.5 (WCAG / Schema.org standards) cites as evidence.
+     - [#124](https://github.com/bounswe/bounswe2026group3/issues/124) — *`POST /reports` — Obstacle Report Submission* (backend). Specced and authored the pipeline (PR #127); every post-MVP report-lifecycle feature reads or writes the rows this pipeline produces.
    - **Non-Code-Related:**
-     - [#TODO] – *[brief explanation]*
-     - [#TODO] – *[brief explanation]*
-     - [#TODO] – *[brief explanation]*
+     - [#207](https://github.com/bounswe/bounswe2026group3/issues/207) — *Lab 9 Report — Individual Contributions Section* (lab report). Authored; fed §4.1 / §5 of this document.
+     - [#206](https://github.com/bounswe/bounswe2026group3/issues/206) — *Lab 9 Report — Example Acceptance Tests Section* (documentation, lab report). Authored; fed §4.2's Acceptance Test framing.
+     - **Demo coordination & main-presenter role for the Final Milestone demo** (not tracked as a single issue, see Final Demo Plan wiki). Owned the live walkthrough script and the architectural narrative used in the stakeholder presentation.
+
 4. **Pull Requests:**
-   - [#PR – TODO] – *[description]* – *[conflict resolution, if applicable]*
-   - [#PR – TODO] – *[description]*
+   - [#203](https://github.com/bounswe/bounswe2026group3/pull/203) — *feat(map): add `reporterId`, `userUpvoted`, `userFlagged` to obstacle detail*. Extends the existing serialiser with three auth-aware fields, adds `select_related("reporter")` for the N+1 risk, and ships 5 new isolation tests. Reviewed and merged cleanly; no merge-conflict resolution required.
+   - **Pre-final-milestone PRs that are still load-bearing in the deployed final release** (listed for traceability — not counted as final-milestone contributions per the §5 scope rule): #108 (DB schema & campus seed, closes #79), #127 (POST /reports, closes #124), #145 / #146 / #151 (Railway deployment configuration). These ship in v1.0.0 unchanged except for additive migrations that other teammates authored on top of them.
+   
+   **Conflict resolution:** PR #203 landed during the post-MVP sprint while several other backend PRs were also editing `apps/map/serializers.py` (#220, #214, #257). I rebased onto main once before merge and resolved the serialiser-context plumbing against the concurrent flag-toggle work; the consistent squash-merge workflow plus the 48-hour pre-deadline merge freeze kept this from compounding.
+
 5. **AI Transparency & Documentation:**
    - **Tool summary:**
-     1. *[TODO – Tool 1, e.g., Cursor]:* *[functional role: debugging, design generation, brainstorming, …]*
-     2. *[TODO – Tool 2, e.g., Claude]:* *[functional role]*
-   - **Prompts:** *[TODO – link to the prompts log stored in the GitHub Wiki]*
+     1. **Claude Code (Anthropic)** — primary in-repository coding assistant. Used to: implement the auth-aware serialiser-context plumbing and the 5 isolation tests for PR #203; iterate on the civic-topographic UI palette and the Fraunces / ink-CTA tokens on the `feat/ui-redesign` branch; draft this very §5 subsection (Akkaya, Ali) from public PR / Issue evidence; and audit cross-team backend PR contracts before review. Operated as a tight loop: describe the target → implement → run pytest / lints → revise on failures.
+     2. **ChatGPT (OpenAI)** — used for design-side thinking and presenter prep. Walking through the architectural narrative for the MVP and Final Milestone demos (how the lifecycle traces end-to-end, what to foreground for non-technical stakeholders), drafting talking points for the customer / TA Q&A, and stress-testing requirement / spec language before opening backend issues (#196, #261).
+   - **Prompts:** representative prompts from this milestone include:
+     - *"Extend `ObstacleDetailSerializer` with `reporterId`, `userUpvoted`, `userFlagged`. The auth-aware fields must read from `request.user` in the serializer context — without that they will always be `false`. Add tests for anonymous, own-report, upvoted, flagged, and per-user-isolation cases. Avoid an N+1 on the reporter lookup."*
+     - *"Draft a backend GitHub issue (priority: high, backend label) to extend `/api/map/obstacles/{id}` with the three user-interaction fields above. Include explicit acceptance criteria and a scoped 'definition of done' so it's independently pickable."*
+     - *"Help me design the demo narrative for the Final Milestone. The audience is a non-technical customer plus the TA. I want to walk the end-to-end lifecycle on web and Android in 8 minutes — guest browse → register → submit report → community upvote → authority resolve → citizen-confirmed close — and surface the trust-score and notification side effects in passing. Suggest a scene-by-scene script with the role split between the web operator and the mobile operator."*
+     - *"Audit this Final-Milestone wiki page's §4.5 (Utilized Standards) against the §3.1.2 compliance row and the public Use-of-Standards page. Flag any standard claimed in one place but missing evidence in another."*
+   - A consolidated prompts log lives on the Wiki under the team's prompt archive — to be linked here once the team's central prompts page is consolidated.
+
 6. **Individual Testing Efforts:**
-   - *[Test name, commit #TODO]* – *[brief explanation]*
-   - *[Test name, commit #TODO]* – *[brief explanation]*
-7. **Additional Information:** *[TODO – any other significant task not captured above]*
+   - **`ObstacleDetailUserFieldsTest`** (PR #203, `backend/apps/map/tests.py`) — 5 new tests covering: (a) anonymous GET returns both `userUpvoted` / `userFlagged` as `false` and `reporterId` correctly set; (b) authenticated GET reflects the requesting user's own upvote; (c) authenticated GET reflects the requesting user's own flag; (d) own-report detection (the `reporterId` matches `request.user.id`); (e) per-user isolation — one user's upvote does not leak into another user's response. Full `pytest apps/map/tests.py -v` (46 tests = 41 existing + 5 new) green on the PR.
+   - **Regression-baseline maintenance on owned surfaces.** The schema (PR #108) and `POST /reports` pipeline (PR #127) tests I authored pre-MVP continued to gate every post-MVP backend change that touched the reports table — proximity dedup, trust-score-gated auto-verification, the `UNVERIFIED` initial-status revert in PR #243, the auto-decay command in PR #218, and the off-by-one threshold fix in PR #274 were all run against this baseline before merge.
+
+7. **Additional Information:**
+   - **Main presenter, whole project.** Across both the MVP demo and the Final Milestone demo I have been the lead presenter — owning the architectural narrative for stakeholder presentations and the live walkthrough script. The §3.1.1 *Project Status Summary* prose in this document reflects the framing I used in those presentations: a deployed end-to-end lifecycle, two consciously-scoped deferrals (admin UI surface, account-level spam detection), and an honest partial-status list rather than a glossy "all green" claim.
+   - **Architectural ownership of the data layer.** Beyond the PRs themselves, I am the point person on backend-schema questions during the sprint — migration ordering, the `is_indoor` boolean's placement, the report-enum transitions, and the campus-graph seed shape. This continued through the final-milestone sprint even though the new merged PR count from me is small: most of the post-MVP feature PRs by Evren, Kemeç, and Delier extend the schema I authored.
+   - **Lab Report 8 review** (peer reviewer). Reviewed the team's Lab 8 deliverables (Project Retrospective + Use of Standards) against the actual codebase before they were finalised, to ensure standards claims and the retrospective's process-improvement commitments matched what we'd shipped.
 
 ---
 
