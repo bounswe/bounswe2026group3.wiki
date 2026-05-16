@@ -864,9 +864,9 @@ curl -X POST "https://api.example.com/path" \
        enabling proper obstacle-aware route planning; also reduced obstacle
        cache TTL for faster report visibility.
    - **Non-Code-Related:**
-     - [#TODO] – *[brief explanation]*
-     - [#TODO] – *[brief explanation]*
-     - [#TODO] – *[brief explanation]*
+     - **Meeting Moderation & Documentation** – Facilitated weekly synchronization meetings between the frontend and backend sub-teams, and consistently documented comprehensive meeting notes to maintain team alignment throughout the milestone.
+     - **Routing Engine Research** – Conducted research on spatial routing engines, specifically evaluating Valhalla's `exclude_locations` capabilities to replace geometric waypoint offsetting for robust, road-following obstacle avoidance.
+     - **Project Management & Issue Tracking** – Actively maintained the repository's GitHub issue board by defining, organizing, and tracking milestone tasks related to map overlays, notification systems, and user interaction mechanics.
 
 4. **Pull Requests:**
    - [#112](https://github.com/bounswe/bounswe2026group3/pull/112) – Initial web map view and route-planning screen (Leaflet); merged
@@ -908,9 +908,49 @@ curl -X POST "https://api.example.com/path" \
 
 5. **AI Transparency & Documentation:**
    - **Tool summary:**
-     1. *[TODO – Tool 1]:* *[functional role]*
-     2. *[TODO – Tool 2]:* *[functional role]*
-   - **Prompts:** *[TODO – link to prompts log]*
+     1. *Claude (claude.ai chat):* Used for planning feature implementation
+        steps, understanding unfamiliar APIs (Valhalla, Leaflet), and
+        debugging tricky React Native issues like WebView re-render loops
+        and optimistic update reconciliation.
+     2. *Claude Code:* Used to scaffold unit test suites — generated initial
+        failing test skeletons for InteractionBar, indoor form fields, and
+        NotificationsScreen which were then reviewed, adjusted, and completed
+        manually before committing.
+   - **Prompts:**
+      - *"I have a React Native component called InteractionBar that handles
+       upvote and flag button taps. Can you write failing Jest unit tests for
+       it? I want tests for: tap triggers API call, button is disabled for
+       guest users, and count updates optimistically."*
+     - *"My WebView map is re-rendering on every state change and causing
+       flicker. Here is the component, what is causing it and how do I fix
+       it?"*
+     - *"Can you help me write a test for my SavePlaceModal that checks
+       if the error message shows up when the save API call fails?"*
+     - *"I am replacing OSRM with Valhalla for routing. OSRM used a hacky
+       waypoint workaround to avoid obstacles. How does Valhalla
+       exclude_locations work and how should I restructure my API call?"*
+     - *"I need to add indoor-specific fields to my report form. When the
+       user selects INDOOR context, buildingName and floor fields should
+       appear. How should I structure the conditional rendering and what
+       is the cleanest way to auto-fill buildingName from coordinates using
+       reverse geocoding?"*
+     - *"My Jest test is failing because of a missing act() wrapper when
+       testing async state updates in my form component. Here is the error
+       and here is the test, how do I fix it?"*
+     - *"I want to implement stale-while-revalidate for my obstacle layer on
+       the map. Right now I fetch fresh data every time bounds change. How
+       can I show cached data immediately and refresh in the background?"*
+     - *"Can you write unit tests for my routing serializer? It should always
+       return estimatedTime and if the backend does not provide it, it should
+       fall back to distance divided by 4km/h walking speed."*
+     - *"I have a notifications screen that fetches a list from the API and
+       renders it. Write me basic unit tests that check: list renders
+       correctly, empty state shows a message, and loading spinner shows
+       while fetching."*
+     - *"My map popup is flashing briefly when the user navigates back to
+       the map screen. I think it is because markers re-mount. Here is my
+       marker rendering logic, what is the best way to fix this?"*
+
 
 6. **Individual Testing Efforts:**
    - *InteractionBar unit tests, commit 6991fc8 ([#190](https://github.com/bounswe/bounswe2026group3/pull/190))* – Wrote failing tests
@@ -926,7 +966,20 @@ curl -X POST "https://api.example.com/path" \
    - *Routing serialiser unit tests, commit 20dfbdd ([#230](https://github.com/bounswe/bounswe2026group3/pull/230))* – Verified
      estimatedTime fallback and correct field serialisation.
 
-7. **Additional Information:** *[TODO]*
+7. **Additional Information:**
+   Worked across both web and mobile platforms simultaneously, maintaining
+   shared Leaflet-based map logic while handling React Native-specific
+   rendering constraints (WebView re-render loops, loading bar jitter, marker
+   flicker) separately — a non-trivial cross-platform balancing act.
+   Contributions were not limited to frontend; backend work included the
+   Comment model with GET/POST endpoints, routing serialiser with estimatedTime
+   fallback, and Valhalla exclude_locations integration. Followed a TDD
+   approach in multiple PRs by writing failing tests before implementing the
+   feature (InteractionBar, indoor form fields, NotificationsScreen). Several
+   contributions were infrastructure-level rather than feature-level —
+   notably the Valhalla routing engine migration away from OSRM and the
+   stale-while-revalidate obstacle refresh strategy — decisions that affected
+   the reliability and correctness of the app as a whole.
 
 ---
 
