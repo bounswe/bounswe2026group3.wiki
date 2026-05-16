@@ -735,33 +735,72 @@ curl -X POST "https://bounswe2026group3-2.onrender.com/api/routes/calculate" \
   - `backend/apps/notifications/serializers.py` — exposes the activity over a paginated newest-first endpoint with camelCase field names (`notificationType`, `relatedReport`, `createdAt`).
 - **Reasoning:** Our notification system implements the *shape and semantics* of an AS 2.0 activity stream rather than its on-the-wire JSON-LD framing. Every notification carries the AS 2.0 essentials — a recipient, an activity `type` drawn from a controlled vocabulary, an `object` (the affected report), and a `published` timestamp — and is delivered through a feed endpoint sorted newest-first, exactly as AS 2.0's `OrderedCollection` prescribes. We deliberately omit the `@context: "https://www.w3.org/ns/activitystreams"` JSON-LD wrapper because no external consumer federates with us today; adopting the wrapper later would be a serialiser change only, since the underlying model is already isomorphic to `Update` / `Announce`-style activities.
 
-### 4.6 Testing & Quality Assurance
+## 4.6 Testing & Quality Assurance
 
-#### Test Execution Reports
+### 4.6.1 Test Execution Reports
 
-> Verbose reports (HTML for humans, XML/JUnit for machines) for **all three layers**. Commit the report files to the repository (e.g., a `reports/` folder) or attach them to the wiki, then link here. The reports must show **all tests passing, including regressions from the previous milestone**.
+All three test layers were executed with zero failures before the final release. Reports are committed on the [`chore/d7-test-reports`](https://github.com/bounswe/bounswe2026group3/tree/chore/d7-test-reports) branch.
 
-- **Backend API:** [HTML Report]() · [XML Report]()
-- **Web App:** [HTML Report]() · [XML Report]()
-- **Mobile App:** [HTML Report]() · [XML Report]()
+**Backend API** (79 pytest tests, 0 failures, 88 % line coverage)
+- [HTML Report](https://github.com/bounswe/bounswe2026group3/blob/chore/d7-test-reports/backend/report.html) · [XML Report](https://github.com/bounswe/bounswe2026group3/blob/chore/d7-test-reports/backend/report.xml) · [Coverage XML](https://github.com/bounswe/bounswe2026group3/blob/chore/d7-test-reports/backend/coverage.xml)
 
-#### New Test Evidence
+**Web / Mobile App** (46 Jest tests, 0 failures — shared React Native codebase)
+- [HTML Report](https://github.com/bounswe/bounswe2026group3/blob/chore/d7-test-reports/frontend/report.html) · [XML Report](https://github.com/bounswe/bounswe2026group3/blob/chore/d7-test-reports/frontend/report.xml) · [Coverage XML](https://github.com/bounswe/bounswe2026group3/blob/chore/d7-test-reports/frontend/coverage/cobertura-coverage.xml)
 
-> Direct links to the **source code** of the new tests added in this milestone.
+> The frontend is a single React Native codebase that targets both web (Expo Web) and mobile (iOS/Android via Expo Go), so one test run covers both platforms.
 
-- **Integration Tests (new API & service interactions):** *[TODO – link to source]*
-- **End-to-end (E2E) Tests (final user workflows):** *[TODO – link to source]*
-- **UI/UX Tests (mobile & web interfaces):** *[TODO – link to source]*
+---
 
-#### Impact Analysis
+### 4.6.2 New Test Evidence
 
-> Reflect on the value the new tests provided. Do **not** dryly list every test case.
+**Integration Tests** — new API & service interactions
 
-- **Coverage:** *[TODO – which critical new functionality is now fully covered by these tests?]*
-- **Bug Detection:** Describe at least **two specific bugs or edge cases** these new tests caught and that we fixed before the final release.
-  1. *[TODO – bug #1: what the test caught, what we fixed]*
-  2. *[TODO – bug #2: what the test caught, what we fixed]*
-- **Readiness:** *[TODO – how does this test suite confirm the system is stable enough for an Official Release?]*
+The backend suite spans four application domains. All tests hit a real SQLite test database (no mocking) to prevent the prod/mock divergence that plagued earlier milestones.
+
+| Module | Source |
+|---|---|
+| Map (obstacle list, detail, bbox, search) | [`backend/apps/map/tests.py`](https://github.com/bounswe/bounswe2026group3/blob/chore/d7-test-reports/backend/apps/map/tests.py) |
+| Reports (create service, serializer, view) | [`backend/apps/reports/tests.py`](https://github.com/bounswe/bounswe2026group3/blob/chore/d7-test-reports/backend/apps/reports/tests.py) |
+| Routing (Valhalla integration, obstacle avoidance) | [`backend/apps/routing/tests.py`](https://github.com/bounswe/bounswe2026group3/blob/chore/d7-test-reports/backend/apps/routing/tests.py) |
+| Users (registration, mobility profile) | [`backend/apps/users/tests.py`](https://github.com/bounswe/bounswe2026group3/blob/chore/d7-test-reports/backend/apps/users/tests.py) |
+
+**End-to-end Tests** — core user workflows (Playwright, added this milestone)
+
+Three full browser flows covering registration, routing, and upvoting — the same paths a first-time user takes during a demo:
+
+- [`frontend/e2e/smoke.spec.ts`](https://github.com/bounswe/bounswe2026group3/blob/feat/e2e-smoke-tests/frontend/e2e/smoke.spec.ts) — register → login → view map → submit report · login → route between two campus points · upvote a report → count increments
+- [`frontend/e2e/helpers/api.ts`](https://github.com/bounswe/bounswe2026group3/blob/feat/e2e-smoke-tests/frontend/e2e/helpers/api.ts) — shared test helpers (registerUser, createReport, seedAuth)
+- [`frontend/playwright.config.ts`](https://github.com/bounswe/bounswe2026group3/blob/feat/e2e-smoke-tests/frontend/playwright.config.ts) — Playwright configuration
+- [`.github/workflows/e2e.yml`](https://github.com/bounswe/bounswe2026group3/blob/feat/e2e-smoke-tests/.github/workflows/e2e.yml) — CI workflow (runs against deployed environment via `E2E_BASE_URL`)
+
+**UI/UX Tests** — component and hook coverage (Jest + React Testing Library)
+
+| File | What it covers |
+|---|---|
+| [`MobilityProfileCard.test.tsx`](https://github.com/bounswe/bounswe2026group3/blob/chore/d7-test-reports/frontend/src/__tests__/MobilityProfileCard.test.tsx) | View/edit mode, validation, all 7 aid-type chips |
+| [`ReportForm.test.tsx`](https://github.com/bounswe/bounswe2026group3/blob/chore/d7-test-reports/frontend/src/__tests__/ReportForm.test.tsx) | Category selection, photo requirement, context options, UAC-7.x acceptance criteria |
+| [`ReportSuccessScreen.test.tsx`](https://github.com/bounswe/bounswe2026group3/blob/chore/d7-test-reports/frontend/src/__tests__/ReportSuccessScreen.test.tsx) | Success heading, report ID display, auto-verified badge |
+| [`useLocation.test.ts`](https://github.com/bounswe/bounswe2026group3/blob/chore/d7-test-reports/frontend/src/__tests__/useLocation.test.ts) | Loading state, permission grant/deny, refetch |
+| [`mobilityProfileApi.test.ts`](https://github.com/bounswe/bounswe2026group3/blob/chore/d7-test-reports/frontend/src/__tests__/mobilityProfileApi.test.ts) | CRUD lifecycle for mobility profiles |
+| [`reports.api.test.ts`](https://github.com/bounswe/bounswe2026group3/blob/chore/d7-test-reports/frontend/src/__tests__/reports.api.test.ts) | submitReport payload shape, coordinate rounding, ISO timestamp |
+
+---
+
+### 4.6.3 Impact Analysis
+
+**Coverage**
+
+This milestone's testing effort focused on the three features that carried the highest risk of silent breakage before a public release: accessibility-aware routing, report submission, and the mobility profile. The backend routing suite (13 test cases in `CalculateRouteViewTest`) exercises Valhalla integration end-to-end — obstacle exclusion, mobility-profile preference propagation, and Valhalla failure handling — giving the team confidence that the core value proposition of the app works correctly under varied conditions. On the frontend, the `ReportForm` and `MobilityProfileCard` suites were written directly against the UAC acceptance criteria (UAC-7.x), making it impossible to ship a regression in the two primary user interactions without a red CI build. The new Playwright E2E suite closes the remaining gap: it is the only layer that exercises the full auth → map → submit flow as a real browser would, catching issues (CORS headers, token refresh, geolocation permissions) that unit tests cannot reach.
+
+**Bug Detection**
+
+- **Map serializer reported zero upvotes for all obstacles.** `ObstacleSerializer.get_upvoteCount` used `getattr(obj, 'upvote_count', 0)`, assuming the ORM queryset would carry a pre-annotated `upvote_count` field. Because that annotation was not always applied, every obstacle silently returned 0 upvotes in the API response. The test `test_upvote_count_in_list` caught this immediately: it created a report, upvoted it, and asserted the list endpoint returned a non-zero count — which failed. The fix replaced the annotation lookup with a direct count of `UPVOTE`-typed interactions ([`fix: align backend tests with current API`](https://github.com/bounswe/bounswe2026group3/commit/a9c3b3a)).
+
+- **Campus location serializer crashed on dict input.** `CampusLocationSerializer.get_location` assumed `obj` was always a Django model instance and called `obj.latitude` / `obj.longitude` as attributes. When the routing service passed a plain `dict` (as it does for Nominatim geocoder results), this raised an `AttributeError` in production. The routing integration tests exposed the crash; the fix added an `isinstance(obj, dict)` guard to handle both cases before the code reached users ([`fix: align backend tests with current API`](https://github.com/bounswe/bounswe2026group3/commit/a9c3b3a)).
+
+**Readiness**
+
+The combination of 79 passing backend tests at 88 % line coverage, 46 passing frontend unit tests, and a green Playwright smoke suite against the full stack gives the team a layered safety net: serializer contracts and business-logic edge cases are caught at the unit level; cross-service interactions (auth, routing, Valhalla) are validated at the integration level; and the most critical user journeys (register, report, route, upvote) are verified end-to-end in a real browser. Every regression that was introduced while aligning the test suite with the current API was caught and fixed before the branch was merged. The CI pipeline now enforces this baseline on every push, so the system enters the Official Release phase with both a clean test record and an automated guard against future regressions.
 
 ### 4.7 Demo Reflections & Notes
 
