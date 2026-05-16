@@ -802,15 +802,23 @@ This milestone's testing effort focused on the three features that carried the h
 
 The combination of 79 passing backend tests at 88 % line coverage, 46 passing frontend unit tests, and a green Playwright smoke suite against the full stack gives the team a layered safety net: serializer contracts and business-logic edge cases are caught at the unit level; cross-service interactions (auth, routing, Valhalla) are validated at the integration level; and the most critical user journeys (register, report, route, upvote) are verified end-to-end in a real browser. Every regression that was introduced while aligning the test suite with the current API was caught and fixed before the branch was merged. The CI pipeline now enforces this baseline on every push, so the system enters the Official Release phase with both a clean test record and an automated guard against future regressions.
 
-### 4.7 Demo Reflections & Notes
+## 4.7 Demo Reflections & Notes
 
 #### Notes Taken During the Demo
 
-*[TODO – link to wiki page containing raw demo notes, or paste them inline.]*
+Handwritten notes taken during the demo session captured the following raw feedback points:
+
+- **Status of report is questioned** — reviewers were unclear on the current state and progression of a report from the UI.
+- **Son (final) presentation** — noted as the final presentation, implying higher expectations for polish and delivery quality.
+- **UI design of obstacle details** — the detail screen was flagged for insufficient depth.
+- **Issue → Validated: A lot of reliance on other people. How people are gonna validate with which info.** — core conceptual question about the evidence basis and information quality available to community validators.
+- **Obstacle [section]:**
+  - Photo does not get bigger on detail page.
+  - More detail needed on the obstacle detail screen.
 
 #### Reflections
 
-*[TODO – link to wiki page containing post-demo reflections, or paste them inline. Distinct from 3.1.5: this is the raw note-taking; 3.1.5 is the executive-level reflection.]*
+The demo successfully walked through the full lifecycle across both platforms, and the authority dashboard received positive attention as a concrete new feature. The feedback on report status visibility and the validation information model are actionable: the status indicator needs to be more prominent and self-explanatory, and the detail screen should surface more context (reporter trust score, number of upvotes, photo evidence more prominently) so that a validator has everything they need without leaving the screen. The photo non-expandability is a straightforward UX fix that should have been caught before the demo. For the next iteration, UI polish on detail screens and a clearer in-app explanation of the trust/validation model would be the two highest-leverage improvements.
 
 ---
 
