@@ -40,31 +40,87 @@
 
 #### 3.1.1 Project Status Summary
 
-*[TODO] Provide a high-level summary of the overall project status at the Final Milestone. Cover: what was built, what works end-to-end, what is partially delivered, and what was descoped — written for a reader who has not seen the project before.*
+AccessMap (Neighborhood Accessibility Mapper) is, at the Final Milestone, a deployed cross-platform application — web (Vercel) and Android (APK release) — backed by a Django REST Framework API on a managed PostgreSQL database. The full obstacle lifecycle is end-to-end: a guest can browse the map and inspect existing reports; a registered user can submit an outdoor or indoor obstacle report with a mandatory photo; the community can upvote or flag the report, automatically transitioning it from `Unverified` to `Confirmed` once the threshold (lowered for Trusted Contributors) is reached; an Infrastructure Authority can mark a `Confirmed` obstacle as "Resolved – Awaiting Validation" with a post-repair photo and notes; the original reporter and all upvoters are notified asynchronously and can cast "Confirm Resolution" votes that close the issue; and an Admin can prune malicious reports and suspend abusive accounts through the moderation queue. Mobility-aware routing is integrated via Valhalla with verified outdoor obstacles passed as exclusion polygons, and route preferences (avoid stairs, avoid steep slopes, maximum slope gradient) persist on a per-user Mobility Profile alongside saved places (Home / Work) and a Trust Score with a Trusted Contributor badge.
+
+Everything in functional groups 1.1.1 – 1.1.8, 1.2.1 – 1.2.5, and the asynchronous notification layer of 1.2.6 is implemented, tested, and deployed — see the detailed status in [§4.2](#42-status-of-requirements). The handful of partials are scoped, documented behaviours rather than missing functionality: password-reset email delivery depends on SMTP env configuration in the deployed environment, the in-app `notifications_enabled` toggle is wired in the backend but not yet surfaced as a profile control on the frontend, the `decay_unverified_reports` command works but is not yet attached to a scheduler, building-entrance snapping for routing is not implemented (routes terminate at the user-selected coordinate), and performance / WCAG / iOS-build claims are met structurally but not validated by formal benchmarks or audits. Two items were intentionally descoped during the milestone: the citizen-facing "Propose Resolution with photo" flow (1.1.6.3) was kept exclusively inside the Authority workflow (1.1.7.4) to avoid two divergent resolution paths, and account-level spam detection (1.2.6.1) was deferred — moderation remains report-level via the `SPAM_FLAG_THRESHOLD` queue.
 
 #### 3.1.2 Status of Deliverables
 
-*[TODO] For each major deliverable (web app, mobile app, backend API, SRS, design docs, test reports, release artifacts), state whether it is complete, partial, or missing. One row per deliverable; keep it factual.*
-
 | Deliverable | Status | Notes |
 | --- | --- | --- |
-|  |  |  |
+| Web Application (deployed) | ✅ Complete | Live at [bounswe2026group3-azure.vercel.app](https://bounswe2026group3-azure.vercel.app/). |
+| Mobile Application (Android APK) | ✅ Complete | Published as a release asset on the `final-milestone` GitHub Release. iOS runnable via Expo but no production iOS build pipeline (NFR-1.2 / NFR-7.2 partials). |
+| Backend API | ✅ Complete | Containerized Django REST Framework service; OpenAPI/Swagger documentation served live. |
+| Final SRS | ✅ Complete | [Software Requirements Specification](https://github.com/bounswe/bounswe2026group3/wiki/Software-Requirements-Specification-(SRS)) — kept in sync with the implementation. |
+| Final Design (UML) | ✅ Complete | [Class Diagram](https://github.com/bounswe/bounswe2026group3/wiki/Class-Diagram), [Use Case Diagram](https://github.com/bounswe/bounswe2026group3/wiki/Use-Case-Diagram-(Final)), [Sequence Diagrams](https://github.com/bounswe/bounswe2026group3/wiki/Sequence-Diagrams). |
+| Test Execution Reports (HTML + XML) | ✅ Complete | Backend, Web, Mobile reports linked in [§4.6](#46-testing--quality-assurance). All tests passing including regressions from MVP. |
+| New Test Evidence (Integration / E2E / UI) | ✅ Complete | Playwright E2E smoke suite ([PR #279](https://github.com/bounswe/bounswe2026group3/pull/279)) plus integration and UI tests added in this milestone. |
+| GitHub Release (`final-milestone` / v1.0.0) | ✅ Complete | Production tag on `main`; not marked pre-release. |
+| README / Setup Instructions | ✅ Complete | `docker-compose.yml`, `.env.example`, default credentials, and data-seeding instructions in the root README. |
+| Wiki Final Milestone Deliverables page | ✅ Complete | This document. |
+| W3C Standards Compliance Documentation | ✅ Complete | See [§4.5](#45-utilized-standards) — WCAG 2.1, Schema.org, GeoJSON, JWT, ISO 8601, Activity Streams 2.0. |
+| Spam-Account Detection (1.2.6.1) | ❌ Descoped | Replaced by report-level moderation queue. |
+| Citizen "Propose Resolution" flow (1.1.6.3) | ❌ Descoped | Resolution-photo upload kept exclusively in the Authority workflow. |
 
 #### 3.1.3 Final Release Notes
 
-*[TODO] Write the v1.0.0 release notes: headline features, notable improvements since MVP, known limitations, and the link to the GitHub release page. Mirror what is published under the `final-milestone` tag.*
+**Release:** [v1.0.0 — `final-milestone`](https://github.com/bounswe/bounswe2026group3/releases/tag/final-milestone) (Official release)
+**Live web app:** [bounswe2026group3-azure.vercel.app](https://bounswe2026group3-azure.vercel.app/)
+
+**Headline features added since MVP**
+- **Full obstacle lifecycle.** `Unverified` → `Confirmed` (community-upvote-driven, threshold lowered for Trusted Contributors) → `Resolved – Awaiting Validation` (Authority-driven) → `Closed` (citizen-confirmation-gated). Markers are never silently removed; closure is community-validated.
+- **Indoor / Outdoor obstacle reporting.** Indoor pins render only above the High-Detail zoom threshold and are inherently excluded from routing.
+- **Trust Score & Trusted Contributor badge.** Reputation increments on verified contributions; guests cannot earn score (enforced structurally by the auth requirement on submission).
+- **Infrastructure Authority dashboard.** Filterable issue queue, mandatory post-repair verification photo on status transitions, official repair-note appending.
+- **Admin moderation.** System-wide flagged-reports queue, permanent deletion, account suspension / banning.
+- **Async notification system.** Status-change notifications delivered to reporter and upvoters; authenticated newest-first feed endpoint; backend respects per-user `notifications_enabled`.
+- **Mobility Profile & Saved Places.** Permanent profile with mobility aid type, accessibility preferences, and Home / Work shortcuts that tap-to-focus the map.
+- **Obstacle-avoidance routing via Valhalla.** Verified outdoor obstacles passed as `exclude_locations`; passive and indoor reports inherently excluded from the avoidance set.
+- **Accessibility standard violation chips.** Reports surface which W3C / domain accessibility standards an obstacle violates ([PR #262](https://github.com/bounswe/bounswe2026group3/pull/262)).
+
+**Infrastructure & quality improvements**
+- Containerized deployment (`docker-compose.yml` + Railway/Vercel pipelines).
+- Playwright E2E smoke suite gating CI ([PR #279](https://github.com/bounswe/bounswe2026group3/pull/279)).
+- Android APK build automated through EAS / GitHub Actions.
+
+**Known limitations (see [§4.2](#42-status-of-requirements) for the full list)**
+- Password-reset emails depend on production SMTP configuration (`EMAIL_BACKEND` defaults to console).
+- `notifications_enabled` toggle has no frontend control yet.
+- `decay_unverified_reports` runs as a command but is not yet on a scheduler.
+- No formal WCAG audit; performance / load benchmarks are unmeasured.
+- iOS lacks a production build pipeline.
 
 #### 3.1.4 Process Changes Since Previous Milestones
 
-*[TODO] Describe the concrete process changes the team adopted after the MVP (e.g. branching policy, PR review rules, stand-up cadence, testing gates), why they were introduced, and what measurable effect they had on the Final Milestone.*
+Most of these were called out as commitments in the post-MVP [Project Retrospective](https://github.com/bounswe/bounswe2026group3/wiki/Project-Retrospective) and adopted in the weeks that followed.
+
+- **Fixed weekly meeting cadence.** [Weekly Meetings #6–#9](https://github.com/bounswe/bounswe2026group3/wiki/Weekly-Meeting-9) ran every Tuesday after MVP with full team attendance and an agenda prepared in advance — replacing the inconsistent, agenda-less meetings of the first half of the semester. The effect was concretely visible: Week 9's meeting was a structured gap-analysis that produced a per-member action list against the requirements catalog.
+- **Finer-grained, scope-tight GitHub issues.** Post-MVP issues were opened with explicit scope, acceptance criteria, and a single owner — e.g. the Lab 8 issue cluster (#170, #171, #174, #177–#186) decomposed authority dashboard, moderation queue, decay automation, push notifications, and admin moderation UI into independently pickable units. Workload imbalance and hidden cross-team blockers — the retrospective's two biggest pain points — largely disappeared.
+- **Integration & testing treated as first-class work.** Following the retrospective, integration tasks were no longer folded into feature issues. A dedicated E2E test suite ([Issue #178 / PR #279](https://github.com/bounswe/bounswe2026group3/pull/279)) was opened, and Lab 8 / Lab 9 explicitly devoted their agendas to test coverage and gap analysis.
+- **Async sub-team sync on WhatsApp.** Short weekly "what we did this week / what we need from you" messages between Backend, Frontend, and Mobile sub-teams reduced the cross-sub-team desyncs (mismatched endpoint contracts) we had during the MVP phase.
+- **48-hour pre-deadline merge freeze on non-critical PRs.** Carried over from the MVP and reused for the final-milestone release — code-complete but non-critical PRs were held to protect the deployed build from last-minute integration regressions.
+- **Branch-protection + squash-merge on `main` enforced consistently.** Conventional Commits and `feature/<issue>-<name>` branch naming, established at the start of the semester, became fully consistent post-MVP — the final-milestone tag points cleanly at a `main` commit with no out-of-band history.
 
 #### 3.1.5 Final Milestone Demo Reflections
 
-*[TODO] Reflections on the demo itself: what landed well, what feedback the instructors/customer gave, lessons learned, and what we would change in our demo approach. Distinct from 4.7 (which carries the raw notes).*
+> *[TODO] To be completed after the demo notes are consolidated. Cover, in 3–5 short paragraphs: what landed well during the demo, what feedback the instructors / customer gave, lessons learned, and what we would change in our demo approach next time. This section is for the executive-level reflection; the raw notes belong in [§4.7](#47-demo-reflections--notes).*
+>
+> Suggested talking points (rewrite freely once notes are in):
+> - End-to-end lifecycle demo across web + mobile in the scripted order from [Final Demo Plan](https://github.com/bounswe/bounswe2026group3/wiki/Final-Demo-Plan).
+> - Customer / instructor reception of the Authority and Admin flows (new since MVP).
+> - Any live failure, recovery, or improvisation worth recording.
+> - Audience questions that surfaced gaps we should track as post-release work.
 
 #### 3.1.6 What Could Have Been Done Differently at the Start
 
-*[TODO] Honest retrospective: decisions made at the start of the project that we would now make differently, and the reasoning behind each. Aim for 3–5 concrete items, not generic platitudes.*
+In the spirit of the [Project Retrospective](https://github.com/bounswe/bounswe2026group3/wiki/Project-Retrospective), and looking back across the full semester rather than just post-MVP:
+
+- **Lock the routing engine choice in week 1.** The OSRM-first → Valhalla pivot ([PRs #134, #138](https://github.com/bounswe/bounswe2026group3/pull/134)) consumed two rounds of rework and compressed the testing window for routing. An earlier spike on `exclude_locations`-style obstacle avoidance would have avoided the 60-metre-offset workaround entirely.
+- **Stand up the test infrastructure (Playwright, backend integration harness, mobile component tests) by the end of week 3, not in the final milestone.** Lab 8 / Lab 9 spent their agendas on test coverage that should have been baseline. Bugs the new tests caught late (e.g. duplicate notifications heading [#270](https://github.com/bounswe/bounswe2026group3/pull/270), saved-place precision [#245](https://github.com/bounswe/bounswe2026group3/pull/245)) would have been caught when they were introduced.
+- **Containerize and seed from day 1.** `docker-compose.yml`, `.env.example`, default seeded users, and a data-seeding script were finalized late in the project. Doing this in the first sprint would have given every team member identical local environments and removed an entire class of "works on my machine" issues that came up around the MVP demo.
+- **Write GitHub issues with full acceptance criteria from the beginning.** The retrospective identified this as the single biggest lever — and post-MVP issues confirmed it. The first half of the semester suffered from one-line issues without "definition of done", which is what drove workload imbalance and the bottlenecks where one merge blocked another.
+- **Decide on the resolution model (citizen-led vs. authority-led with citizen confirmation) before drafting use cases.** We carried two resolution paths (1.1.6.3 citizen-proposed and 1.1.7.4 authority-led) in the SRS until late in the milestone, then collapsed to one. Locking that decision earlier would have removed a redundant entry from the requirements list and the design diagrams.
+- **Set up an iOS production build pipeline alongside Android.** Choosing Expo gave us iOS for free at dev time but not at release time; the production-build asymmetry showed up only at the end and is the reason NFR-1.2 / NFR-7.2 are partials rather than completed.
 
 ---
 
