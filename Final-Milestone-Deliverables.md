@@ -776,30 +776,100 @@ curl -X POST "https://api.example.com/path" \
 
 ---
 
-### Önder, Baran (Subgroup: [TODO])
+### Önder, Baran (Subgroup: Frontend / Mobile)
 
-1. **Responsibilities:** *[TODO]*
-2. **Main Contributions:** *[TODO]*
+1. **Responsibilities:**
+   Map & routing infrastructure (web and mobile), obstacle interaction system,
+   indoor report form, notification system, report discussion section, saved
+   places, and frontend performance optimisations.
+
+2. **Main Contributions:**
+   Built the core map view and route-planning screens for both web (Leaflet)
+   and mobile (WebView + Leaflet), then progressively enriched them with
+   obstacle interactions (upvote / flag / confirm-resolution), indoor-specific
+   form fields with auto-geocoding, a comments/discussion section on report
+   detail, a saved-places flow, an in-app notification list, and a series of
+   performance fixes (debounced bounds fetch, icon caching, stale-while-
+   revalidate obstacle refresh). Also contributed backend work: Comment model
+   + GET/POST endpoint, routing serialiser unit tests, and Valhalla
+   exclude_locations integration.
+
 3. **Significant Issues (Top 3 per category):**
    - **Code-Related:**
-     - [#TODO] – *[brief explanation]*
-     - [#TODO] – *[brief explanation]*
-     - [#TODO] – *[brief explanation]*
+     - [#190](https://github.com/bounswe/bounswe2026group3/pull/190) – Obstacle interactions: implemented InteractionBar (upvote/flag
+       with optimistic updates), ConfirmResolutionButton with eligibility
+       check, obstacle detail screen, and web/native navigation to that screen.
+     - [#192](https://github.com/bounswe/bounswe2026group3/pull/192) – Indoor form fields: added buildingName/floor/isIndoor to the
+       report payload, auto-filled building name via reverse geocoding,
+       context-specific indoor obstacle categories, a distinct indoor marker
+       icon, and cleaned up timer refs on unmount.
+     - [#138](https://github.com/bounswe/bounswe2026group3/pull/138) – Routing engine migration: replaced the existing OSRM-based
+       hacky rerouting logic with Valhalla exclude_locations integration,
+       enabling proper obstacle-aware route planning; also reduced obstacle
+       cache TTL for faster report visibility.
    - **Non-Code-Related:**
      - [#TODO] – *[brief explanation]*
      - [#TODO] – *[brief explanation]*
      - [#TODO] – *[brief explanation]*
+
 4. **Pull Requests:**
-   - [#PR – TODO] – *[description]* – *[conflict resolution, if applicable]*
-   - [#PR – TODO] – *[description]*
+   - [#112](https://github.com/bounswe/bounswe2026group3/pull/112) – Initial web map view and route-planning screen (Leaflet); merged
+     after multiple package-lock conflict resolutions with main.
+   - [#117](https://github.com/bounswe/bounswe2026group3/pull/117) – Mobile map and route-planning screens via WebView + Leaflet;
+     fixed re-render loop causing map flicker and loading-bar resize jitter.
+   - [#190](https://github.com/bounswe/bounswe2026group3/pull/190) – Obstacle interactions feature (InteractionBar, detail screen,
+     upvote/flag API, ConfirmResolutionButton); reconciled server upvote count
+     after optimistic update.
+   - [#192](https://github.com/bounswe/bounswe2026group3/pull/192) – Indoor form fields (geocoding, categories, marker icon, tests);
+     resolved merge conflict with main (HIGH_DETAIL_ZOOM + useRouter changes).
+   - [#242](https://github.com/bounswe/bounswe2026group3/pull/242) – Report discussion section (Comment model, GET/POST endpoint,
+     redesigned detail screen, status history); fixed status-history reason
+     parsing and photo display regression.
+   - [#212](https://github.com/bounswe/bounswe2026group3/pull/212) – Notifications tab and in-app notification list with profile
+     toggle; added unit tests for NotificationsScreen.
+   - [#211](https://github.com/bounswe/bounswe2026group3/pull/211) – Saved places: profile screen, map quick-select, SavePlaceModal;
+     surfaced save errors and added modal unit tests.
+   - [#210](https://github.com/bounswe/bounswe2026group3/pull/210) – Route summary panel added to MapView (native and web).
+   - [#230](https://github.com/bounswe/bounswe2026group3/pull/230) – Ensured route response fields; added 4 km/h fallback for
+     estimatedTime and serialiser unit tests.
+   - [#222](https://github.com/bounswe/bounswe2026group3/pull/222) – Passive obstacle toggle added to map view.
+   - [#214](https://github.com/bounswe/bounswe2026group3/pull/214) – Toggle behaviour for upvote and flag interactions; fixed
+     showAlert recursion on native.
+   - [#149](https://github.com/bounswe/bounswe2026group3/pull/149) – Choose-on-map location picker integrated into report form.
+   - [#138](https://github.com/bounswe/bounswe2026group3/pull/138) – Replaced OSRM hacky rerouting with Valhalla exclude_locations;
+     reduced obstacle cache TTL for faster report visibility.
+   - [#133](https://github.com/bounswe/bounswe2026group3/pull/133) – Aligned frontend map API with backend response format; added
+     obstacle prefetch on mount before map initialises.
+   - [#252](https://github.com/bounswe/bounswe2026group3/pull/252) – Map performance: debounced bounds fetch, cached icons, fixed
+     popup flash on back-navigation, accumulated obstacles across fetches,
+     deferred state updates to eliminate zoom-out marker glitch.
+   - [#260](https://github.com/bounswe/bounswe2026group3/pull/260) – Collapsed route inputs into compact bar once route is calculated.
+   - [#276](https://github.com/bounswe/bounswe2026group3/pull/276) – Stale-while-revalidate refresh strategy for obstacle layer.
+   - [#277](https://github.com/bounswe/bounswe2026group3/pull/277) – Push/in-app notification to reporter when their report is closed.
+   - [#153](https://github.com/bounswe/bounswe2026group3/pull/153) – UI aesthetics pass across web and mobile screens; fixed search
+     bar collapse on mobile and enhanced premium map styling.
+   - [#74](https://github.com/bounswe/bounswe2026group3/pull/74)  – Baran joke button with JokeAPI (Lab 5 stub-app task).
+
 5. **AI Transparency & Documentation:**
    - **Tool summary:**
      1. *[TODO – Tool 1]:* *[functional role]*
      2. *[TODO – Tool 2]:* *[functional role]*
    - **Prompts:** *[TODO – link to prompts log]*
+
 6. **Individual Testing Efforts:**
-   - *[Test name, commit #TODO]* – *[brief explanation]*
-   - *[Test name, commit #TODO]* – *[brief explanation]*
+   - *InteractionBar unit tests, commit 6991fc8 ([#190](https://github.com/bounswe/bounswe2026group3/pull/190))* – Wrote failing tests
+     for upvote tap, disabled state, and guest-user gating before implementing
+     the component (TDD cycle).
+   - *Indoor form field tests, commits 0180d65 & 282e84c ([#192](https://github.com/bounswe/bounswe2026group3/pull/192))* – Added
+     failing tests for indoor fields, then fixed act() wrapper, clearAllMocks,
+     and auth mock to make them pass.
+   - *NotificationsScreen unit tests, commit 1f1eaef ([#212](https://github.com/bounswe/bounswe2026group3/pull/212))* – Covered
+     notification list rendering and toggle behaviour.
+   - *SavePlaceModal tests, commit a63ac1f ([#211](https://github.com/bounswe/bounswe2026group3/pull/211))* – Validated save-error
+     surfacing and modal interaction.
+   - *Routing serialiser unit tests, commit 20dfbdd ([#230](https://github.com/bounswe/bounswe2026group3/pull/230))* – Verified
+     estimatedTime fallback and correct field serialisation.
+
 7. **Additional Information:** *[TODO]*
 
 ---
