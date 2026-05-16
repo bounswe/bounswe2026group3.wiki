@@ -473,28 +473,34 @@ In the spirit of the [Project Retrospective](https://github.com/bounswe/bounswe2
 
 #### 4.3.1 API Documentation
 
-*[TODO] Link to the live Swagger UI / OpenAPI documentation here. It must cover every endpoint available in the final release and be consistent with the Final SRS. Any endpoint deprecated since the previous milestone must be removed or clearly marked deprecated.*
+The live API documentation is served directly from the deployed backend via drf-spectacular, so it is generated from the running code and is therefore inherently consistent with the final release and the Final SRS. Every endpoint in the final release is introspected and listed there; the removed `interactions` app left no public surface, and no previously documented endpoint is deprecated (the report interaction logic was consolidated under `/api/reports/` rather than deprecated in place).
 
-- **Live API Docs:** *[TODO – paste deployed Swagger/OpenAPI URL]*
+- **Live API Docs (Swagger UI):** [https://bounswe2026group3-2.onrender.com/api/schema/swagger-ui/](https://bounswe2026group3-2.onrender.com/api/schema/swagger-ui/)
+- **OpenAPI schema (raw):** [https://bounswe2026group3-2.onrender.com/api/schema/](https://bounswe2026group3-2.onrender.com/api/schema/)
+
+> A bearer token for the authenticated scenarios below is obtained from `POST /api/auth/login/` (email + password) and passed as `Authorization: Bearer <token>`.
 
 #### 4.3.2 Sample Usage Scenarios
 
-> Provide **four** scenarios. At least **three must demonstrate new functionality** added after the previous milestone. Do **not** show simple data retrieval (e.g., "Get User Profile") — choose endpoints that involve logic (multi-step workflows, state transitions, validations, side effects).
->
-> For each scenario, include: HTTP method + URL, a one-sentence description of what the user is achieving, a multi-line `curl` command (using `\` line continuations) with the request body and only essential headers, and the actual JSON response (truncate the middle of long lists but keep structure visible).
+> Scenarios 2–4 demonstrate functionality added after the MVP milestone (community auto-verification with trust-score side effects, the authority resolution workflow, and per-trip obstacle-avoidance routing). Scenario 1 is the obstacle-report submission pipeline. None are simple data retrieval — each involves a multi-step workflow, a state transition, validation, and/or side effects.
 
-##### Scenario 1: [TODO – Name of Scenario]
+##### Scenario 1: Submit an Obstacle Report with Photo Evidence
 
-- **Endpoint:** `[METHOD] /api/path`
-- **Scenario Description:** *[TODO – one sentence: what the user is achieving]*
+- **Endpoint:** `POST /api/reports/`
+- **Scenario Description:** A citizen reports a broken sidewalk by submitting its GPS location, an obstacle category, and a photo — the backend uploads the image to object storage and atomically persists a new `UNVERIFIED` report.
 - **The Request:**
 
 ```bash
-curl -X POST "https://api.example.com/path" \
-  -H "Authorization: Bearer <token>" \
+curl -X POST "https://bounswe2026group3-2.onrender.com/api/reports/" \
+  -H "Authorization: Bearer $ACCESS_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
-    "field": "value"
+    "location": { "lat": 41.085100, "lng": 29.051200 },
+    "context": "OUTDOOR",
+    "category": "DAMAGED_SURFACE",
+    "description": "Broken sidewalk segment, large gap blocking the path.",
+    "photos": ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQ...truncated..."],
+    "violations": []
   }'
 ```
 
@@ -502,22 +508,52 @@ curl -X POST "https://api.example.com/path" \
 
 ```json
 {
-  "field": "value"
+  "reportId": "5f1c2a90-3b7e-4d2a-9c11-8a6f0e2d4b71",
+  "status": "UNVERIFIED",
+  "autoVerified": false,
+  "duplicateCandidate": null,
+  "createdAt": "2026-05-14T09:22:41.512Z"
 }
 ```
 
-##### Scenario 2: [TODO – Name of Scenario]
+##### Scenario 2: Upvote a Report and Trigger Community Auto-Verification
 
-- **Endpoint:** `[METHOD] /api/path`
-- **Scenario Description:** *[TODO]*
+- **Endpoint:** `POST /api/reports/{reportId}/upvote/`
+- **Scenario Description:** A second citizen upvotes a pending report; when the upvote count reaches the role-based threshold the system transitions the report to `VERIFIED`, awards the reporter trust score, and emits a status-change notification — all in one atomic call.
 - **The Request:**
 
 ```bash
-curl -X POST "https://api.example.com/path" \
-  -H "Authorization: Bearer <token>" \
+curl -X POST "https://bounswe2026group3-2.onrender.com/api/reports/5f1c2a90-3b7e-4d2a-9c11-8a6f0e2d4b71/upvote/" \
+  -H "Authorization: Bearer $ACCESS_TOKEN" \
+  -H "Content-Type: application/json"
+```
+
+- **The Response:**
+
+```json
+{
+  "reportId": "5f1c2a90-3b7e-4d2a-9c11-8a6f0e2d4b71",
+  "upvoteCount": 3,
+  "upvoteThreshold": 3,
+  "userUpvoted": true,
+  "status": "VERIFIED",
+  "autoVerified": true
+}
+```
+
+##### Scenario 3: Authority Marks a Report "Resolved – Awaiting Validation"
+
+- **Endpoint:** `PATCH /api/authority/reports/{reportId}/resolve`
+- **Scenario Description:** An infrastructure authority closes out a repair by uploading a mandatory post-repair photo and notes; the report transitions `VERIFIED → RESOLVED_AWAITING_VALIDATION` and the original reporter plus every upvoter are notified asynchronously.
+- **The Request:**
+
+```bash
+curl -X PATCH "https://bounswe2026group3-2.onrender.com/api/authority/reports/5f1c2a90-3b7e-4d2a-9c11-8a6f0e2d4b71/resolve" \
+  -H "Authorization: Bearer $AUTHORITY_ACCESS_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
-    "field": "value"
+    "repairPhoto": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQ...truncated...",
+    "repairNotes": "Sidewalk slab replaced and levelled on 2026-05-15; ramp gradient now compliant."
   }'
 ```
 
@@ -525,55 +561,73 @@ curl -X POST "https://api.example.com/path" \
 
 ```json
 {
-  "field": "value"
+  "reportId": "5f1c2a90-3b7e-4d2a-9c11-8a6f0e2d4b71",
+  "status": "RESOLVED_AWAITING_VALIDATION",
+  "repairPhotoUrl": "https://<project>.supabase.co/storage/v1/object/public/report-photos/9b2e1d77-4c3a-4f80-bc12-7e6a1f0d2c84.jpeg",
+  "updatedAt": "2026-05-15T14:07:03.889Z"
 }
 ```
 
-##### Scenario 3: [TODO – Name of Scenario]
+##### Scenario 4: Plan an Accessibility-Aware Route That Avoids Verified Obstacles
 
-- **Endpoint:** `[METHOD] /api/path`
-- **Scenario Description:** *[TODO]*
+- **Endpoint:** `POST /api/routes/calculate`
+- **Scenario Description:** A wheelchair user requests a pedestrian route from North Campus to Duatepe Park; the engine computes a baseline route, then a second pass that routes around verified outdoor obstacles, returning both legs and the number of obstacles avoided.
 - **The Request:**
 
 ```bash
-curl -X POST "https://api.example.com/path" \
-  -H "Authorization: Bearer <token>" \
+curl -X POST "https://bounswe2026group3-2.onrender.com/api/routes/calculate" \
   -H "Content-Type: application/json" \
   -d '{
-    "field": "value"
+    "originLat": 41.086300,
+    "originLng": 29.050100,
+    "destinationLat": 41.043600,
+    "destinationLng": 29.003000,
+    "preferences": {
+      "avoidStairs": true,
+      "avoidSteepSlopes": true,
+      "maxSlopeGradient": 0.08
+    }
   }'
 ```
 
-- **The Response:**
+- **The Response:** *(waypoint lists truncated in the middle; structure preserved)*
 
 ```json
 {
-  "field": "value"
+  "waypoints": [
+    [41.086300, 29.050100],
+    [41.085910, 29.049620],
+    "… 138 intermediate waypoints omitted …",
+    [41.043600, 29.003000]
+  ],
+  "distanceMeters": 5124.7,
+  "estimatedTimeSeconds": 4612,
+  "baselineRoute": {
+    "waypoints": [
+      [41.086300, 29.050100],
+      "… 121 intermediate waypoints omitted …",
+      [41.043600, 29.003000]
+    ],
+    "distanceMeters": 4880.2,
+    "estimatedTimeSeconds": 4392
+  },
+  "alternativeRoute": {
+    "waypoints": [
+      [41.086300, 29.050100],
+      "… 140 intermediate waypoints omitted …",
+      [41.043600, 29.003000]
+    ],
+    "distanceMeters": 5124.7,
+    "estimatedTimeSeconds": 4612
+  },
+  "avoidedObstaclesCount": 1,
+  "warnings": [
+    "Unverified obstacle nearby: Construction near park entrance"
+  ],
+  "isAccessible": true
 }
 ```
 
-##### Scenario 4: [TODO – Name of Scenario]
-
-- **Endpoint:** `[METHOD] /api/path`
-- **Scenario Description:** *[TODO]*
-- **The Request:**
-
-```bash
-curl -X POST "https://api.example.com/path" \
-  -H "Authorization: Bearer <token>" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "field": "value"
-  }'
-```
-
-- **The Response:**
-
-```json
-{
-  "field": "value"
-}
-```
 
 ### 4.4 User Interface / User Experience
 
