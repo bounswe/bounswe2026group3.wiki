@@ -323,9 +323,11 @@ In the spirit of the [Project Retrospective](https://github.com/bounswe/bounswe2
 
 | Requirement ID | Description | Status |
 |---|---|---|
-| 1.1.8.1 | View system-wide queue of community-flagged reports | ✅ Completed |
-| 1.1.8.2 | Permanently delete malicious reports | ✅ Completed |
-| 1.1.8.3 | Suspend or ban abusive user accounts | ✅ Completed |
+| 1.1.8.1 | View system-wide queue of community-flagged reports | 🟡 Partial |
+| 1.1.8.2 | Permanently delete malicious reports | 🟡 Partial |
+| 1.1.8.3 | Suspend or ban abusive user accounts | 🟡 Partial |
+
+*Notes:* 1.1.8.1 / 1.1.8.2 / 1.1.8.3 — backend endpoints are implemented, tested, and deployed ([PR #220](https://github.com/bounswe/bounswe2026group3/pull/220) for flag-queue and CLOSED-report exclusion, [PR #221](https://github.com/bounswe/bounswe2026group3/pull/221) for suspend/ban), but we did not build a custom in-app admin UI this milestone. Administrative actions are reachable only through the Django admin and direct API calls. This was a conscious scope decision to prioritise app-specific citizen and authority features.
 
 #### 1.2.1 General Visualization & User Interface
 
