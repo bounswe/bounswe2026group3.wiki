@@ -100,16 +100,17 @@ Most of these were called out as commitments in the post-MVP [Project Retrospect
 - **48-hour pre-deadline merge freeze on non-critical PRs.** Carried over from the MVP and reused for the final-milestone release — code-complete but non-critical PRs were held to protect the deployed build from last-minute integration regressions.
 - **Branch-protection + squash-merge on `main` enforced consistently.** Conventional Commits and `feature/<issue>-<name>` branch naming, established at the start of the semester, became fully consistent post-MVP — the final-milestone tag points cleanly at a `main` commit with no out-of-band history.
 
-#### 3.1.5 Final Milestone Demo Reflections
+## 3.1.5 Final Milestone Demo Reflections
 
-> *[TODO] To be completed after the demo notes are consolidated. Cover, in 3–5 short paragraphs: what landed well during the demo, what feedback the instructors / customer gave, lessons learned, and what we would change in our demo approach next time. This section is for the executive-level reflection; the raw notes belong in [§4.7](#47-demo-reflections--notes).*
->
-> Suggested talking points (rewrite freely once notes are in):
-> - End-to-end lifecycle demo across web + mobile in the scripted order from [Final Demo Plan](https://github.com/bounswe/bounswe2026group3/wiki/Final-Demo-Plan).
-> - Customer / instructor reception of the Authority and Admin flows (new since MVP).
-> - Any live failure, recovery, or improvisation worth recording.
-> - Audience questions that surfaced gaps we should track as post-release work.
+The demo followed the scripted order from the [Final Demo Plan](https://github.com/bounswe/bounswe2026group3/wiki/Final-Demo-Plan), covering the full citizen-facing lifecycle across both web and mobile platforms. The authority and admin flows — new since MVP — were well received as meaningful additions to the system. The end-to-end obstacle lifecycle (submit → upvote → verify → authority resolve → community confirm → close) demonstrated clearly that the product has matured beyond a simple map viewer into a community-governed workflow.
 
+The most prominent feedback from the instructors and customer centered on three areas. First, the status of a report was questioned — reviewers wanted clearer, more prominent display of what a report's current status means and how it progresses. Second, the overall presentation style was noted: this was our final presentation and the delivery was expected to be more polished. Third, the UI design of obstacle details was flagged: the photo on the detail page does not expand when tapped, and the detail view in general was felt to lack sufficient information depth.
+
+A key conceptual question raised during the demo concerned the validation model: when an issue moves toward "Validated," reviewers asked what information other people would be using to validate it, and how confident those validators could reasonably be. This surfaces a gap in how we communicate the trust and evidence basis for community verification to the end user.
+
+For future demos, we would invest more time in UI polish on the detail screens, ensure photo tap-to-expand is implemented, and prepare a cleaner narrative around the trust/validation model so that the "how does anyone know this is real?" question is answered proactively rather than reactively.
+
+---
 #### 3.1.6 What Could Have Been Done Differently at the Start
 
 In the spirit of the [Project Retrospective](https://github.com/bounswe/bounswe2026group3/wiki/Project-Retrospective), and looking back across the full semester rather than just post-MVP:
