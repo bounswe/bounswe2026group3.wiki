@@ -1646,3 +1646,5 @@ A consolidated prompts log lives on the team Wiki and will be linked here once t
 - **README Instructions:** [README.md](https://github.com/bounswe/bounswe2026group3/blob/main/README.md)
 - **Docker Setup:** [docker-compose.yml](https://github.com/bounswe/bounswe2026group3/blob/main/docker-compose.yml)
 - **Mobile APK:** [final-milestone release](https://github.com/bounswe/bounswe2026group3/releases/tag/final-milestone)
+
+
